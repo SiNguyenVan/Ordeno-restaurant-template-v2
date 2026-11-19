@@ -1,0 +1,9 @@
+node_modules/
+.env
+dist/
+*.log
+
+# Bỏ comment nếu không muốn đẩy database lên Git:
+# data/*.db
+# data/*.db-wal
+# data/*.db-shm

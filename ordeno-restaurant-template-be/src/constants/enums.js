@@ -1,0 +1,152 @@
+const USER_ROLE = Object.freeze({
+  SUPER_ADMIN: 'SUPER_ADMIN',
+  ADMIN: 'ADMIN',
+});
+
+const USER_STATUS = Object.freeze({
+  ACTIVE: 1,
+  INACTIVE: 0,
+});
+
+const ORDER_STATUS = Object.freeze({
+  PENDING: 'PENDING',
+  CONFIRM: 'CONFIRM',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+});
+
+const ORDER_STATUS_TRANSITIONS = Object.freeze({
+  [ORDER_STATUS.PENDING]: Object.freeze([ORDER_STATUS.CONFIRM, ORDER_STATUS.FAILED]),
+  [ORDER_STATUS.CONFIRM]: Object.freeze([ORDER_STATUS.COMPLETED, ORDER_STATUS.FAILED]),
+  [ORDER_STATUS.COMPLETED]: Object.freeze([]),
+  [ORDER_STATUS.FAILED]: Object.freeze([]),
+});
+
+const PAYMENT_STATUS = Object.freeze({
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  FAILED: 'FAILED',
+});
+
+const PAYMENT_METHOD = Object.freeze({
+  PAYU: 'PAYU',
+});
+
+const PAYU_STATUS = Object.freeze({
+  COMPLETED: 'COMPLETED',
+  PENDING: 'PENDING',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+});
+
+const FAILED_PAYU_STATUSES = Object.freeze([
+  PAYU_STATUS.CANCELLED,
+  PAYU_STATUS.FAILED,
+]);
+
+const DELIVERY_METHOD = Object.freeze({
+  DELIVERY: 'delivery',
+  PICKUP: 'pickup',
+});
+
+const STUART_STATUS = Object.freeze({
+  NEW: 'new',
+  SEARCHING: 'searching',
+  SCHEDULED: 'scheduled',
+  PICKING: 'picking',
+  ALMOST_PICKING: 'almost_picking',
+  WAITING_AT_PICKUP: 'waiting_at_pickup',
+  DELIVERING: 'delivering',
+  ALMOST_DELIVERING: 'almost_delivering',
+  WAITING_AT_DROPOFF: 'waiting_at_dropoff',
+  DELIVERED: 'delivered',
+  FINISHED: 'finished',
+  CANCELLED: 'cancelled',
+  EXPIRED: 'expired',
+});
+
+const STUART_COMPLETED_STATUSES = Object.freeze([
+  STUART_STATUS.DELIVERED,
+  STUART_STATUS.FINISHED,
+]);
+
+const STUART_ACTIVE_STATUSES = Object.freeze([
+  STUART_STATUS.NEW,
+  STUART_STATUS.SEARCHING,
+  STUART_STATUS.SCHEDULED,
+  STUART_STATUS.PICKING,
+  STUART_STATUS.ALMOST_PICKING,
+  STUART_STATUS.WAITING_AT_PICKUP,
+  STUART_STATUS.DELIVERING,
+  STUART_STATUS.ALMOST_DELIVERING,
+  STUART_STATUS.WAITING_AT_DROPOFF,
+]);
+
+const PRODUCT_STATUS = Object.freeze({
+  AVAILABLE: 1,
+  UNAVAILABLE: 0,
+});
+
+const PRODUCT_TOGGLE_FIELD = Object.freeze({
+  IS_AVAILABLE: 'is_available',
+  IS_FEATURED: 'is_featured',
+  IS_COMBO: 'is_combo',
+});
+
+const PRODUCT_OPTION_STATUS = Object.freeze({
+  AVAILABLE: 1,
+  UNAVAILABLE: 0,
+});
+
+const VOUCHER_DISCOUNT_TYPE = Object.freeze({
+  PERCENT: 'PERCENT',
+  FIXED: 'FIXED',
+});
+
+const ACTIVE_STATUS = Object.freeze({
+  ACTIVE: 1,
+  INACTIVE: 0,
+});
+
+const DELETE_STATUS = Object.freeze({
+  NOT_DELETED: 0,
+  DELETED: 1,
+});
+
+const FILTER_ALL = 'ALL';
+const USER_ROLES = Object.freeze(Object.values(USER_ROLE));
+const ORDER_STATUSES = Object.freeze(Object.values(ORDER_STATUS));
+const PAYMENT_STATUSES = Object.freeze(Object.values(PAYMENT_STATUS));
+const PAYMENT_METHODS = Object.freeze(Object.values(PAYMENT_METHOD));
+const DELIVERY_METHODS = Object.freeze(Object.values(DELIVERY_METHOD));
+const PRODUCT_TOGGLE_FIELDS = Object.freeze(Object.values(PRODUCT_TOGGLE_FIELD));
+const VOUCHER_DISCOUNT_TYPES = Object.freeze(Object.values(VOUCHER_DISCOUNT_TYPE));
+
+module.exports = {
+  USER_ROLE,
+  USER_ROLES,
+  USER_STATUS,
+  ORDER_STATUS,
+  ORDER_STATUSES,
+  ORDER_STATUS_TRANSITIONS,
+  PAYMENT_STATUS,
+  PAYMENT_STATUSES,
+  PAYMENT_METHOD,
+  PAYMENT_METHODS,
+  PAYU_STATUS,
+  FAILED_PAYU_STATUSES,
+  DELIVERY_METHOD,
+  DELIVERY_METHODS,
+  STUART_STATUS,
+  STUART_COMPLETED_STATUSES,
+  STUART_ACTIVE_STATUSES,
+  PRODUCT_STATUS,
+  PRODUCT_TOGGLE_FIELD,
+  PRODUCT_TOGGLE_FIELDS,
+  PRODUCT_OPTION_STATUS,
+  VOUCHER_DISCOUNT_TYPE,
+  VOUCHER_DISCOUNT_TYPES,
+  ACTIVE_STATUS,
+  DELETE_STATUS,
+  FILTER_ALL,
+};
