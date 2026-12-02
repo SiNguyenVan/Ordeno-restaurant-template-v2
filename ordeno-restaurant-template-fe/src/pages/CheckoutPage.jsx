@@ -145,7 +145,7 @@ export default function CheckoutPage() {
   const handleApplyVoucher = async (code) => {
     const targetCode = (code || voucherInput).trim();
     if (!targetCode) {
-      setVoucherMsg({ type: 'error', text: 'Please enter a voucher code.' });
+      setVoucherMsg({ type: 'error', text: 'Wpisz kod kuponu.' });
       return;
     }
     const res = await applyVoucher(targetCode);
@@ -156,7 +156,7 @@ export default function CheckoutPage() {
   };
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
+    return new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
   };
 
   const handleQuoteStuart = async ({ address, lat, long }) => {
@@ -176,7 +176,7 @@ export default function CheckoutPage() {
         setStuartState({
           loading: false,
           valid: false,
-          error: 'Address is not serviceable by Stuart delivery.',
+          error: 'Ten adres znajduje się poza strefą dostawy Stuart.',
           amount: null,
           currency: '',
         });
@@ -202,7 +202,7 @@ export default function CheckoutPage() {
       const msg =
         typeof err === 'string'
           ? err
-          : err?.response?.data?.message || err?.message || 'Unable to verify delivery address with Stuart.';
+          : err?.response?.data?.message || err?.message || 'Nie udało się zweryfikować adresu dostawy w Stuart.';
       setStuartShippingFee(0);
       setStuartState({
         loading: false,
@@ -230,10 +230,10 @@ export default function CheckoutPage() {
       driverNote: formData.driverNote?.trim() || '',
       deliveryTiming:
         deliveryMode === 'pickup'
-          ? 'Store Pickup'
-          : 'Doorstep Delivery',
+          ? 'Odbiór osobisty'
+          : 'Dostawa pod drzwi',
       paymentMethodCode: 'PAYU',
-      paymentMethod: 'PayU Online Payment',
+      paymentMethod: 'Płatność online PayU',
     };
 
     try {
@@ -255,7 +255,7 @@ export default function CheckoutPage() {
         err.response?.data?.message ||
         err.response?.data?.errors?.[0]?.message ||
         err.message ||
-        'Unable to create order. Please try again later.';
+        'Nie udało się utworzyć zamówienia. Spróbuj ponownie później.';
       setErrorMsg(serverMsg);
     }
   };
@@ -267,13 +267,13 @@ export default function CheckoutPage() {
       <Box sx={{ py: 10, textAlign: 'center', minHeight: '60vh' }}>
         <Container maxWidth="sm">
           <Typography variant="h5" sx={{ fontWeight: 800, mb: 1 }}>
-            Your cart is currently empty!
+            Twój koszyk jest obecnie pusty!
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
-            Please select items from the menu before proceeding to checkout.
+            Wybierz dania z menu, zanim przejdziesz do kasy.
           </Typography>
           <Button variant="contained" color="primary" component={Link} to="/thuc-don">
-            Explore Menu
+            Zobacz menu
           </Button>
         </Container>
       </Box>
@@ -289,11 +289,11 @@ export default function CheckoutPage() {
           startIcon={<ChevronLeft size={18} />}
           sx={{ mb: 2, color: '#6C757D', fontWeight: 700 }}
         >
-          Continue Shopping
+          Kontynuuj zakupy
         </Button>
 
         <Typography variant="h4" sx={{ fontWeight: 900, mb: 3, color: '#1F2226' }}>
-          Checkout & Delivery
+          Zamówienie i dostawa
         </Typography>
 
         {errorMsg && (
@@ -319,7 +319,7 @@ export default function CheckoutPage() {
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
                   <Clock size={22} color="#EE4D2D" />
                   <Typography variant="h6" sx={{ fontWeight: 800 }}>
-                    1. Delivery Method
+                    1. Sposób dostawy
                   </Typography>
                 </Box>
 
@@ -340,10 +340,10 @@ export default function CheckoutPage() {
                     label={
                       <Box>
                         <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                          Doorstep Delivery
+                          Dostawa pod drzwi
                         </Typography>
                         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                          Delivered directly to your pinned address via Stuart courier
+                          Dostawa bezpośrednio pod wskazany adres przez kuriera Stuart
                         </Typography>
                       </Box>
                     }
@@ -354,10 +354,10 @@ export default function CheckoutPage() {
                     label={
                       <Box>
                         <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                          Store Pickup
+                          Odbiór osobisty w lokalu
                         </Typography>
                         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                          Pick up your order at {settings?.restaurant_name} (Free shipping)
+                          Odbierz zamówienie w {settings?.restaurant_name} (Bezpłatnie)
                         </Typography>
                       </Box>
                     }
@@ -370,7 +370,7 @@ export default function CheckoutPage() {
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2.5 }}>
                   <MapPin size={22} color="#EE4D2D" />
                   <Typography variant="h6" sx={{ fontWeight: 800 }}>
-                    2. {deliveryMode === 'delivery' ? 'Delivery Destination' : 'Pickup Information'}
+                    2. {deliveryMode === 'delivery' ? 'Adres dostawy' : 'Dane do odbioru'}
                   </Typography>
                 </Box>
 
@@ -380,8 +380,8 @@ export default function CheckoutPage() {
                       fullWidth
                       required
                       size="small"
-                      label="Recipient Full Name"
-                      placeholder="John Doe"
+                      label="Imię i nazwisko odbiorcy"
+                      placeholder="Jan Kowalski"
                       {...register('fullname')}
                       error={Boolean(errors.fullname)}
                       helperText={errors.fullname?.message}
@@ -392,7 +392,7 @@ export default function CheckoutPage() {
                       fullWidth
                       required
                       size="small"
-                      label="Phone Number"
+                      label="Numer telefonu"
                       placeholder="+48 123 456 789"
                       {...register('phone')}
                       error={Boolean(errors.phone)}
@@ -408,8 +408,8 @@ export default function CheckoutPage() {
                             fullWidth
                             required
                             size="small"
-                            label="Detailed Address (House number, building, floor...)"
-                            placeholder="e.g., Aleje Jerozolimskie 54, 00-024 Warszawa, Poland"
+                            label="Dokładny adres (ulica, numer domu, piętro...)"
+                            placeholder="np. Aleje Jerozolimskie 54, 00-024 Warszawa, Polska"
                             slotProps={{
                               inputLabel: {
                                 shrink: watchedAddress ? true : undefined,
@@ -433,7 +433,7 @@ export default function CheckoutPage() {
                             }
                             sx={{ height: 40, flexShrink: 0, textTransform: 'none', fontWeight: 700 }}
                           >
-                            {stuartState.loading ? 'Checking...' : 'Check Fee'}
+                            {stuartState.loading ? 'Sprawdzanie...' : 'Sprawdź koszt'}
                           </Button>
                         </Box>
 
@@ -444,7 +444,7 @@ export default function CheckoutPage() {
                         )}
                         {stuartState.valid && stuartState.amount !== null && (
                           <Alert severity="success" sx={{ mt: 1, py: 0.25 }}>
-                            Address verified by Stuart — Shipping fee:{' '}
+                            Adres zweryfikowany przez Stuart — Koszt dostawy:{' '}
                             <strong>
                               {stuartState.amount} {stuartState.currency}
                             </strong>
@@ -457,7 +457,7 @@ export default function CheckoutPage() {
                           restaurantPosition={restaurantCoords}
                           restaurantName={settings?.restaurant_name}
                           restaurantAddress={settings?.address}
-                          popupTitle="Delivery Location"
+                          popupTitle="Lokalizacja dostawy"
                           onSelect={(point) => {
                             if (point?.address) {
                               setValue('address', point.address, {
@@ -483,13 +483,13 @@ export default function CheckoutPage() {
                     <Grid size={{ xs: 12 }}>
                       <Box sx={{ p: 2, bgcolor: '#FAFAFA', borderRadius: 2, border: '1px solid #ECEEF1' }}>
                         <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                          Pickup At: {settings?.restaurant_name}
+                          Odbiór w: {settings?.restaurant_name}
                         </Typography>
                         <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
                           {settings?.address}
                         </Typography>
                         <Typography variant="caption" sx={{ color: '#00B14F', fontWeight: 700, display: 'block', mt: 0.5 }}>
-                          Operating Hours: {settings?.operating_hours}
+                          Godziny otwarcia: {settings?.operating_hours}
                         </Typography>
                       </Box>
                     </Grid>
@@ -499,8 +499,8 @@ export default function CheckoutPage() {
                     <TextField
                       fullWidth
                       size="small"
-                      label={deliveryMode === 'pickup' ? 'Order Note (optional)' : 'Note for Courier (e.g. Leave with receptionist, ring doorbell...)'}
-                      placeholder={deliveryMode === 'pickup' ? 'e.g., Extra napkins, no cutlery...' : 'e.g., Call upon arrival, leave with security guard...'}
+                      label={deliveryMode === 'pickup' ? 'Uwagi do zamówienia (opcjonalnie)' : 'Uwagi dla kuriera (np. zostawić w recepcji, zadzwonić domofonem...)'}
+                      placeholder={deliveryMode === 'pickup' ? 'np. dodatkowe serwetki, bez sztućców...' : 'np. zadzwonić po przyjeździe, zostawić u ochrony...'}
                       {...register('driverNote')}
                       error={Boolean(errors.driverNote)}
                       helperText={errors.driverNote?.message}
@@ -514,7 +514,7 @@ export default function CheckoutPage() {
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
                   <CreditCard size={22} color="#EE4D2D" />
                   <Typography variant="h6" sx={{ fontWeight: 800 }}>
-                    3. Payment Method
+                    3. Metoda płatności
                   </Typography>
                 </Box>
 
@@ -526,7 +526,7 @@ export default function CheckoutPage() {
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                         <CreditCard size={20} color="#0068FF" />
                         <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                          PayU Online Payment
+                          Płatność online PayU
                         </Typography>
                       </Box>
                     }
@@ -540,7 +540,7 @@ export default function CheckoutPage() {
             <Grid size={{ xs: 12, md: 5 }}>
               <Paper elevation={0} sx={{ p: 3, borderRadius: 3, bgcolor: '#FFF', border: '1px solid #ECEEF1', position: 'sticky', top: 90 }}>
                 <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
-                  Your Order ({cartCount} items)
+                  Twoje zamówienie ({cartCount} szt.)
                 </Typography>
 
                 {/* Items preview */}
@@ -569,7 +569,7 @@ export default function CheckoutPage() {
                               </Typography>
                               {isItemInvalid && (
                                 <Chip
-                                  label="Không hợp lệ"
+                                  label="Niedostępne"
                                   size="small"
                                   color="error"
                                   sx={{ height: 18, fontSize: '0.65rem', fontWeight: 800 }}
@@ -583,7 +583,7 @@ export default function CheckoutPage() {
                             )}
                             {item.note && (
                               <Typography variant="caption" sx={{ color: 'text.secondary', fontStyle: 'italic', fontSize: '0.68rem', display: 'block' }}>
-                                Ghi chú: {item.note}
+                                Uwagi: {item.note}
                               </Typography>
                             )}
                           </Box>
@@ -606,7 +606,7 @@ export default function CheckoutPage() {
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.2 }}>
                     <Tag size={16} color="#EE4D2D" />
                     <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
-                      Voucher Code
+                      Kod rabatowy
                     </Typography>
                   </Box>
 
@@ -627,7 +627,7 @@ export default function CheckoutPage() {
                     <TextField
                       size="small"
                       fullWidth
-                      placeholder="Enter voucher code (e.g. FREESHIP)"
+                      placeholder="Wpisz kod rabatowy (np. FREESHIP)"
                       value={voucherInput}
                       onChange={(e) => setVoucherInput(e.target.value.toUpperCase())}
                       onKeyDown={(e) => {
@@ -649,7 +649,7 @@ export default function CheckoutPage() {
                       onClick={() => handleApplyVoucher()}
                       sx={{ flexShrink: 0, fontWeight: 700 }}
                     >
-                      {isCalculating ? 'Applying...' : 'Apply'}
+                      {isCalculating ? 'Stosowanie...' : 'Zastosuj'}
                     </Button>
                   </Box>
 
@@ -679,7 +679,7 @@ export default function CheckoutPage() {
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
                         <Check size={16} color="#00B14F" />
                         <Typography variant="caption" sx={{ fontWeight: 700, color: '#EE4D2D' }}>
-                          Applied: {activeVoucher.code} ({activeVoucher.title})
+                          Zastosowano: {activeVoucher.code} ({activeVoucher.title})
                         </Typography>
                       </Box>
                       <Button
@@ -693,7 +693,7 @@ export default function CheckoutPage() {
                         }}
                         sx={{ fontSize: '0.7rem', p: 0, minWidth: 'auto' }}
                       >
-                        Remove
+                        Usuń
                       </Button>
                     </Box>
                   )}
@@ -703,21 +703,21 @@ export default function CheckoutPage() {
 
                 {/* Costs breakdown */}
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>Subtotal:</Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>Suma częściowa:</Typography>
                   <Typography variant="body2" sx={{ fontWeight: 700 }}>{formatPrice(cartSubtotal)}</Typography>
                 </Box>
 
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>Delivery Fee:</Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>Koszt dostawy:</Typography>
                   <Typography variant="body2" sx={{ fontWeight: 700, color: deliveryFee === 0 ? '#00B14F' : '#1F2226' }}>
-                    {deliveryFee === 0 ? 'Free Shipping (0.00 PLN)' : formatPrice(deliveryFee)}
+                    {deliveryFee === 0 ? 'Darmowa dostawa (0,00 PLN)' : formatPrice(deliveryFee)}
                   </Typography>
                 </Box>
 
                 {discountAmount > 0 && (
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                     <Typography variant="body2" sx={{ color: '#00B14F' }}>
-                      Voucher ({activeVoucher?.code}):
+                      Kupon ({activeVoucher?.code}):
                     </Typography>
                     <Typography variant="body2" sx={{ fontWeight: 700, color: '#00B14F' }}>
                       -{formatPrice(discountAmount)}
@@ -728,7 +728,7 @@ export default function CheckoutPage() {
                 <Divider sx={{ my: 1.5 }} />
 
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mb: 3 }}>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>Total Payment:</Typography>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>Razem do zapłaty:</Typography>
                   <Typography variant="h5" sx={{ fontWeight: 900, color: '#EE4D2D' }}>
                     {formatPrice(cartTotal)}
                   </Typography>
@@ -751,16 +751,16 @@ export default function CheckoutPage() {
                   }}
                 >
                   {loadingStage === 'redirecting'
-                    ? 'Redirecting to PayU...'
+                    ? 'Przekierowywanie do PayU...'
                     : isOrderLoading
-                      ? 'Placing Order...'
-                      : `Confirm Order (${formatPrice(cartTotal)})`}
+                      ? 'Składanie zamówienia...'
+                      : `Potwierdź zamówienie (${formatPrice(cartTotal)})`}
                 </Button>
 
                 <Box sx={{ mt: 2, display: 'flex', alignItems: 'center', gap: 1, justifyContent: 'center' }}>
                   <ShieldCheck size={16} color="#00B14F" />
                   <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                    Safe, secure & guaranteed 20-minute delivery
+                    Bezpieczna płatność i gwarantowana dostawa w 20 minut
                   </Typography>
                 </Box>
               </Paper>
@@ -791,13 +791,13 @@ export default function CheckoutPage() {
           <CircularProgress size={44} sx={{ color: '#EE4D2D', mb: 2 }} />
           <Typography variant="h6" sx={{ fontWeight: 800, color: '#1F2226', mb: 0.75 }}>
             {loadingStage === 'redirecting'
-              ? 'Redirecting to PayU...'
-              : 'Creating your order...'}
+              ? 'Przekierowywanie do PayU...'
+              : 'Tworzenie Twojego zamówienia...'}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {loadingStage === 'redirecting'
-              ? 'Please wait while we load the PayU payment page.'
-              : 'Please wait a moment and do not close this window.'}
+              ? 'Proszę czekać, trwa ładowanie strony płatności PayU.'
+              : 'Proszę chwilę poczekać i nie zamykać tego okna.'}
           </Typography>
         </Paper>
       </Backdrop>

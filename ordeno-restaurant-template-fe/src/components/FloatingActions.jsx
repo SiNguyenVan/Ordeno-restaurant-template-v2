@@ -36,7 +36,7 @@ export default function FloatingActions() {
     >
       {/* Scroll to Top */}
       <Zoom in={showTopBtn}>
-        <Tooltip title="Scroll to top" placement="left">
+        <Tooltip title="Przewiń na górę" placement="left">
           <Fab
             size="small"
             onClick={scrollToTop}
@@ -53,7 +53,7 @@ export default function FloatingActions() {
       </Zoom>
 
       {/* Floating Cart Button */}
-      <Tooltip title="View Cart" placement="left">
+      <Tooltip title="Zobacz koszyk" placement="left">
         <Fab
           onClick={() => setIsCartOpen(true)}
           sx={{
@@ -70,7 +70,7 @@ export default function FloatingActions() {
       </Tooltip>
 
       {/* Hotline Call Pulse Button */}
-      <Tooltip title={`Delivery Hotline: ${hotline}`} placement="left">
+      <Tooltip title={`Infolinia dostaw: ${hotline}`} placement="left">
         <Fab
           href={`tel:${hotline}`}
           component="a"

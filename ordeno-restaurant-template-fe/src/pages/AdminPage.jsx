@@ -148,9 +148,16 @@ export default function AdminPage() {
 
             <Box>
               <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-                {settings?.restaurant_name} Console /{' '}
-                <span style={{ color: '#EE4D2D', textTransform: 'capitalize', fontWeight: 700 }}>
-                  {activeTab}
+                Panel {settings?.restaurant_name} /{' '}
+                <span style={{ color: '#EE4D2D', fontWeight: 700 }}>
+                  {({
+                    dashboard: 'Przegląd',
+                    orders: 'Zamówienia',
+                    menu: 'Menu',
+                    categories: 'Kategorie',
+                    vouchers: 'Kupony',
+                    settings: 'Ustawienia',
+                  })[activeTab] || activeTab}
                 </span>
               </Typography>
               <Typography
@@ -162,12 +169,12 @@ export default function AdminPage() {
                   lineHeight: 1.2,
                 }}
               >
-                {activeTab === 'dashboard' && 'Restaurant Executive Dashboard'}
-                {activeTab === 'orders' && 'Live Kitchen & Delivery Orders'}
-                {activeTab === 'menu' && 'Menu & Dish Catalog'}
-                {activeTab === 'categories' && 'Dish Categories'}
-                {activeTab === 'vouchers' && 'Marketing Vouchers'}
-                {activeTab === 'settings' && 'Restaurant Profile & Settings'}
+                {activeTab === 'dashboard' && 'Panel główny restauracji'}
+                {activeTab === 'orders' && 'Bieżące zamówienia i dostawy'}
+                {activeTab === 'menu' && 'Katalog menu i dań'}
+                {activeTab === 'categories' && 'Kategorie dań'}
+                {activeTab === 'vouchers' && 'Kupony promocyjne'}
+                {activeTab === 'settings' && 'Profil i ustawienia restauracji'}
               </Typography>
             </Box>
           </Box>
@@ -183,12 +190,12 @@ export default function AdminPage() {
                   <CheckCircle size={14} color="#00B14F" />
                 )
               }
-              label={kitchenMode === 'RUSH' ? 'Kitchen: Peak Rush (+15m)' : 'Kitchen: Open Normal'}
+              label={kitchenMode === 'RUSH' ? 'Kuchnia: Godziny szczytu (+15 min)' : 'Kuchnia: Tryb normalny'}
               onClick={() => {
                 const next = kitchenMode === 'OPEN' ? 'RUSH' : 'OPEN';
                 setKitchenMode(next);
                 showToast(
-                  `Kitchen mode switched to: ${next === 'RUSH' ? 'Peak Rush (Orders extended by 15 mins)' : 'Normal Throughput'}`,
+                  `Tryb kuchni przełączony na: ${next === 'RUSH' ? 'Godziny szczytu (czas realizacji wydłużony o 15 min)' : 'Normalna przepustowość'}`,
                   next === 'RUSH' ? 'warning' : 'success'
                 );
               }}
@@ -219,7 +226,7 @@ export default function AdminPage() {
                 '&:hover': { bgcolor: '#D73211' },
               }}
             >
-              Add Dish
+              Dodaj danie
             </Button>
 
             {/* Notifications Bell */}
@@ -335,7 +342,7 @@ export default function AdminPage() {
             }}
             sx={{ mb: 1, borderColor: '#ECEEF1', color: '#1F2226', fontWeight: 700, fontSize: '0.8rem' }}
           >
-            Restaurant Profile & Settings
+            Profil i ustawienia restauracji
           </Button>
           <Button
             fullWidth
@@ -350,7 +357,7 @@ export default function AdminPage() {
             }}
             sx={{ fontWeight: 800, fontSize: '0.8rem' }}
           >
-            Sign Out
+            Wyloguj się
           </Button>
         </Popover>
 
@@ -365,7 +372,7 @@ export default function AdminPage() {
         >
           <Box sx={{ p: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
-              Kitchen Alerts ({unreadNotifsCount} new)
+              Powiadomienia kuchni ({unreadNotifsCount} nowych)
             </Typography>
             <Button
               size="small"
@@ -374,7 +381,7 @@ export default function AdminPage() {
               }}
               sx={{ fontSize: '0.72rem', fontWeight: 700 }}
             >
-              Mark all read
+              Oznacz jako przeczytane
             </Button>
           </Box>
           <Divider />

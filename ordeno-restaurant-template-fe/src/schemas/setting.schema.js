@@ -1,57 +1,57 @@
 import { z } from 'zod';
 
 /**
- * Zod validation schema for Restaurant Settings
+ * Schemat walidacji ustawień restauracji
  */
 export const settingSchema = z.object({
   restaurant_name: z
-    .string({ required_error: 'Restaurant name is required' })
+    .string({ required_error: 'Nazwa restauracji jest wymagana' })
     .trim()
-    .min(2, 'Restaurant name must be at least 2 characters')
-    .max(100, 'Restaurant name cannot exceed 100 characters'),
+    .min(2, 'Nazwa restauracji musi mieć co najmniej 2 znaki')
+    .max(100, 'Nazwa restauracji nie może przekraczać 100 znaków'),
 
-  slogan: z.string().trim().max(255, 'Slogan cannot exceed 255 characters').optional().nullable(),
+  slogan: z.string().trim().max(255, 'Hasło reklamowe nie może przekraczać 255 znaków').optional().nullable(),
 
   hotline: z
-    .string({ required_error: 'Hotline is required' })
+    .string({ required_error: 'Numer infolinii jest wymagany' })
     .trim()
-    .min(6, 'Hotline must be at least 6 digits')
-    .max(20, 'Hotline cannot exceed 20 characters'),
+    .min(6, 'Numer infolinii musi mieć co najmniej 6 znaków')
+    .max(20, 'Numer infolinii nie może przekraczać 20 znaków'),
 
   email: z
-    .string({ required_error: 'Email is required' })
+    .string({ required_error: 'Adres e-mail jest wymagany' })
     .trim()
-    .email('Please enter a valid email address'),
+    .email('Podaj poprawny adres e-mail'),
 
   address: z
-    .string({ required_error: 'Address is required' })
+    .string({ required_error: 'Adres jest wymagany' })
     .trim()
-    .min(5, 'Address must be at least 5 characters')
-    .max(300, 'Address cannot exceed 300 characters'),
+    .min(5, 'Adres musi mieć co najmniej 5 znaków')
+    .max(300, 'Adres nie może przekraczać 300 znaków'),
 
   restaurant_address: z.string().trim().optional(),
 
   default_delivery_fee: z.coerce
-    .number({ invalid_type_error: 'Delivery fee must be a number' })
-    .int('Delivery fee must be an integer')
-    .min(0, 'Delivery fee cannot be negative'),
+    .number({ invalid_type_error: 'Koszt dostawy musi być liczbą' })
+    .int('Koszt dostawy musi być liczbą całkowitą')
+    .min(0, 'Koszt dostawy nie może być ujemny'),
 
   free_ship_threshold: z.coerce
-    .number({ invalid_type_error: 'Free shipping threshold must be a number' })
-    .int('Free shipping threshold must be an integer')
-    .min(0, 'Free shipping threshold cannot be negative'),
+    .number({ invalid_type_error: 'Próg darmowej dostawy musi być liczbą' })
+    .int('Próg darmowej dostawy musi być liczbą całkowitą')
+    .min(0, 'Próg darmowej dostawy nie może być ujemny'),
 
-  estimated_time: z.string().trim().max(50, 'Estimated time cannot exceed 50 characters').optional(),
+  estimated_time: z.string().trim().max(50, 'Szacowany czas nie może przekraczać 50 znaków').optional(),
 
   opening_time: z
-    .string({ required_error: 'Opening time is required' })
+    .string({ required_error: 'Godzina otwarcia jest wymagana' })
     .trim()
-    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Opening time must be in HH:mm format'),
+    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Godzina otwarcia musi być w formacie HH:mm'),
 
   closing_time: z
-    .string({ required_error: 'Closing time is required' })
+    .string({ required_error: 'Godzina zamknięcia jest wymagana' })
     .trim()
-    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Closing time must be in HH:mm format'),
+    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Godzina zamknięcia musi być w formacie HH:mm'),
 
   operating_hours: z.string().trim().max(100).optional(),
 
@@ -63,76 +63,70 @@ export const settingSchema = z.object({
 
 export const defaultSettingValues = {
   restaurant_name: 'ORDENO FOOD',
-  slogan: 'Order Fast - Delivered to Your Doorstep in 20 Minutes',
-  hotline: '1900 6868',
-  email: 'contact@ordenofood.com',
-  address: '128 Xuan Thuy St, Dich Vong Hau, Cau Giay District, Hanoi',
-  restaurant_address: JSON.stringify({ lat: 21.0368, long: 105.7824 }),
-  default_delivery_fee: 15000,
-  free_ship_threshold: 150000,
-  estimated_time: '20 - 30 mins',
+  slogan: 'Zamawiaj szybko — dostawa pod Twoje drzwi w 20 minut',
+  hotline: '+48 22 686 80 00',
+  email: 'kontakt@ordenofood.pl',
+  address: 'Marszalkowska 142, 00-061 Warszawa, Polska',
+  restaurant_address: JSON.stringify({ lat: 52.237049, long: 21.017532 }),
+  default_delivery_fee: 5,
+  free_ship_threshold: 54,
+  estimated_time: '20 - 30 min',
   opening_time: '07:00',
   closing_time: '23:30',
-  operating_hours: '07:00 AM - 11:30 PM (Open Daily)',
+  operating_hours: '07:00 - 23:30 (Codziennie)',
   is_open: true,
   auto_accept_orders: true,
   kitchen_rush_mode: false,
   sound_notifications: true,
 };
 
-/**
- * Zod validation schema for creating a single setting item
- */
 export const createSettingItemSchema = z.object({
   key: z
-    .string({ required_error: 'Setting key is required' })
+    .string({ required_error: 'Klucz ustawienia jest wymagany' })
     .trim()
-    .min(2, 'Setting key must be at least 2 characters')
-    .max(100, 'Setting key cannot exceed 100 characters')
+    .min(2, 'Klucz ustawienia musi mieć co najmniej 2 znaki')
+    .max(100, 'Klucz ustawienia nie może przekraczać 100 znaków')
     .regex(
       /^[a-z0-9_.-]+$/,
-      'Setting key can only contain lowercase letters, numbers, underscores (_), dashes (-), and dots (.)'
+      'Klucz może zawierać tylko małe litery, cyfry, podkreślniki (_), myślniki (-) i kropki (.)'
     ),
 
   value: z
-    .string({ required_error: 'Setting value is required' })
+    .string({ required_error: 'Wartość ustawienia jest wymagana' })
     .trim()
-    .min(1, 'Setting value cannot be empty'),
+    .min(1, 'Wartość ustawienia nie może być pusta'),
 
   group_name: z
     .string()
     .trim()
-    .max(50, 'Group name cannot exceed 50 characters')
+    .max(50, 'Nazwa grupy nie może przekraczać 50 znaków')
     .default('general'),
 
   description: z
     .string()
     .trim()
-    .max(500, 'Description cannot exceed 500 characters')
+    .max(500, 'Opis nie może przekraczać 500 znaków')
     .optional()
     .nullable()
     .or(z.literal('')),
 });
 
-/**
- * Zod validation schema for updating a single setting item
- */
 export const updateSettingItemSchema = z.object({
   value: z
-    .string({ required_error: 'Setting value is required' })
+    .string({ required_error: 'Wartość ustawienia jest wymagana' })
     .trim()
-    .min(1, 'Setting value cannot be empty'),
+    .min(1, 'Wartość ustawienia nie może być pusta'),
 
   group_name: z
     .string()
     .trim()
-    .max(50, 'Group name cannot exceed 50 characters')
+    .max(50, 'Nazwa grupy nie może przekraczać 50 znaków')
     .default('general'),
 
   description: z
     .string()
     .trim()
-    .max(500, 'Description cannot exceed 500 characters')
+    .max(500, 'Opis nie może przekraczać 500 znaków')
     .optional()
     .nullable()
     .or(z.literal('')),
@@ -144,4 +138,3 @@ export const defaultSettingItemValues = {
   group_name: 'general',
   description: '',
 };
-

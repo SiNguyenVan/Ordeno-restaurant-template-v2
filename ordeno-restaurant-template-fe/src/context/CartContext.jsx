@@ -93,7 +93,7 @@ export function CartProvider({ children }) {
           badge: v.discount_type === 'PERCENT'
             ? `-${v.discount_value}%`
             : `-${Math.round((v.discount_value || 0) / 1000)}K`,
-          expiry: v.end_date ? `Exp: ${v.end_date}` : 'Exp: Daily Refresh',
+          expiry: v.end_date ? `Ważny do: ${v.end_date}` : 'Ważny: Odświeżany codziennie',
         }));
         setAvailableVouchers(normalized);
       }
@@ -363,7 +363,7 @@ export function CartProvider({ children }) {
     const rawCode = typeof voucherOrCode === 'string' ? voucherOrCode : voucherOrCode?.code;
     const code = (rawCode || '').trim().toUpperCase();
     if (!code) {
-      return { success: false, message: 'Please enter a voucher code.' };
+      return { success: false, message: 'Wpisz kod kuponu.' };
     }
 
     const localFound = availableVouchers.find((v) => v.code.toUpperCase() === code);
@@ -373,7 +373,7 @@ export function CartProvider({ children }) {
     const result = await recalculateCart(cart, voucherPayload, deliveryMode);
 
     if (!result) {
-      return { success: false, message: 'Unable to connect to the server to calculate your cart.' };
+      return { success: false, message: 'Nie można połączyć się z serwerem, aby przeliczyć koszyk.' };
     }
 
     // Kiểm tra xem Backend có trả về cảnh báo đối với mã voucher này không
@@ -398,12 +398,12 @@ export function CartProvider({ children }) {
       setActiveVoucher(activeObj);
       return {
         success: true,
-        message: `Applied voucher ${result.applied_voucher.code}! Saved ${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(result.applied_voucher.discount_amount || 0))} PLN`,
+        message: `Zastosowano kupon ${result.applied_voucher.code}! Oszczędzasz ${new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(result.applied_voucher.discount_amount || 0))} PLN`,
       };
     }
 
     setActiveVoucher(null);
-    return { success: false, message: 'Invalid voucher code or order does not meet the requirements.' };
+    return { success: false, message: 'Nieprawidłowy kod kuponu lub zamówienie nie spełnia warunków promocji.' };
   };
 
   const removeVoucher = () => {
@@ -450,7 +450,7 @@ export function CartProvider({ children }) {
     const createdData = res?.data ?? res;
 
     if (!createdData || (!createdData.order_code && !createdData.order_id)) {
-      throw new Error('Unable to create order. Invalid server response.');
+      throw new Error('Nie udało się utworzyć zamówienia. Nieprawidłowa odpowiedź serwera.');
     }
 
     const redirectUri = createdData.redirect_uri;

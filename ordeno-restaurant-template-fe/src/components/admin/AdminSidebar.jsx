@@ -31,12 +31,12 @@ import { useAdminAuth } from '../../context/AdminAuthContext';
 import { useSettings } from '../../context/SettingsContext';
 
 export const ADMIN_NAV_ITEMS = [
-  { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
-  { id: 'orders', label: 'Live Orders', icon: ClipboardList },
-  { id: 'menu', label: 'Menu & Combos', icon: UtensilsCrossed },
-  { id: 'categories', label: 'Categories', icon: FolderKanban },
-  { id: 'vouchers', label: 'Vouchers & Deals', icon: TicketPercent },
-  { id: 'settings', label: 'Restaurant Settings', icon: Sliders },
+  { id: 'dashboard', label: 'Przegląd', icon: LayoutDashboard },
+  { id: 'orders', label: 'Bieżące zamówienia', icon: ClipboardList },
+  { id: 'menu', label: 'Menu i zestawy', icon: UtensilsCrossed },
+  { id: 'categories', label: 'Kategorie', icon: FolderKanban },
+  { id: 'vouchers', label: 'Kupony i promocje', icon: TicketPercent },
+  { id: 'settings', label: 'Ustawienia restauracji', icon: Sliders },
 ];
 
 export const SIDEBAR_WIDTH = 264;
@@ -112,7 +112,7 @@ function SidebarContent({
               variant="caption"
               sx={{ color: '#8C93A0', fontWeight: 600, fontSize: '0.7rem', letterSpacing: '0.04em' }}
             >
-              RESTAURANT CONSOLE
+              PANEL RESTAURACJI
             </Typography>
           </Box>
         </Box>
@@ -131,7 +131,7 @@ function SidebarContent({
               {restaurantName}
             </Typography>
             <Chip
-              label={isOpen ? 'OPEN' : 'CLOSED'}
+              label={isOpen ? 'OTWARTE' : 'ZAMKNIĘTE'}
               size="small"
               sx={{
                 height: 18,
@@ -186,7 +186,7 @@ function SidebarContent({
             textTransform: 'uppercase',
           }}
         >
-          Operations
+          Zarządzanie
         </Typography>
         <List disablePadding sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
           {ADMIN_NAV_ITEMS.map((item) => {
@@ -265,7 +265,7 @@ function SidebarContent({
             },
           }}
         >
-          View Storefront
+          Zobacz stronę sklepu
         </Button>
 
         <Divider sx={{ borderColor: 'rgba(255,255,255,0.08)', mb: 1.75 }} />
@@ -305,7 +305,7 @@ function SidebarContent({
             </Box>
           </Box>
 
-          <Tooltip title="Sign Out">
+          <Tooltip title="Wyloguj się">
             <IconButton
               size="small"
               onClick={handleLogout}

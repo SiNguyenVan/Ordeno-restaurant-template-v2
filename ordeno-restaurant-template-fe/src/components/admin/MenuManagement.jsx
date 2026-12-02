@@ -52,7 +52,7 @@ import {
   UtensilsCrossed,
 } from 'lucide-react';
 const formatVND = (amount) =>
-  new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(amount || 0)) + ' PLN';
+  new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(amount || 0)) + ' PLN';
 import {
   getAdminProducts,
   createAdminProduct,
@@ -164,7 +164,7 @@ export default function MenuManagement({ onShowToast }) {
       }
     } catch (err) {
       console.error('Error fetching products:', err);
-      showToastMsg('Failed to load products from server', 'error');
+      showToastMsg('Nie udało się załadować produktów z serwera', 'error');
     } finally {
       setLoading(false);
     }
@@ -236,10 +236,10 @@ export default function MenuManagement({ onShowToast }) {
 
       if (editingProduct) {
         await updateAdminProduct(editingProduct.id, payload);
-        showToastMsg(`Dish "${payload.name}" updated successfully!`, 'success');
+        showToastMsg(`Danie „${payload.name}” zostało zaktualizowane!`, 'success');
       } else {
         await createAdminProduct(payload);
-        showToastMsg(`New dish "${payload.name}" added to menu!`, 'success');
+        showToastMsg(`Nowe danie „${payload.name}” zostało dodane do menu!`, 'success');
       }
 
       setModalOpen(false);
@@ -248,7 +248,7 @@ export default function MenuManagement({ onShowToast }) {
       const msg =
         typeof err === 'string'
           ? err
-          : err?.response?.data?.message || err?.message || 'An error occurred while saving the dish';
+          : err?.response?.data?.message || err?.message || 'Wystąpił błąd podczas zapisywania dania';
       showToastMsg(msg, 'error');
     }
   };
@@ -258,12 +258,12 @@ export default function MenuManagement({ onShowToast }) {
     if (!productToDelete) return;
     try {
       await deleteAdminProduct(productToDelete.id);
-      showToastMsg(`Dish "${productToDelete.name}" deleted successfully!`, 'success');
+      showToastMsg(`Danie „${productToDelete.name}” zostało usunięte!`, 'success');
       setDeleteDialogOpen(false);
       setProductToDelete(null);
       fetchProducts();
     } catch (err) {
-      const msg = typeof err === 'string' ? err : err?.message || 'Failed to delete dish';
+      const msg = typeof err === 'string' ? err : err?.message || 'Nie udało się usunąć dania';
       showToastMsg(msg, 'error');
     }
   };
@@ -275,9 +275,9 @@ export default function MenuManagement({ onShowToast }) {
       setProducts((prev) =>
         prev.map((p) => (p.id === id ? { ...p, is_available: !p.is_available } : p))
       );
-      showToastMsg('Availability status updated successfully', 'success');
+      showToastMsg('Status dostępności został zaktualizowany', 'success');
     } catch (err) {
-      showToastMsg('Error toggling dish availability', 'error');
+      showToastMsg('Błąd podczas zmiany dostępności dania', 'error');
     }
   };
 
@@ -288,9 +288,9 @@ export default function MenuManagement({ onShowToast }) {
       setProducts((prev) =>
         prev.map((p) => (p.id === id ? { ...p, is_featured: !p.is_featured } : p))
       );
-      showToastMsg('Featured status updated successfully', 'success');
+      showToastMsg('Status polecanego dania został zaktualizowany', 'success');
     } catch (err) {
-      showToastMsg('Error toggling featured status', 'error');
+      showToastMsg('Błąd podczas zmiany statusu polecanego dania', 'error');
     }
   };
 
@@ -308,10 +308,10 @@ export default function MenuManagement({ onShowToast }) {
       >
         <Box>
           <Typography variant="h5" sx={{ fontWeight: 900, color: '#1F2226' }}>
-            Menu & Dishes Management
+            Zarządzanie menu i daniami
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
-            Manage dishes, combos, pricing, and availability with ease.
+            Łatwo zarządzaj daniami, zestawami, cenami i dostępnością.
           </Typography>
         </Box>
 
@@ -324,7 +324,7 @@ export default function MenuManagement({ onShowToast }) {
               border: '1px solid #E5E7EB',
               '&:hover': { bgcolor: '#F9FAFB' },
             }}
-            title="Refresh list"
+            title="Odśwież listę"
           >
             <RefreshCw size={18} className={loading ? 'animate-spin' : ''} />
           </IconButton>
@@ -340,7 +340,7 @@ export default function MenuManagement({ onShowToast }) {
               '&:hover': { bgcolor: '#D73211' },
             }}
           >
-            Add New Dish
+            Dodaj nowe danie
           </Button>
         </Box>
       </Box>
@@ -371,7 +371,7 @@ export default function MenuManagement({ onShowToast }) {
         >
           <TextField
             size="small"
-            placeholder="Search by dish name or description..."
+            placeholder="Szukaj po nazwie lub opisie dania..."
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
             sx={{ minWidth: 260, flexGrow: { xs: 1, md: 0 } }}
@@ -397,7 +397,7 @@ export default function MenuManagement({ onShowToast }) {
             onChange={(e) => handleCategoryFilterChange(e.target.value)}
             sx={{ minWidth: 180, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
-            <MenuItem value="ALL">All Categories ({categoriesList.length})</MenuItem>
+            <MenuItem value="ALL">Wszystkie kategorie ({categoriesList.length})</MenuItem>
             {categoriesList.map((c) => (
               <MenuItem key={c.id} value={c.id}>
                 {c.name}
@@ -411,9 +411,9 @@ export default function MenuManagement({ onShowToast }) {
             onChange={(e) => handleAvailabilityFilterChange(e.target.value)}
             sx={{ minWidth: 160, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
-            <MenuItem value="ALL">All Status</MenuItem>
-            <MenuItem value="AVAILABLE">Available</MenuItem>
-            <MenuItem value="OUT_OF_STOCK">Out of Stock</MenuItem>
+            <MenuItem value="ALL">Wszystkie statusy</MenuItem>
+            <MenuItem value="AVAILABLE">Dostępne</MenuItem>
+            <MenuItem value="OUT_OF_STOCK">Wyprzedane</MenuItem>
           </Select>
 
           <Select
@@ -425,11 +425,11 @@ export default function MenuManagement({ onShowToast }) {
             }}
             sx={{ minWidth: 150, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
-            <MenuItem value="newest">Newest</MenuItem>
-            <MenuItem value="price-asc">Price: Low to High</MenuItem>
-            <MenuItem value="price-desc">Price: High to Low</MenuItem>
-            <MenuItem value="name-asc">Name: A to Z</MenuItem>
-            <MenuItem value="featured">Featured First</MenuItem>
+            <MenuItem value="newest">Najnowsze</MenuItem>
+            <MenuItem value="price-asc">Cena: od najniższej</MenuItem>
+            <MenuItem value="price-desc">Cena: od najwyższej</MenuItem>
+            <MenuItem value="name-asc">Nazwa: A–Z</MenuItem>
+            <MenuItem value="featured">Najpierw polecane</MenuItem>
           </Select>
         </Box>
 
@@ -468,7 +468,7 @@ export default function MenuManagement({ onShowToast }) {
         >
           <CircularProgress size={36} sx={{ color: '#EE4D2D' }} />
           <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-            Loading menu data from server...
+            Ładowanie danych menu z serwera...
           </Typography>
         </Paper>
       ) : products.length === 0 ? (
@@ -485,10 +485,10 @@ export default function MenuManagement({ onShowToast }) {
         >
           <UtensilsCrossed size={48} color="#9CA3AF" style={{ margin: '0 auto 12px' }} />
           <Typography variant="h6" sx={{ fontWeight: 800, color: '#374151' }}>
-            No dishes found
+            Nie znaleziono dań
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5, mb: 2 }}>
-            Try adjusting your search keywords or category filters.
+            Spróbuj zmienić wyszukiwane słowa lub filtry kategorii.
           </Typography>
           <Button
             variant="outlined"
@@ -500,7 +500,7 @@ export default function MenuManagement({ onShowToast }) {
             }}
             sx={{ fontWeight: 700 }}
           >
-            Clear Filters
+            Wyczyść filtry
           </Button>
         </Paper>
       ) : viewMode === 'table' ? (
@@ -518,14 +518,14 @@ export default function MenuManagement({ onShowToast }) {
             <Table>
               <TableHead sx={{ bgcolor: '#F9FAFB' }}>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Dish</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Category</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Price</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Prep Time</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Featured</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Available</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Danie</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Kategoria</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Cena</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Czas przyg.</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Polecane</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Dostępność</TableCell>
                   <TableCell align="right" sx={{ fontWeight: 800, color: '#6C757D' }}>
-                    Actions
+                    Akcje
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -551,7 +551,7 @@ export default function MenuManagement({ onShowToast }) {
                               </Typography>
                               {p.is_combo && (
                                 <Chip
-                                  label="Combo"
+                                  label="Zestaw"
                                   size="small"
                                   sx={{
                                     height: 18,
@@ -568,7 +568,7 @@ export default function MenuManagement({ onShowToast }) {
                               sx={{ color: 'text.secondary', display: 'block', mt: 0.25 }}
                               noWrap
                             >
-                              {p.description || 'No description available'}
+                              {p.description || 'Brak opisu'}
                             </Typography>
                           </Box>
                         </Box>
@@ -576,7 +576,7 @@ export default function MenuManagement({ onShowToast }) {
 
                       <TableCell>
                         <Chip
-                          label={p.category_name || 'Other'}
+                          label={p.category_name || 'Inne'}
                           size="small"
                           sx={{
                             fontWeight: 700,
@@ -605,7 +605,7 @@ export default function MenuManagement({ onShowToast }) {
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                           <Clock size={14} color="#6C757D" />
                           <Typography variant="body2" sx={{ fontWeight: 600, color: '#4A5568' }}>
-                            {p.prep_time_minutes ? `${p.prep_time_minutes}m` : ''}
+                            {p.prep_time_minutes ? `${p.prep_time_minutes} min` : ''}
                           </Typography>
                         </Box>
                       </TableCell>
@@ -615,7 +615,7 @@ export default function MenuManagement({ onShowToast }) {
                           size="small"
                           onClick={() => handleToggleFeatured(p.id)}
                           sx={{ color: p.is_featured ? '#FFB800' : '#D1D5DB' }}
-                          title={p.is_featured ? 'Remove featured' : 'Mark as featured'}
+                          title={p.is_featured ? 'Usuń z polecanych' : 'Oznacz jako polecane'}
                         >
                           <Star size={18} fill={p.is_featured ? '#FFB800' : 'none'} />
                         </IconButton>
@@ -637,7 +637,7 @@ export default function MenuManagement({ onShowToast }) {
                             color: p.is_available ? '#00B14F' : '#DC2626',
                           }}
                         >
-                          {p.is_available ? 'Available' : 'Out of Stock'}
+                          {p.is_available ? 'Dostępne' : 'Wyprzedane'}
                         </Typography>
                       </TableCell>
 
@@ -647,7 +647,7 @@ export default function MenuManagement({ onShowToast }) {
                             size="small"
                             onClick={() => handleOpenEdit(p)}
                             sx={{ color: '#4A5568' }}
-                            title="Edit dish"
+                            title="Edytuj danie"
                           >
                             <Edit2 size={16} />
                           </IconButton>
@@ -658,7 +658,7 @@ export default function MenuManagement({ onShowToast }) {
                               setDeleteDialogOpen(true);
                             }}
                             sx={{ color: '#EF4444' }}
-                            title="Delete dish"
+                            title="Usuń danie"
                           >
                             <Trash2 size={16} />
                           </IconButton>
@@ -706,7 +706,7 @@ export default function MenuManagement({ onShowToast }) {
                     />
                     {p.is_combo && (
                       <Chip
-                        label="Combo"
+                        label="Zestaw"
                         size="small"
                         sx={{
                           position: 'absolute',
@@ -745,7 +745,7 @@ export default function MenuManagement({ onShowToast }) {
                       }}
                     >
                       <Chip
-                        label={p.category_name || 'Other'}
+                        label={p.category_name || 'Inne'}
                         size="small"
                         sx={{
                           height: 20,
@@ -759,7 +759,7 @@ export default function MenuManagement({ onShowToast }) {
                         variant="caption"
                         sx={{ color: 'text.secondary', fontWeight: 600 }}
                       >
-                        {p.prep_time_minutes ? `${p.prep_time_minutes} mins` : ''}
+                        {p.prep_time_minutes ? `${p.prep_time_minutes} min` : ''}
                       </Typography>
                     </Box>
 
@@ -782,7 +782,7 @@ export default function MenuManagement({ onShowToast }) {
                         flexGrow: 1,
                       }}
                     >
-                      {p.description || 'No description available'}
+                      {p.description || 'Brak opisu'}
                     </Typography>
 
                     <Box
@@ -849,11 +849,11 @@ export default function MenuManagement({ onShowToast }) {
           }}
         >
           <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-            Showing{' '}
+            Wyświetlanie{' '}
             <strong style={{ color: '#1F2226' }}>
               {(page - 1) * limit + 1} - {Math.min(page * limit, pagination.total)}
             </strong>{' '}
-            of <strong style={{ color: '#1F2226' }}>{pagination.total}</strong> dishes
+            z <strong style={{ color: '#1F2226' }}>{pagination.total}</strong> dań
           </Typography>
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -866,9 +866,9 @@ export default function MenuManagement({ onShowToast }) {
               }}
               sx={{ height: 36, fontSize: '0.82rem', fontWeight: 600 }}
             >
-              <MenuItem value={5}>5 dishes / page</MenuItem>
-              <MenuItem value={10}>10 dishes / page</MenuItem>
-              <MenuItem value={20}>20 dishes / page</MenuItem>
+              <MenuItem value={5}>5 dań / strona</MenuItem>
+              <MenuItem value={10}>10 dań / strona</MenuItem>
+              <MenuItem value={20}>20 dań / strona</MenuItem>
             </Select>
 
             <Pagination
@@ -888,7 +888,7 @@ export default function MenuManagement({ onShowToast }) {
       <Dialog open={modalOpen} onClose={() => setModalOpen(false)} maxWidth="sm" fullWidth>
         <Box component="form" onSubmit={handleSubmit(onSubmitProduct)}>
           <DialogTitle sx={{ fontWeight: 800 }}>
-            {editingProduct ? 'Edit Dish & Pricing' : 'Add New Dish to Menu'}
+            {editingProduct ? 'Edytuj danie i cenę' : 'Dodaj nowe danie do menu'}
           </DialogTitle>
           <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 1 }}>
             {/* Dish name */}
@@ -896,7 +896,7 @@ export default function MenuManagement({ onShowToast }) {
               required
               fullWidth
               size="small"
-              label="Dish Name / Combo"
+              label="Nazwa dania / zestawu"
               {...register('name')}
               error={Boolean(errors.name)}
               helperText={errors.name?.message}
@@ -908,7 +908,7 @@ export default function MenuManagement({ onShowToast }) {
                 select
                 fullWidth
                 size="small"
-                label="Category"
+                label="Kategoria"
                 defaultValue={categoriesList[0]?.id || 1}
                 {...register('category_id')}
                 error={Boolean(errors.category_id)}
@@ -924,7 +924,7 @@ export default function MenuManagement({ onShowToast }) {
               <TextField
                 fullWidth
                 size="small"
-                label="Prep Time (Minutes)"
+                label="Czas przygotowania (minuty)"
                 type="number"
                 {...register('prep_time_minutes')}
                 error={Boolean(errors.prep_time_minutes)}
@@ -938,7 +938,7 @@ export default function MenuManagement({ onShowToast }) {
                 required
                 fullWidth
                 size="small"
-                label="Selling Price (VND)"
+                label="Cena sprzedaży (PLN)"
                 type="number"
                 {...register('price')}
                 error={Boolean(errors.price)}
@@ -947,7 +947,7 @@ export default function MenuManagement({ onShowToast }) {
               <TextField
                 fullWidth
                 size="small"
-                label="Original / Promo Price (VND)"
+                label="Cena regularna / przed promocją (PLN)"
                 type="number"
                 {...register('original_price')}
                 error={Boolean(errors.original_price)}
@@ -959,10 +959,10 @@ export default function MenuManagement({ onShowToast }) {
             <TextField
               fullWidth
               size="small"
-              label="Image URL"
+              label="URL zdjęcia"
               {...register('image_url')}
               error={Boolean(errors.image_url)}
-              helperText={errors.image_url?.message || 'Enter direct image URL (http:// or https://)'}
+              helperText={errors.image_url?.message || 'Podaj bezpośredni link do zdjęcia (http:// lub https://)'}
             />
 
             {previewImageUrl && (
@@ -984,7 +984,7 @@ export default function MenuManagement({ onShowToast }) {
                 />
                 <Box>
                   <Typography variant="caption" sx={{ fontWeight: 700, color: '#334155' }}>
-                    Image preview
+                    Podgląd zdjęcia
                   </Typography>
                   <Typography
                     variant="caption"
@@ -1003,7 +1003,7 @@ export default function MenuManagement({ onShowToast }) {
               multiline
               rows={3}
               size="small"
-              label="Detailed Description & Ingredients"
+              label="Szczegółowy opis i składniki"
               {...register('description')}
               error={Boolean(errors.description)}
               helperText={errors.description?.message}
@@ -1025,7 +1025,7 @@ export default function MenuManagement({ onShowToast }) {
                     }
                     label={
                       <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                        Combo Meal
+                        Zestaw (Combo)
                       </Typography>
                     }
                   />
@@ -1046,7 +1046,7 @@ export default function MenuManagement({ onShowToast }) {
                     }
                     label={
                       <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                        Featured / Best Seller
+                        Polecane / Bestseller
                       </Typography>
                     }
                   />
@@ -1067,7 +1067,7 @@ export default function MenuManagement({ onShowToast }) {
                     }
                     label={
                       <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                        Available for Order
+                        Dostępne do zamówienia
                       </Typography>
                     }
                   />
@@ -1081,7 +1081,7 @@ export default function MenuManagement({ onShowToast }) {
               sx={{ color: '#6C757D', fontWeight: 700 }}
               disabled={isSubmitting}
             >
-              Cancel
+              Anuluj
             </Button>
             <Button
               type="submit"
@@ -1096,9 +1096,9 @@ export default function MenuManagement({ onShowToast }) {
               {isSubmitting ? (
                 <CircularProgress size={22} color="inherit" />
               ) : editingProduct ? (
-                'Save Changes'
+                'Zapisz zmiany'
               ) : (
-                'Create Dish'
+                'Dodaj danie'
               )}
             </Button>
           </DialogActions>
@@ -1112,11 +1112,11 @@ export default function MenuManagement({ onShowToast }) {
         maxWidth="xs"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 800 }}>Confirm Delete Dish</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 800 }}>Potwierdź usunięcie dania</DialogTitle>
         <DialogContent>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Are you sure you want to remove <strong>{productToDelete?.name}</strong> from the menu?
-            The dish will be moved to archive (soft-deleted).
+            Czy na pewno chcesz usunąć <strong>{productToDelete?.name}</strong> z menu?
+            Danie zostanie przeniesione do archiwum.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ p: 2 }}>
@@ -1124,7 +1124,7 @@ export default function MenuManagement({ onShowToast }) {
             onClick={() => setDeleteDialogOpen(false)}
             sx={{ color: '#6C757D', fontWeight: 700 }}
           >
-            Cancel
+            Anuluj
           </Button>
           <Button
             onClick={handleConfirmDelete}
@@ -1132,7 +1132,7 @@ export default function MenuManagement({ onShowToast }) {
             color="error"
             sx={{ fontWeight: 800 }}
           >
-            Delete Dish
+            Usuń danie
           </Button>
         </DialogActions>
       </Dialog>

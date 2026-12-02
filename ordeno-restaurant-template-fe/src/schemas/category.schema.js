@@ -1,69 +1,37 @@
 import { z } from 'zod';
 
 /**
- * Validation schema for creating a category
- * Note: Slug is automatically generated on Backend via slugify from name.
+ * Schemat walidacji tworzenia kategorii
  */
 export const createCategorySchema = z.object({
   name: z
-    .string({ required_error: 'Please enter category name' })
+    .string({ required_error: 'Podaj nazwę kategorii' })
     .trim()
-    .min(2, 'Category name must be at least 2 characters')
-    .max(100, 'Category name must not exceed 100 characters'),
+    .min(2, 'Nazwa kategorii musi mieć co najmniej 2 znaki')
+    .max(100, 'Nazwa kategorii nie może przekraczać 100 znaków'),
   display_order: z.coerce
-    .number({ invalid_type_error: 'Display order must be a number' })
-    .int('Display order must be an integer')
-    .min(0, 'Display order must be greater than or equal to 0')
+    .number({ invalid_type_error: 'Kolejność wyświetlania musi być liczbą' })
+    .int('Kolejność wyświetlania musi być liczbą całkowitą')
+    .min(0, 'Kolejność wyświetlania musi być większa lub równa 0')
     .default(1),
   image_url: z
     .string()
     .trim()
-    .url('Image URL must be a valid URL (starting with http:// or https://)')
+    .url('Adres URL zdjęcia musi być poprawnym linkiem (http:// lub https://)')
     .or(z.literal(''))
     .optional()
     .nullable(),
   description: z
     .string()
     .trim()
-    .max(500, 'Description must not exceed 500 characters')
+    .max(500, 'Opis nie może przekraczać 500 znaków')
     .optional()
     .nullable(),
   is_active: z.boolean().default(true),
 });
 
-/**
- * Validation schema for updating a category
- */
-export const updateCategorySchema = z.object({
-  name: z
-    .string({ required_error: 'Please enter category name' })
-    .trim()
-    .min(2, 'Category name must be at least 2 characters')
-    .max(100, 'Category name must not exceed 100 characters'),
-  display_order: z.coerce
-    .number({ invalid_type_error: 'Display order must be a number' })
-    .int('Display order must be an integer')
-    .min(0, 'Display order must be greater than or equal to 0')
-    .default(1),
-  image_url: z
-    .string()
-    .trim()
-    .url('Image URL must be a valid URL (starting with http:// or https://)')
-    .or(z.literal(''))
-    .optional()
-    .nullable(),
-  description: z
-    .string()
-    .trim()
-    .max(500, 'Description must not exceed 500 characters')
-    .optional()
-    .nullable(),
-  is_active: z.boolean().default(true),
-});
+export const updateCategorySchema = createCategorySchema;
 
-/**
- * Default form values when creating a new category
- */
 export const defaultCategoryValues = {
   name: '',
   display_order: 1,
@@ -71,4 +39,3 @@ export const defaultCategoryValues = {
   description: '',
   is_active: true,
 };
-

@@ -47,7 +47,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 const formatVND = (amount) =>
-  new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(amount || 0)) + ' PLN';
+  new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(amount || 0)) + ' PLN';
 import {
   createVoucherSchema,
   updateVoucherSchema,
@@ -112,7 +112,7 @@ export default function VouchersManagement({ onShowToast }) {
       setVouchers(list);
     } catch (err) {
       console.error('Error fetching vouchers:', err);
-      const msg = typeof err === 'string' ? err : err?.message || 'Failed to load vouchers list from server';
+      const msg = typeof err === 'string' ? err : err?.message || 'Nie udało się załadować listy kuponów z serwera';
       showToastMsg(msg, 'error');
     } finally {
       setLoading(false);
@@ -171,10 +171,10 @@ export default function VouchersManagement({ onShowToast }) {
 
       if (editingVoucher) {
         await updateAdminVoucher(editingVoucher.id, payload);
-        showToastMsg(`Voucher "${payload.code}" updated successfully!`, 'success');
+        showToastMsg(`Kupon „${payload.code}” został zaktualizowany!`, 'success');
       } else {
         await createAdminVoucher(payload);
-        showToastMsg(`New voucher "${payload.code}" created successfully!`, 'success');
+        showToastMsg(`Nowy kupon „${payload.code}” został utworzony!`, 'success');
       }
 
       setModalOpen(false);
@@ -184,7 +184,7 @@ export default function VouchersManagement({ onShowToast }) {
       const msg =
         typeof err === 'string'
           ? err
-          : err?.response?.data?.message || err?.message || 'An error occurred while saving voucher';
+          : err?.response?.data?.message || err?.message || 'Wystąpił błąd podczas zapisywania kuponu';
       showToastMsg(msg, 'error');
     }
   };
@@ -201,7 +201,7 @@ export default function VouchersManagement({ onShowToast }) {
         prev.map((v) => (v.id === voucher.id ? { ...v, is_active: newActive } : v))
       );
       showToastMsg(
-        `Voucher "${voucher.code}" ${newActive ? 'activated' : 'deactivated'} successfully!`,
+        `Kupon „${voucher.code}” został ${newActive ? 'aktywowany' : 'dezaktywowany'}!`,
         'success'
       );
     } catch (err) {
@@ -209,7 +209,7 @@ export default function VouchersManagement({ onShowToast }) {
       const msg =
         typeof err === 'string'
           ? err
-          : err?.response?.data?.message || err?.message || 'Failed to update voucher status';
+          : err?.response?.data?.message || err?.message || 'Nie udało się zaktualizować statusu kuponu';
       showToastMsg(msg, 'error');
     } finally {
       setActionLoading(false);
@@ -222,7 +222,7 @@ export default function VouchersManagement({ onShowToast }) {
     setActionLoading(true);
     try {
       await deleteAdminVoucher(voucherToDelete.id);
-      showToastMsg(`Voucher "${voucherToDelete.code}" deleted successfully!`, 'success');
+      showToastMsg(`Kupon „${voucherToDelete.code}” został usunięty!`, 'success');
       setDeleteDialogOpen(false);
       setVoucherToDelete(null);
       fetchVouchers();
@@ -231,7 +231,7 @@ export default function VouchersManagement({ onShowToast }) {
       const msg =
         typeof err === 'string'
           ? err
-          : err?.response?.data?.message || err?.message || 'Failed to delete voucher';
+          : err?.response?.data?.message || err?.message || 'Nie udało się usunąć kuponu';
       showToastMsg(msg, 'error');
     } finally {
       setActionLoading(false);
@@ -241,7 +241,7 @@ export default function VouchersManagement({ onShowToast }) {
   // Copy voucher code to Clipboard
   const handleCopyCode = (code) => {
     navigator.clipboard.writeText(code);
-    showToastMsg(`Voucher code ${code} copied to clipboard!`, 'info');
+    showToastMsg(`Kod kuponu ${code} został skopiowany do schowka!`, 'info');
   };
 
   // Filtered vouchers list based on search, status, type
@@ -284,10 +284,10 @@ export default function VouchersManagement({ onShowToast }) {
       >
         <Box>
           <Typography variant="h5" sx={{ fontWeight: 900, color: '#1F2226' }}>
-            Vouchers & Deals Management
+            Zarządzanie kuponami i promocjami
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
-            Create promotional campaigns, percentage discounts, or fixed cash vouchers.
+            Twórz kampanie promocyjne, rabaty procentowe lub kwotowe.
           </Typography>
         </Box>
 
@@ -300,7 +300,7 @@ export default function VouchersManagement({ onShowToast }) {
               border: '1px solid #E5E7EB',
               '&:hover': { bgcolor: '#F9FAFB' },
             }}
-            title="Refresh list"
+            title="Odśwież listę"
           >
             <RefreshCw size={18} className={loading ? 'animate-spin' : ''} />
           </IconButton>
@@ -316,7 +316,7 @@ export default function VouchersManagement({ onShowToast }) {
               '&:hover': { bgcolor: '#D73211' },
             }}
           >
-            Create New Voucher
+            Utwórz nowy kupon
           </Button>
         </Box>
       </Box>
@@ -332,7 +332,7 @@ export default function VouchersManagement({ onShowToast }) {
               variant="caption"
               sx={{ color: 'text.secondary', fontWeight: 700, textTransform: 'uppercase' }}
             >
-              Active Campaigns
+              Aktywne kampanie
             </Typography>
             <Typography variant="h5" sx={{ fontWeight: 900, color: '#1F2226', mt: 0.5 }}>
               {activeCount} / {vouchers.length}
@@ -348,10 +348,10 @@ export default function VouchersManagement({ onShowToast }) {
               variant="caption"
               sx={{ color: 'text.secondary', fontWeight: 700, textTransform: 'uppercase' }}
             >
-              Total Redemptions
+              Łączna liczba użyć
             </Typography>
             <Typography variant="h5" sx={{ fontWeight: 900, color: '#EE4D2D', mt: 0.5 }}>
-              {totalUsed.toLocaleString('en-US')}
+              {totalUsed.toLocaleString('pl-PL')}
             </Typography>
           </Paper>
         </Grid>
@@ -364,7 +364,7 @@ export default function VouchersManagement({ onShowToast }) {
               variant="caption"
               sx={{ color: 'text.secondary', fontWeight: 700, textTransform: 'uppercase' }}
             >
-              Estimated Customer Savings
+              Szacowane oszczędności klientów
             </Typography>
             <Typography variant="h5" sx={{ fontWeight: 900, color: '#00B14F', mt: 0.5 }}>
               {formatVND(totalUsed * 25000)}
@@ -391,7 +391,7 @@ export default function VouchersManagement({ onShowToast }) {
         <Box sx={{ flexGrow: 1, minWidth: { xs: '100%', sm: 280, md: 360 }, display: 'flex', gap: 1 }}>
           <TextField
             size="small"
-            placeholder="Search by voucher code, campaign title..."
+            placeholder="Szukaj po kodzie kuponu lub nazwie kampanii..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             fullWidth
@@ -414,7 +414,7 @@ export default function VouchersManagement({ onShowToast }) {
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap', width: { xs: '100%', sm: 'auto' } }}>
           <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-            Type:
+            Typ:
           </Typography>
           <Select
             size="small"
@@ -422,9 +422,9 @@ export default function VouchersManagement({ onShowToast }) {
             onChange={(e) => setTypeFilter(e.target.value)}
             sx={{ minWidth: 140, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
-            <MenuItem value="ALL">All Types</MenuItem>
-            <MenuItem value="PERCENT">Percentage (%)</MenuItem>
-            <MenuItem value="FIXED">Fixed Amount (VND)</MenuItem>
+            <MenuItem value="ALL">Wszystkie typy</MenuItem>
+            <MenuItem value="PERCENT">Procentowy (%)</MenuItem>
+            <MenuItem value="FIXED">Kwotowy (PLN)</MenuItem>
           </Select>
 
           <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
@@ -436,9 +436,9 @@ export default function VouchersManagement({ onShowToast }) {
             onChange={(e) => setStatusFilter(e.target.value)}
             sx={{ minWidth: 140, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
-            <MenuItem value="ALL">All</MenuItem>
-            <MenuItem value="ACTIVE">Active</MenuItem>
-            <MenuItem value="INACTIVE">Inactive</MenuItem>
+            <MenuItem value="ALL">Wszystkie</MenuItem>
+            <MenuItem value="ACTIVE">Aktywne</MenuItem>
+            <MenuItem value="INACTIVE">Nieaktywne</MenuItem>
           </Select>
         </Box>
       </Paper>
@@ -461,7 +461,7 @@ export default function VouchersManagement({ onShowToast }) {
         >
           <CircularProgress size={36} sx={{ color: '#EE4D2D' }} />
           <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-            Loading voucher data from server...
+            Ładowanie kuponów z serwera...
           </Typography>
         </Paper>
       ) : filteredVouchers.length === 0 ? (
@@ -477,16 +477,16 @@ export default function VouchersManagement({ onShowToast }) {
         >
           <TicketPercent size={48} color="#9CA3AF" style={{ margin: '0 auto 12px' }} />
           <Typography variant="h6" sx={{ fontWeight: 800, color: '#374151' }}>
-            {vouchers.length === 0 ? 'No vouchers created yet' : 'No matching vouchers found'}
+            {vouchers.length === 0 ? 'Nie utworzono jeszcze żadnych kuponów' : 'Nie znaleziono pasujących kuponów'}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5, mb: 2 }}>
             {vouchers.length === 0
-              ? 'Click "Create New Voucher" to start your first promotional campaign.'
-              : 'Try searching with different keywords or adjusting the filters.'}
+              ? 'Kliknij „Utwórz nowy kupon”, aby rozpocząć pierwszą kampanię promocyjną.'
+              : 'Spróbuj wyszukać inne słowa kluczowe lub zmienić filtry.'}
           </Typography>
           {vouchers.length === 0 && (
             <Button variant="contained" onClick={handleOpenAdd} sx={{ bgcolor: '#EE4D2D', fontWeight: 800 }}>
-              Create First Voucher
+              Utwórz pierwszy kupon
             </Button>
           )}
         </Paper>
@@ -505,15 +505,15 @@ export default function VouchersManagement({ onShowToast }) {
             <Table>
               <TableHead sx={{ bgcolor: '#F9FAFB' }}>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Voucher Code</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Campaign & Description</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Discount</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Min Order</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Usage</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Validity</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Kod kuponu</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Kampania i opis</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Rabat</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Min. zamówienie</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Wykorzystanie</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Ważność</TableCell>
                   <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Status</TableCell>
                   <TableCell align="right" sx={{ fontWeight: 800, color: '#6C757D' }}>
-                    Actions
+                    Akcje
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -540,7 +540,7 @@ export default function VouchersManagement({ onShowToast }) {
                               fontSize: '0.8rem',
                             }}
                           />
-                          <Tooltip title="Copy code">
+                          <Tooltip title="Kopiuj kod">
                             <IconButton size="small" onClick={() => handleCopyCode(v.code)}>
                               <Copy size={13} color="#9CA3AF" />
                             </IconButton>
@@ -566,7 +566,7 @@ export default function VouchersManagement({ onShowToast }) {
                             maxWidth: 260,
                           }}
                         >
-                          {v.description || 'No additional description'}
+                          {v.description || 'Brak dodatkowego opisu'}
                         </Typography>
                       </TableCell>
 
@@ -576,7 +576,7 @@ export default function VouchersManagement({ onShowToast }) {
                           sx={{ fontWeight: 800, color: '#EE4D2D' }}
                         >
                           {v.discount_type === 'PERCENT'
-                            ? `${v.discount_value}% OFF`
+                            ? `-${v.discount_value}%`
                             : `-${formatVND(v.discount_value)}`}
                         </Typography>
                         {v.discount_type === 'PERCENT' && v.max_discount_amount && (
@@ -584,14 +584,14 @@ export default function VouchersManagement({ onShowToast }) {
                             variant="caption"
                             sx={{ color: 'text.secondary', display: 'block' }}
                           >
-                            Max: {formatVND(v.max_discount_amount)}
+                            Maks.: {formatVND(v.max_discount_amount)}
                           </Typography>
                         )}
                       </TableCell>
 
                       <TableCell>
                         <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                          {v.min_order_amount ? formatVND(v.min_order_amount) : 'None required'}
+                          {v.min_order_amount ? formatVND(v.min_order_amount) : 'Brak wymogu'}
                         </Typography>
                       </TableCell>
 
@@ -622,7 +622,7 @@ export default function VouchersManagement({ onShowToast }) {
                         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.2 }}>
                           {v.start_date && (
                             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                              From: {String(v.start_date).split('T')[0]}
+                              Od: {String(v.start_date).split('T')[0]}
                             </Typography>
                           )}
                           <Typography
@@ -633,7 +633,7 @@ export default function VouchersManagement({ onShowToast }) {
                               fontWeight: 600,
                             }}
                           >
-                            {v.end_date ? `Until: ${String(v.end_date).split('T')[0]}` : 'Lifetime / No expiry'}
+                            {v.end_date ? `Do: ${String(v.end_date).split('T')[0]}` : 'Bezterminowo'}
                           </Typography>
                         </Box>
                       </TableCell>
@@ -648,7 +648,7 @@ export default function VouchersManagement({ onShowToast }) {
                             disabled={actionLoading}
                           />
                           <Chip
-                            label={v.is_active ? 'Active' : 'Inactive'}
+                            label={v.is_active ? 'Aktywny' : 'Nieaktywny'}
                             size="small"
                             sx={{
                               fontSize: '0.68rem',
@@ -667,7 +667,7 @@ export default function VouchersManagement({ onShowToast }) {
                             size="small"
                             onClick={() => handleOpenEdit(v)}
                             sx={{ color: '#4A5568', '&:hover': { bgcolor: '#F3F4F6' } }}
-                            title="Edit voucher"
+                            title="Edytuj kupon"
                           >
                             <Edit2 size={16} />
                           </IconButton>
@@ -678,7 +678,7 @@ export default function VouchersManagement({ onShowToast }) {
                               setDeleteDialogOpen(true);
                             }}
                             sx={{ color: '#EF4444', '&:hover': { bgcolor: '#FEE2E2' } }}
-                            title="Delete voucher"
+                            title="Usuń kupon"
                           >
                             <Trash2 size={16} />
                           </IconButton>
@@ -694,8 +694,8 @@ export default function VouchersManagement({ onShowToast }) {
           {/* Table footer showing total vouchers count */}
           <Box sx={{ p: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #ECEEF1' }}>
             <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-              Total <strong style={{ color: '#1F2226' }}>{filteredVouchers.length}</strong> vouchers
-              {filteredVouchers.length !== vouchers.length && ` (Filtered from ${vouchers.length} vouchers)`}
+              Łącznie <strong style={{ color: '#1F2226' }}>{filteredVouchers.length}</strong> kuponów
+              {filteredVouchers.length !== vouchers.length && ` (przefiltrowano z ${vouchers.length} kuponów)`}
             </Typography>
           </Box>
         </Paper>
@@ -705,7 +705,7 @@ export default function VouchersManagement({ onShowToast }) {
       <Dialog open={modalOpen} onClose={() => setModalOpen(false)} maxWidth="sm" fullWidth>
         <Box component="form" onSubmit={handleSubmit(onSubmitVoucher)}>
           <DialogTitle sx={{ fontWeight: 800 }}>
-            {editingVoucher ? `Edit Voucher "${editingVoucher.code}"` : 'Create New Voucher'}
+            {editingVoucher ? `Edytuj kupon „${editingVoucher.code}”` : 'Utwórz nowy kupon'}
           </DialogTitle>
           <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 1 }}>
             {/* Voucher Code & Discount Type */}
@@ -714,7 +714,7 @@ export default function VouchersManagement({ onShowToast }) {
                 required
                 fullWidth
                 size="small"
-                label="Voucher Code (e.g. SAVE20K)"
+                label="Kod kuponu (np. RABAT20)"
                 {...register('code')}
                 error={Boolean(errors.code)}
                 helperText={errors.code?.message}
@@ -729,14 +729,14 @@ export default function VouchersManagement({ onShowToast }) {
                     select
                     fullWidth
                     size="small"
-                    label="Discount Type"
+                    label="Typ rabatu"
                     value={field.value}
                     onChange={field.onChange}
                     error={Boolean(errors.discount_type)}
                     helperText={errors.discount_type?.message}
                   >
-                    <MenuItem value="FIXED">Fixed Amount (VND)</MenuItem>
-                    <MenuItem value="PERCENT">Percentage (%)</MenuItem>
+                    <MenuItem value="FIXED">Kwotowy (PLN)</MenuItem>
+                    <MenuItem value="PERCENT">Procentowy (%)</MenuItem>
                   </TextField>
                 )}
               />
@@ -747,7 +747,7 @@ export default function VouchersManagement({ onShowToast }) {
               required
               fullWidth
               size="small"
-              label="Campaign Title (e.g. 20K Off for New Users)"
+              label="Nazwa kampanii (np. 20 PLN zniżki dla nowych klientów)"
               {...register('title')}
               error={Boolean(errors.title)}
               helperText={errors.title?.message}
@@ -761,8 +761,8 @@ export default function VouchersManagement({ onShowToast }) {
                 size="small"
                 label={
                   selectedDiscountType === 'PERCENT'
-                    ? 'Discount Percentage (%) [1 - 100]'
-                    : 'Discount Amount (VND)'
+                    ? 'Wartość rabatu (%) [1 - 100]'
+                    : 'Kwota rabatu (PLN)'
                 }
                 type="number"
                 {...register('discount_value')}
@@ -773,7 +773,7 @@ export default function VouchersManagement({ onShowToast }) {
               <TextField
                 fullWidth
                 size="small"
-                label="Minimum Order Amount (VND)"
+                label="Minimalna kwota zamówienia (PLN)"
                 type="number"
                 {...register('min_order_amount')}
                 error={Boolean(errors.min_order_amount)}
@@ -786,11 +786,11 @@ export default function VouchersManagement({ onShowToast }) {
               <TextField
                 fullWidth
                 size="small"
-                label="Maximum Discount Amount (VND)"
+                label="Maksymalna kwota rabatu (PLN)"
                 type="number"
                 {...register('max_discount_amount')}
                 error={Boolean(errors.max_discount_amount)}
-                helperText={errors.max_discount_amount?.message || 'Leave blank for unlimited discount ceiling'}
+                helperText={errors.max_discount_amount?.message || 'Pozostaw puste, aby nie ustawiać limitu rabatu'}
               />
             )}
 
@@ -799,7 +799,7 @@ export default function VouchersManagement({ onShowToast }) {
               <Box sx={{ flex: 1 }}>
                 <Typography variant="body2" sx={{ fontWeight: 700, color: '#374151', mb: 0.8, display: 'flex', alignItems: 'center', gap: 0.8 }}>
                   <Calendar size={15} color="#EE4D2D" />
-                  Start Date
+                  Data rozpoczęcia
                 </Typography>
                 <TextField
                   fullWidth
@@ -807,7 +807,7 @@ export default function VouchersManagement({ onShowToast }) {
                   type="date"
                   {...register('start_date')}
                   error={Boolean(errors.start_date)}
-                  helperText={errors.start_date?.message || 'Leave blank to apply immediately'}
+                  helperText={errors.start_date?.message || 'Pozostaw puste, aby obowiązywał od razu'}
                   sx={{
                     bgcolor: '#FFF',
                     '& .MuiOutlinedInput-root': {
@@ -820,7 +820,7 @@ export default function VouchersManagement({ onShowToast }) {
               <Box sx={{ flex: 1 }}>
                 <Typography variant="body2" sx={{ fontWeight: 700, color: '#374151', mb: 0.8, display: 'flex', alignItems: 'center', gap: 0.8 }}>
                   <Calendar size={15} color="#EE4D2D" />
-                  End Date
+                  Data zakończenia
                 </Typography>
                 <TextField
                   fullWidth
@@ -828,7 +828,7 @@ export default function VouchersManagement({ onShowToast }) {
                   type="date"
                   {...register('end_date')}
                   error={Boolean(errors.end_date)}
-                  helperText={errors.end_date?.message || 'Leave blank for lifetime validity'}
+                  helperText={errors.end_date?.message || 'Pozostaw puste dla ważności bezterminowej'}
                   sx={{
                     bgcolor: '#FFF',
                     '& .MuiOutlinedInput-root': {
@@ -843,7 +843,7 @@ export default function VouchersManagement({ onShowToast }) {
             <TextField
               fullWidth
               size="small"
-              label="Total Usage Limit"
+              label="Łączny limit użyć"
               type="number"
               {...register('usage_limit')}
               error={Boolean(errors.usage_limit)}
@@ -856,7 +856,7 @@ export default function VouchersManagement({ onShowToast }) {
               multiline
               rows={2.5}
               size="small"
-              label="Description & Terms of Use"
+              label="Opis i warunki korzystania"
               {...register('description')}
               error={Boolean(errors.description)}
               helperText={errors.description?.message}
@@ -877,7 +877,7 @@ export default function VouchersManagement({ onShowToast }) {
                   }
                   label={
                     <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                      Activate Immediately
+                      Aktywuj natychmiast
                     </Typography>
                   }
                 />
@@ -890,7 +890,7 @@ export default function VouchersManagement({ onShowToast }) {
               sx={{ color: '#6C757D', fontWeight: 700 }}
               disabled={isSubmitting}
             >
-              Cancel
+              Anuluj
             </Button>
             <Button
               type="submit"
@@ -905,9 +905,9 @@ export default function VouchersManagement({ onShowToast }) {
               {isSubmitting ? (
                 <CircularProgress size={20} color="inherit" />
               ) : editingVoucher ? (
-                'Save Changes'
+                'Zapisz zmiany'
               ) : (
-                'Issue Voucher'
+                'Utwórz kupon'
               )}
             </Button>
           </DialogActions>
@@ -923,17 +923,17 @@ export default function VouchersManagement({ onShowToast }) {
       >
         <DialogTitle sx={{ fontWeight: 800, display: 'flex', alignItems: 'center', gap: 1 }}>
           <AlertTriangle size={22} color="#DC2626" />
-          Confirm Delete Voucher
+          Potwierdź usunięcie kuponu
         </DialogTitle>
         <DialogContent>
           <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
-            Are you sure you want to delete voucher{' '}
-            <strong style={{ color: '#EE4D2D' }}>{voucherToDelete?.code}</strong>? Customers will no
-            longer be able to use this voucher at checkout.
+            Czy na pewno chcesz usunąć kupon{' '}
+            <strong style={{ color: '#EE4D2D' }}>{voucherToDelete?.code}</strong>? Klienci nie
+            będą już mogli użyć go przy składaniu zamówienia.
           </Typography>
           {voucherToDelete?.used_count > 0 && (
             <Alert severity="info" sx={{ mt: 1, fontSize: '0.82rem', fontWeight: 600 }}>
-              This voucher has already been redeemed <strong>{voucherToDelete.used_count} time(s)</strong>.
+              Ten kupon został już wykorzystany <strong>{voucherToDelete.used_count} raz(y)</strong>.
             </Alert>
           )}
         </DialogContent>
@@ -943,7 +943,7 @@ export default function VouchersManagement({ onShowToast }) {
             sx={{ color: '#6C757D', fontWeight: 700 }}
             disabled={actionLoading}
           >
-            Cancel
+            Anuluj
           </Button>
           <Button
             onClick={handleConfirmDelete}
@@ -952,7 +952,7 @@ export default function VouchersManagement({ onShowToast }) {
             disabled={actionLoading}
             sx={{ fontWeight: 800 }}
           >
-            {actionLoading ? <CircularProgress size={20} color="inherit" /> : 'Delete Voucher'}
+            {actionLoading ? <CircularProgress size={20} color="inherit" /> : 'Usuń kupon'}
           </Button>
         </DialogActions>
       </Dialog>

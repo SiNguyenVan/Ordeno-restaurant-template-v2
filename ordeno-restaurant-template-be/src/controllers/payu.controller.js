@@ -38,7 +38,6 @@ class PayUController {
       const payuStatus = payuOrder?.status;
 
       const order = orderRepository.findByPayUOrderId(payuOrder.orderId);
-
       if (payuStatus !== PAYU_STATUS.COMPLETED) {
         if (order && order.payment_status !== PAYMENT_STATUS.PAID && FAILED_PAYU_STATUSES.includes(payuStatus)) {
           orderRepository.updatePaymentStatus(order.id, PAYMENT_STATUS.FAILED);

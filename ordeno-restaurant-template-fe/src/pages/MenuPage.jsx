@@ -47,7 +47,7 @@ export default function MenuPage() {
     totalPages: 1,
   });
   const [categories, setCategories] = useState([
-    { id: 'all', name: 'All Foods', iconName: 'Flame' },
+    { id: 'all', name: 'Wszystkie dania', iconName: 'Flame' },
   ]);
   const [loading, setLoading] = useState(true);
 
@@ -57,7 +57,7 @@ export default function MenuPage() {
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
           setCategories([
-            { id: 'all', name: 'All Foods', iconName: 'Flame' },
+            { id: 'all', name: 'Wszystkie dania', iconName: 'Flame' },
             ...data.map((c) => ({
               id: c.slug || String(c.id),
               name: c.name,
@@ -165,10 +165,10 @@ export default function MenuPage() {
       <Box sx={{ bgcolor: '#EE4D2D', color: '#FFF', py: 4, textAlign: 'center' }}>
         <Container maxWidth="md">
           <Typography variant="h4" sx={{ fontWeight: 900, mb: 1 }}>
-            Food & Drink Delivery Menu
+            Menu dań i napojów z dostawą
           </Typography>
           <Typography variant="body1" sx={{ color: '#FFE0D6', fontSize: '0.95rem' }}>
-            Over 30+ crispy fried chicken items, flame-grilled beef burgers, spaghetti with meat sauce, and chilled boba teas delivered in 20 minutes.
+            Ponad 30 pozycji: chrupiący kurczak, grillowane burgery wołowe, spaghetti z sosem mięsnym i schłodzone herbaty boba z dostawą w 20 minut.
           </Typography>
         </Container>
       </Box>
@@ -183,7 +183,7 @@ export default function MenuPage() {
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Search dishes, combos, drinks..."
+                  placeholder="Szukaj dań, zestawów, napojów..."
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   onKeyDown={(e) => {
@@ -201,7 +201,7 @@ export default function MenuPage() {
                       ),
                       endAdornment: searchInput ? (
                         <InputAdornment position="end">
-                          <IconButton size="small" onClick={handleClearSearch} title="Clear search">
+                          <IconButton size="small" onClick={handleClearSearch} title="Wyczyść wyszukiwanie">
                             <X size={16} />
                           </IconButton>
                         </InputAdornment>
@@ -216,7 +216,7 @@ export default function MenuPage() {
                     ),
                     endAdornment: searchInput ? (
                       <InputAdornment position="end">
-                        <IconButton size="small" onClick={handleClearSearch} title="Clear search">
+                        <IconButton size="small" onClick={handleClearSearch} title="Wyczyść wyszukiwanie">
                           <X size={16} />
                         </IconButton>
                       </InputAdornment>
@@ -238,7 +238,7 @@ export default function MenuPage() {
                     '&:hover': { bgcolor: '#D73211', boxShadow: 'none' },
                   }}
                 >
-                  Search
+                  Szukaj
                 </Button>
               </Box>
             </Grid>
@@ -249,7 +249,7 @@ export default function MenuPage() {
                 select
                 fullWidth
                 size="small"
-                label="Sort By"
+                label="Sortuj według"
                 value={sortBy}
                 onChange={handleSortChange}
                 slotProps={{
@@ -269,9 +269,9 @@ export default function MenuPage() {
                   ),
                 }}
               >
-                <MenuItem value="popular">Most Popular (Default)</MenuItem>
-                <MenuItem value="price-asc">Price: Low to High</MenuItem>
-                <MenuItem value="price-desc">Price: High to Low</MenuItem>
+                <MenuItem value="popular">Najpopularniejsze (domyślnie)</MenuItem>
+                <MenuItem value="price-asc">Cena: od najniższej</MenuItem>
+                <MenuItem value="price-desc">Cena: od najwyższej</MenuItem>
               </TextField>
             </Grid>
           </Grid>
@@ -301,10 +301,10 @@ export default function MenuPage() {
         {/* Results Header */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
           <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
-            Found {pagination.total} items (Page {pagination.page} / {pagination.totalPages})
+            Znaleziono {pagination.total} pozycji (Strona {pagination.page} / {pagination.totalPages})
             {appliedSearch && (
               <span style={{ color: '#EE4D2D', marginLeft: 8 }}>
-                for "{appliedSearch}"
+                dla „{appliedSearch}”
               </span>
             )}
           </Typography>
@@ -328,7 +328,7 @@ export default function MenuPage() {
           <Box sx={{ textAlign: 'center', py: 8 }}>
             <Utensils size={48} color="#EE4D2D" style={{ margin: '0 auto 16px' }} />
             <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
-              No dishes found matching "{appliedSearch}"
+              Nie znaleziono dań pasujących do „{appliedSearch}”
             </Typography>
             <Button
               variant="text"
@@ -337,7 +337,7 @@ export default function MenuPage() {
                 setSelectedCategory('all');
               }}
             >
-              Reset search and view all items
+              Resetuj wyszukiwanie i pokaż wszystkie dania
             </Button>
           </Box>
         ) : (

@@ -21,7 +21,6 @@ import {
 import {
   Menu as MenuIcon,
   X,
-  MapPin,
   Search,
   ShoppingBag,
   Bike,
@@ -32,9 +31,9 @@ import { useCart } from '../context/CartContext';
 import { useSettings } from '../context/SettingsContext';
 
 const navLinks = [
-  { title: 'Home', path: '/' },
+  { title: 'Strona główna', path: '/' },
   { title: 'Menu', path: '/thuc-don' },
-  { title: 'Vouchers & Deals', path: '/khuyen-mai' },
+  { title: 'Promocje i Kupony', path: '/khuyen-mai' },
 ];
 
 export default function Navbar() {
@@ -64,8 +63,6 @@ export default function Navbar() {
     cartCount,
     cartTotal,
     setIsCartOpen,
-    deliveryAddress,
-    setIsAddressModalOpen,
     deliveryMode,
     setDeliveryMode,
   } = useCart();
@@ -74,7 +71,7 @@ export default function Navbar() {
   const [searchTerm, setSearchTerm] = useState('');
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
+    return new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
   };
 
   const handleSearchSubmit = (e) => {
@@ -90,37 +87,9 @@ export default function Navbar() {
       <Box sx={{ bgcolor: '#1F2226', color: '#E6E8EB', py: 0.8, fontSize: '0.82rem' }}>
         <Container maxWidth="lg">
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
-            {/* Address Pill */}
+            {/* Delivery / Pickup switcher */}
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
-              <Box
-                onClick={() => setIsAddressModalOpen(true)}
-                sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 0.8,
-                  cursor: 'pointer',
-                  bgcolor: 'rgba(238, 77, 45, 0.15)',
-                  px: 1.5,
-                  py: 0.4,
-                  borderRadius: 1.5,
-                  border: '1px solid rgba(238, 77, 45, 0.4)',
-                  '&:hover': { bgcolor: 'rgba(238, 77, 45, 0.25)' },
-                }}
-              >
-                <MapPin size={15} color="#EE4D2D" />
-                <Typography variant="caption" sx={{ color: '#FFF', fontWeight: 600 }}>
-                  Deliver to:{' '}
-                  <span style={{ color: '#FFB800' }}>
-                    {deliveryAddress.length > 36 ? deliveryAddress.slice(0, 36) + '...' : deliveryAddress}
-                  </span>
-                </Typography>
-                <Typography variant="caption" sx={{ color: '#EE4D2D', fontWeight: 800, textDecoration: 'underline' }}>
-                  [Change]
-                </Typography>
-              </Box>
-
-              {/* Delivery / Pickup switcher */}
-              <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.5 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
                 <Button
                   size="small"
                   onClick={() => setDeliveryMode('delivery')}
@@ -132,7 +101,7 @@ export default function Navbar() {
                     minWidth: 'auto',
                   }}
                 >
-                  <Bike size={13} style={{ marginRight: 4 }} /> Instant Delivery{settings?.estimated_time ? ` (${settings.estimated_time})` : ''}
+                  <Bike size={13} style={{ marginRight: 4 }} /> Szybka dostawa{settings?.estimated_time ? ` (${settings.estimated_time})` : ''}
                 </Button>
                 <span style={{ color: '#555' }}>|</span>
                 <Button
@@ -146,7 +115,7 @@ export default function Navbar() {
                     minWidth: 'auto',
                   }}
                 >
-                  Store Pickup
+                  Odbiór osobisty
                 </Button>
               </Box>
             </Box>
@@ -155,12 +124,12 @@ export default function Navbar() {
             <Box sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 2.5 }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6 }}>
                 <Clock size={14} color="#00B14F" />
-                <Typography variant="caption">Hours: {operatingHours}</Typography>
+                <Typography variant="caption">Godziny otwarcia: {operatingHours}</Typography>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6 }}>
                 <PhoneCall size={14} color="#FFB800" />
                 <Typography variant="caption">
-                  Hotline:{' '}
+                  Infolinia:{' '}
                   <strong style={{ color: '#FFF' }}>{hotline}</strong>
                 </Typography>
               </Box>
@@ -287,7 +256,7 @@ export default function Navbar() {
               <TextField
                 fullWidth
                 size="small"
-                placeholder="Search food, crispy chicken, burgers, boba tea..."
+                placeholder="Szukaj dań, kurczaka, burgerów, napojów..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 InputProps={{
@@ -311,7 +280,7 @@ export default function Navbar() {
                         bgcolor: '#EE4D2D',
                       }}
                     >
-                      Search
+                      Szukaj
                     </Button>
                   ),
                   sx: {
@@ -377,7 +346,7 @@ export default function Navbar() {
                 </Badge>
                 <Box sx={{ display: { xs: 'none', sm: 'block' }, textAlign: 'left', lineHeight: 1.2 }}>
                   <Typography variant="caption" sx={{ display: 'block', fontSize: '0.7rem', color: '#FFE0D6', fontWeight: 600 }}>
-                    {cartCount > 0 ? `${cartCount} items` : 'Cart'}
+                    {cartCount > 0 ? `${cartCount} szt.` : 'Koszyk'}
                   </Typography>
                   <Typography variant="subtitle2" sx={{ fontWeight: 800, fontSize: '0.85rem' }}>
                     {formatPrice(cartTotal)}
@@ -409,7 +378,7 @@ export default function Navbar() {
             <TextField
               fullWidth
               size="small"
-              placeholder="Search crispy chicken, burgers, boba tea..."
+              placeholder="Szukaj kurczaka, burgerów, napojów..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               InputProps={{
@@ -486,12 +455,12 @@ export default function Navbar() {
             startIcon={<ShoppingBag size={18} />}
             sx={{ py: 1.2, mb: 2 }}
           >
-            View Cart ({cartCount})
+            Zobacz koszyk ({cartCount})
           </Button>
 
           <Box sx={{ p: 2, bgcolor: '#FFF5F2', borderRadius: 2 }}>
             <Typography variant="caption" sx={{ fontWeight: 700, color: '#EE4D2D', display: 'block', mb: 0.5 }}>
-              {settings?.estimated_time ? `${settings.estimated_time} Delivery Hotline:` : 'Delivery Hotline:'}
+              {settings?.estimated_time ? `Infolinia dostaw (${settings.estimated_time}):` : 'Infolinia dostaw:'}
             </Typography>
             <Typography variant="h6" sx={{ fontWeight: 900, color: '#1F2226' }}>
               {hotline}

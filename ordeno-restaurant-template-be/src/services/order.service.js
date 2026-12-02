@@ -229,12 +229,11 @@ class OrderService {
     const newOrderId = orderRepository.createOrderWithItems(orderData, validatedItems);
     const ngrokUrl = getNgrokUrl();
     const notifyUrl = process.env.PAYU_NOTIFY_URL?.trim() || (ngrokUrl ? `${ngrokUrl}/api/payu/webhook` : '');
-    const frontendBaseUrl = (process.env.PAYU_CONTINUE_URL?.trim() || 'http://localhost:5173').replace(/\/+$/, '');
-    const continueUrl = `${frontendBaseUrl}/payment/status?orderCode=${encodeURIComponent(order_code)}`;
-
+    const continueUrl = process.env.PAYU_CONTINUE_URL?.trim() || `http://localhost:5173/payment/status?orderCode=${encodeURIComponent(order_code)}`;
+    
     const payUOrderData = {
-      notifyUrl,
-      continueUrl,
+      notifyUrl: notifyUrl,
+      continueUrl : continueUrl,
       customerIp: customer_ip,
       merchantPosId: process.env.PAYU_MERCHANT_POS_ID || process.env.POS_ID,
       totalAmount: String(Math.round(Number(total_amount) * 100)),
@@ -247,6 +246,7 @@ class OrderService {
       })),
       description: `Order ${order_code}`,
     };
+
     const payuRes = await payuService.createOrder(payUOrderData);
 
     if (payuRes?.orderId) {

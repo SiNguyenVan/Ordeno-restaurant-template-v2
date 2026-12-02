@@ -24,13 +24,13 @@ export default function SpacesPage() {
       >
         <Container maxWidth="md">
           <Typography variant="overline" sx={{ color: '#E5AF3C', fontWeight: 700, letterSpacing: '0.15em' }}>
-            GRAND MULTI-ACRE ARCHITECTURE
+            IMPONUJĄCA ARCHITEKTURA I PRZESTRZEŃ
           </Typography>
           <Typography variant="h3" sx={{ fontWeight: 800, mt: 1, mb: 1.5 }}>
-            Banquets, Event Spaces & VIP Suites
+            Bankiety, sale okolicznościowe i pokoje VIP
           </Typography>
           <Typography variant="body1" sx={{ color: '#BFB5AC', maxWidth: 650, mx: 'auto' }}>
-            A harmonious fusion of traditional Kinh Bac cultural motifs and modern luxury, catering to everything from intimate family gatherings to 1,500-guest grand events.
+            Harmonijne połączenie tradycyjnych motywów kultury Kinh Bac z nowoczesnym luksusem — idealne zarówno na kameralne spotkania rodzinne, jak i wielkie wydarzenia do 1500 gości.
           </Typography>
         </Container>
       </Box>
@@ -81,14 +81,14 @@ export default function SpacesPage() {
 
                       <Box sx={{ mb: 3.5 }}>
                         <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#8B1D1D', mb: 1 }}>
-                          Included Amenities:
+                          Udogodnienia w cenie:
                         </Typography>
                         <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
                           {[
-                            'Dual-zone climate control',
-                            'Professional sound & karaoke setup',
-                            'Custom themed party decoration',
-                            'Dedicated private service staff',
+                            'Dwustrefowa klimatyzacja',
+                            'Profesjonalne nagłośnienie i zestaw karaoke',
+                            'Indywidualne dekoracje tematyczne',
+                            'Dedykowana obsługa kelnerska',
                           ].map((feat, i) => (
                             <Box key={i} sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
                               <CheckCircle size={16} color="#8B1D1D" />
@@ -105,7 +105,7 @@ export default function SpacesPage() {
                         startIcon={<Calendar size={18} />}
                         sx={{ alignSelf: 'flex-start', px: 3, py: 1.2, fontWeight: 700 }}
                       >
-                        Book This Space
+                        Zarezerwuj tę przestrzeń
                       </Button>
                     </Box>
                   </Grid>

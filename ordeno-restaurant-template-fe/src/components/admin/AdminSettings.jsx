@@ -58,7 +58,7 @@ import {
   deleteSettingById,
 } from '../../services/settingService';
 const formatVND = (amount) =>
-  new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(amount || 0)) + ' PLN';
+  new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(amount || 0)) + ' PLN';
 import { useSettings } from '../../context/SettingsContext';
 import DeliveryMap from '../DeliveryMap';
 
@@ -102,7 +102,7 @@ function SettingItemModal({ open, onClose, setting, onSuccess, onShowToast }) {
           group_name: formData.group_name?.trim() || 'general',
           description: formData.description?.trim() || null,
         });
-        if (onShowToast) onShowToast(`Setting "${setting.key}" updated successfully!`, 'success');
+        if (onShowToast) onShowToast(`Ustawienie „${setting.key}” zostało zaktualizowane!`, 'success');
       } else {
         await createSetting({
           key: formData.key.trim().toLowerCase(),
@@ -110,13 +110,13 @@ function SettingItemModal({ open, onClose, setting, onSuccess, onShowToast }) {
           group_name: formData.group_name?.trim() || 'general',
           description: formData.description?.trim() || null,
         });
-        if (onShowToast) onShowToast(`Setting "${formData.key}" created successfully!`, 'success');
+        if (onShowToast) onShowToast(`Ustawienie „${formData.key}” zostało utworzone!`, 'success');
       }
       if (onSuccess) onSuccess();
       onClose();
     } catch (err) {
       console.error('Failed to save setting item:', err);
-      const msg = typeof err === 'string' ? err : err?.response?.data?.message || err?.message || 'Failed to save setting';
+      const msg = typeof err === 'string' ? err : err?.response?.data?.message || err?.message || 'Nie udało się zapisać ustawienia';
       if (onShowToast) onShowToast(msg, 'error');
     }
   };
@@ -127,66 +127,66 @@ function SettingItemModal({ open, onClose, setting, onSuccess, onShowToast }) {
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <KeyRound size={22} color="#EE4D2D" />
           <Typography variant="h6" sx={{ fontWeight: 800 }}>
-            {isEdit ? `Edit Setting: ${setting?.key}` : 'Add New Configuration Key'}
+            {isEdit ? `Edytuj ustawienie: ${setting?.key}` : 'Dodaj nowy klucz konfiguracji'}
           </Typography>
         </Box>
         <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
           {isEdit
-            ? 'Modify setting value, group category or description'
-            : 'Register a new key-value parameter into the database'}
+            ? 'Zmień wartość ustawienia, grupę lub opis'
+            : 'Zarejestruj nowy parametr klucz–wartość w bazie danych'}
         </Typography>
       </DialogTitle>
 
       <Box component="form" onSubmit={handleSubmit(onFormSubmit)}>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, pt: 1 }}>
           <TextField
-            label="Setting Key"
+            label="Klucz ustawienia"
             required={!isEdit}
             disabled={isEdit}
             fullWidth
             size="small"
-            placeholder="e.g. loyalty_points_rate, banner_url"
+            placeholder="np. loyalty_points_rate, banner_url"
             {...register('key')}
             error={Boolean(errors.key)}
             helperText={
               errors.key?.message ||
               (isEdit
-                ? 'Setting key is immutable once created'
-                : 'Lowercase letters, numbers, underscores (_), dashes (-), and dots (.)')
+                ? 'Klucza ustawienia nie można zmienić po utworzeniu'
+                : 'Małe litery, cyfry, podkreślenia (_), myślniki (-) i kropki (.)')
             }
           />
 
           <TextField
-            label="Group Name"
+            label="Nazwa grupy"
             fullWidth
             size="small"
-            placeholder="general, delivery, kitchen, storefront, etc."
+            placeholder="general, delivery, kitchen, storefront itp."
             {...register('group_name')}
             error={Boolean(errors.group_name)}
-            helperText={errors.group_name?.message || 'Logical grouping used for organization and filtering'}
+            helperText={errors.group_name?.message || 'Logiczne grupowanie do organizacji i filtrowania'}
           />
 
           <TextField
-            label="Setting Value"
+            label="Wartość ustawienia"
             required
             fullWidth
             multiline
             minRows={2}
             maxRows={6}
             size="small"
-            placeholder="Value of the configuration parameter"
+            placeholder="Wartość parametru konfiguracyjnego"
             {...register('value')}
             error={Boolean(errors.value)}
-            helperText={errors.value?.message || 'Stored in DB and validated via Zod'}
+            helperText={errors.value?.message || 'Zapisywane w bazie danych i walidowane przez Zod'}
           />
 
           <TextField
-            label="Description / Purpose"
+            label="Opis / Przeznaczenie"
             fullWidth
             multiline
             minRows={2}
             size="small"
-            placeholder="Explain what this configuration controls..."
+            placeholder="Opisz, za co odpowiada to ustawienie..."
             {...register('description')}
             error={Boolean(errors.description)}
             helperText={errors.description?.message}
@@ -195,7 +195,7 @@ function SettingItemModal({ open, onClose, setting, onSuccess, onShowToast }) {
 
         <DialogActions sx={{ px: 3, pb: 2 }}>
           <Button onClick={onClose} disabled={isSubmitting} sx={{ color: 'text.secondary', fontWeight: 600 }}>
-            Cancel
+            Anuluj
           </Button>
           <Button
             type="submit"
@@ -209,7 +209,7 @@ function SettingItemModal({ open, onClose, setting, onSuccess, onShowToast }) {
               '&:hover': { bgcolor: '#D73211' },
             }}
           >
-            {isSubmitting ? 'Saving...' : isEdit ? 'Update Setting' : 'Create Setting'}
+            {isSubmitting ? 'Zapisywanie...' : isEdit ? 'Zaktualizuj ustawienie' : 'Utwórz ustawienie'}
           </Button>
         </DialogActions>
       </Box>
@@ -321,7 +321,7 @@ export default function AdminSettings({ onShowToast }) {
     } catch (err) {
       console.error('Failed to load settings:', err);
       if (onShowToast) {
-        onShowToast('Could not load settings from server', 'error');
+        onShowToast('Nie udało się załadować ustawień z serwera', 'error');
       }
     } finally {
       setLoading(false);
@@ -339,7 +339,7 @@ export default function AdminSettings({ onShowToast }) {
     } catch (err) {
       console.error('Failed to load setting rows:', err);
       if (onShowToast) {
-        onShowToast('Could not load setting rows from server', 'error');
+        onShowToast('Nie udało się załadować listy ustawień z serwera', 'error');
       }
     } finally {
       setRowsLoading(false);
@@ -360,12 +360,12 @@ export default function AdminSettings({ onShowToast }) {
         fetchRows(); // sync rows tab
         refreshSettings(); // sync global SettingsContext
         if (onShowToast) {
-          onShowToast('Restaurant settings successfully saved & synced!', 'success');
+          onShowToast('Ustawienia restauracji zostały zapisane i zsynchronizowane!', 'success');
         }
       }
     } catch (err) {
       console.error('Failed to update settings:', err);
-      const msg = typeof err === 'string' ? err : err?.response?.data?.message || err?.message || 'Failed to save settings';
+      const msg = typeof err === 'string' ? err : err?.response?.data?.message || err?.message || 'Nie udało się zapisać ustawień';
       if (onShowToast) {
         onShowToast(msg, 'error');
       }
@@ -397,7 +397,7 @@ export default function AdminSettings({ onShowToast }) {
       setDeleting(true);
       await deleteSettingById(settingToDelete.id);
       if (onShowToast) {
-        onShowToast(`Setting "${settingToDelete.key}" deleted successfully!`, 'success');
+        onShowToast(`Ustawienie „${settingToDelete.key}” zostało usunięte!`, 'success');
       }
       setDeleteDialogOpen(false);
       setSettingToDelete(null);
@@ -405,7 +405,7 @@ export default function AdminSettings({ onShowToast }) {
       fetchSettings();
     } catch (err) {
       console.error('Failed to delete setting:', err);
-      const msg = typeof err === 'string' ? err : err?.response?.data?.message || err?.message || 'Failed to delete setting';
+      const msg = typeof err === 'string' ? err : err?.response?.data?.message || err?.message || 'Nie udało się usunąć ustawienia';
       if (onShowToast) onShowToast(msg, 'error');
     } finally {
       setDeleting(false);
@@ -459,10 +459,10 @@ export default function AdminSettings({ onShowToast }) {
         <Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
             <Typography variant="h5" sx={{ fontWeight: 800, color: '#1F2226' }}>
-              Restaurant Settings & Configuration
+              Ustawienia i konfiguracja restauracji
             </Typography>
             <Chip
-              label={isOpen ? 'ONLINE · ACCEPTING ORDERS' : 'OFFLINE · CLOSED'}
+              label={isOpen ? 'ONLINE · PRZYJMUJE ZAMÓWIENIA' : 'OFFLINE · ZAMKNIĘTE'}
               size="small"
               sx={{
                 bgcolor: isOpen ? '#E6F9EE' : '#F3F4F6',
@@ -473,7 +473,7 @@ export default function AdminSettings({ onShowToast }) {
             />
           </Box>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Store profile, delivery pricing, operational rules, and key-value system settings
+            Profil lokalu, cennik dostaw, zasady działania i systemowe ustawienia klucz–wartość
           </Typography>
         </Box>
       </Box>
@@ -502,11 +502,11 @@ export default function AdminSettings({ onShowToast }) {
             },
           }}
         >
-          <Tab icon={<Store size={18} />} iconPosition="start" label="Storefront Profile & Operations" />
+          <Tab icon={<Store size={18} />} iconPosition="start" label="Profil restauracji i działanie" />
           <Tab
             icon={<SlidersHorizontal size={18} />}
             iconPosition="start"
-            label={`Key-Value Settings (${settingRows.length})`}
+            label={`Ustawienia klucz–wartość (${settingRows.length})`}
           />
         </Tabs>
 
@@ -528,7 +528,7 @@ export default function AdminSettings({ onShowToast }) {
                     }
                     label={
                       <Typography variant="body2" sx={{ fontWeight: 800, color: field.value ? '#00B14F' : '#DC2626' }}>
-                        {field.value ? 'Restaurant Open' : 'Temporarily Closed'}
+                        {field.value ? 'Restauracja otwarta' : 'Tymczasowo zamknięta'}
                       </Typography>
                     }
                   />
@@ -548,7 +548,7 @@ export default function AdminSettings({ onShowToast }) {
                   '&:hover': { bgcolor: '#D73211' },
                 }}
               >
-                {isSubmitting ? 'Saving...' : 'Save Settings'}
+                {isSubmitting ? 'Zapisywanie...' : 'Zapisz ustawienia'}
               </Button>
             </Box>
 
@@ -559,7 +559,7 @@ export default function AdminSettings({ onShowToast }) {
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 2.5 }}>
                     <Store size={20} color="#EE4D2D" />
                     <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                      Restaurant Identity
+                      Dane restauracji
                     </Typography>
                   </Box>
 
@@ -568,7 +568,7 @@ export default function AdminSettings({ onShowToast }) {
                       required
                       fullWidth
                       size="small"
-                      label="Restaurant Name"
+                      label="Nazwa restauracji"
                       {...register('restaurant_name')}
                       error={Boolean(errors.restaurant_name)}
                       helperText={errors.restaurant_name?.message}
@@ -578,7 +578,7 @@ export default function AdminSettings({ onShowToast }) {
                     <TextField
                       fullWidth
                       size="small"
-                      label="Slogan / Tagline"
+                      label="Hasło / Slogan"
                       {...register('slogan')}
                       error={Boolean(errors.slogan)}
                       helperText={errors.slogan?.message}
@@ -590,7 +590,7 @@ export default function AdminSettings({ onShowToast }) {
                         required
                         fullWidth
                         size="small"
-                        label="Customer Hotline"
+                        label="Infolinia dla klientów"
                         {...register('hotline')}
                         error={Boolean(errors.hotline)}
                         helperText={errors.hotline?.message}
@@ -600,7 +600,7 @@ export default function AdminSettings({ onShowToast }) {
                         required
                         fullWidth
                         size="small"
-                        label="Contact Email"
+                        label="E-mail kontaktowy"
                         {...register('email')}
                         error={Boolean(errors.email)}
                         helperText={errors.email?.message}
@@ -617,7 +617,7 @@ export default function AdminSettings({ onShowToast }) {
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 2.5 }}>
                     <MapPin size={20} color="#EE4D2D" />
                     <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                      Physical Address & Delivery Perimeter
+                      Adres lokalu i obszar dostawy
                     </Typography>
                   </Box>
 
@@ -626,7 +626,7 @@ export default function AdminSettings({ onShowToast }) {
                       required
                       fullWidth
                       size="small"
-                      label="Restaurant Full Address"
+                      label="Pełny adres restauracji"
                       slotProps={{
                         inputLabel: {
                           shrink: watchedAddress ? true : undefined,
@@ -634,7 +634,7 @@ export default function AdminSettings({ onShowToast }) {
                       }}
                       {...register('address')}
                       error={Boolean(errors.address)}
-                      helperText={errors.address?.message || 'Primary dispatch point for delivery drivers'}
+                      helperText={errors.address?.message || 'Główny punkt odbioru dla kurierów'}
                       sx={{ bgcolor: '#FFF' }}
                     />
 
@@ -644,7 +644,7 @@ export default function AdminSettings({ onShowToast }) {
                         height={280}
                         address={watchedAddress}
                         initialPosition={parsedRestaurantCoords}
-                        popupTitle="Restaurant Location"
+                        popupTitle="Lokalizacja restauracji"
                         onSelect={(point) => {
                           if (point?.lat !== undefined && point?.lng !== undefined) {
                             setValue(
@@ -666,11 +666,11 @@ export default function AdminSettings({ onShowToast }) {
                         }}
                       />
                       <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.75 }}>
-                        Coordinates (<code>restaurant_address</code>):{' '}
+                        Współrzędne (<code>restaurant_address</code>):{' '}
                         <strong>
                           {parsedRestaurantCoords
                             ? `${parsedRestaurantCoords.lat}, ${parsedRestaurantCoords.long}`
-                            : 'Not set'}
+                            : 'Nie ustawiono'}
                         </strong>
                       </Typography>
                     </Box>
@@ -678,7 +678,7 @@ export default function AdminSettings({ onShowToast }) {
                     <TextField
                       fullWidth
                       size="small"
-                      label="Estimated Delivery Window"
+                      label="Szacowany czas dostawy"
                       {...register('estimated_time')}
                       error={Boolean(errors.estimated_time)}
                       helperText={errors.estimated_time?.message}
@@ -689,7 +689,7 @@ export default function AdminSettings({ onShowToast }) {
                       <TextField
                         fullWidth
                         size="small"
-                        label="Opens At"
+                        label="Godzina otwarcia"
                         type="time"
                         InputLabelProps={{ shrink: true }}
                         {...register('opening_time')}
@@ -700,7 +700,7 @@ export default function AdminSettings({ onShowToast }) {
                       <TextField
                         fullWidth
                         size="small"
-                        label="Closes At"
+                        label="Godzina zamknięcia"
                         type="time"
                         InputLabelProps={{ shrink: true }}
                         {...register('closing_time')}
@@ -713,7 +713,7 @@ export default function AdminSettings({ onShowToast }) {
                     <TextField
                       fullWidth
                       size="small"
-                      label="Public Operating Hours Text"
+                      label="Tekst godzin otwarcia (widoczny dla klientów)"
                       {...register('operating_hours')}
                       error={Boolean(errors.operating_hours)}
                       helperText={errors.operating_hours?.message}
@@ -729,7 +729,7 @@ export default function AdminSettings({ onShowToast }) {
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 2.5 }}>
                     <Bike size={20} color="#EE4D2D" />
                     <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                      Delivery Pricing Formulas
+                      Cennik dostawy
                     </Typography>
                   </Box>
 
@@ -737,13 +737,13 @@ export default function AdminSettings({ onShowToast }) {
                     <TextField
                       fullWidth
                       size="small"
-                      label="Base Delivery Fee (VND)"
+                      label="Podstawowa opłata za dostawę (PLN)"
                       type="number"
                       {...register('default_delivery_fee')}
                       error={Boolean(errors.default_delivery_fee)}
                       helperText={
                         errors.default_delivery_fee?.message ||
-                        `Standard shipping charged on customer checkout (${formatVND(defaultDeliveryFee)})`
+                        `Standardowy koszt dostawy naliczany w koszyku (${formatVND(defaultDeliveryFee)})`
                       }
                       sx={{ bgcolor: '#FFF' }}
                     />
@@ -751,13 +751,13 @@ export default function AdminSettings({ onShowToast }) {
                     <TextField
                       fullWidth
                       size="small"
-                      label="Free-Shipping Threshold (VND)"
+                      label="Próg darmowej dostawy (PLN)"
                       type="number"
                       {...register('free_ship_threshold')}
                       error={Boolean(errors.free_ship_threshold)}
                       helperText={
                         errors.free_ship_threshold?.message ||
-                        `Orders over ${formatVND(freeShipThreshold)} automatically receive 0 VND shipping fee`
+                        `Zamówienia powyżej ${formatVND(freeShipThreshold)} otrzymują darmową dostawę (0 PLN)`
                       }
                       sx={{ bgcolor: '#FFF' }}
                     />
@@ -771,7 +771,7 @@ export default function AdminSettings({ onShowToast }) {
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 2.5 }}>
                     <Clock size={20} color="#EE4D2D" />
                     <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                      Kitchen Dispatch & Automation
+                      Obsługa kuchni i automatyzacja
                     </Typography>
                   </Box>
 
@@ -791,10 +791,10 @@ export default function AdminSettings({ onShowToast }) {
                           label={
                             <Box>
                               <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                Auto-Confirm Incoming Orders
+                                Automatyczne potwierdzanie zamówień
                               </Typography>
                               <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                                Automatically advances Pending orders to Confirmed
+                                Automatycznie zmienia status zamówień Oczekujących na Potwierdzone
                               </Typography>
                             </Box>
                           }
@@ -817,10 +817,10 @@ export default function AdminSettings({ onShowToast }) {
                           label={
                             <Box>
                               <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                Peak Kitchen Rush (+15m buffer)
+                                Tryb godzin szczytu (+15 min zapasu)
                               </Typography>
                               <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                                Adds 15 mins to estimated delivery time displayed on storefront
+                                Dodaje 15 minut do szacowanego czasu dostawy wyświetlanego na stronie sklepu
                               </Typography>
                             </Box>
                           }
@@ -843,10 +843,10 @@ export default function AdminSettings({ onShowToast }) {
                           label={
                             <Box>
                               <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                POS Chime Sound on New Order
+                                Dźwięk powiadomienia POS o nowym zamówieniu
                               </Typography>
                               <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                                Plays audible alert on kitchen tablet when customer orders
+                                Odtwarza sygnał dźwiękowy na tablecie kuchennym po złożeniu zamówienia
                               </Typography>
                             </Box>
                           }
@@ -869,7 +869,7 @@ export default function AdminSettings({ onShowToast }) {
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Search settings by key, value, or group..."
+                  placeholder="Szukaj ustawień po kluczu, wartości lub grupie..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   InputProps={{
@@ -898,7 +898,7 @@ export default function AdminSettings({ onShowToast }) {
                     '&:hover': { bgcolor: '#D73211' },
                   }}
                 >
-                  Add Setting
+                  Dodaj ustawienie
                 </Button>
               </Box>
             </Box>
@@ -906,10 +906,10 @@ export default function AdminSettings({ onShowToast }) {
             {/* Group Filter Chips */}
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
               <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', mr: 0.5 }}>
-                Group:
+                Grupa:
               </Typography>
               <Chip
-                label="All"
+                label="Wszystkie"
                 size="small"
                 onClick={() => setSelectedGroup('ALL')}
                 color={selectedGroup === 'ALL' ? 'primary' : 'default'}
@@ -943,12 +943,12 @@ export default function AdminSettings({ onShowToast }) {
                 <TableHead sx={{ bgcolor: '#F8F9FA' }}>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 800, color: '#495057', width: 60 }}>ID</TableCell>
-                    <TableCell sx={{ fontWeight: 800, color: '#495057', minWidth: 200 }}>Key</TableCell>
-                    <TableCell sx={{ fontWeight: 800, color: '#495057', minWidth: 220 }}>Value</TableCell>
-                    <TableCell sx={{ fontWeight: 800, color: '#495057', width: 120 }}>Group</TableCell>
-                    <TableCell sx={{ fontWeight: 800, color: '#495057', minWidth: 220 }}>Description</TableCell>
-                    <TableCell sx={{ fontWeight: 800, color: '#495057', width: 150 }}>Updated At</TableCell>
-                    <TableCell align="right" sx={{ fontWeight: 800, color: '#495057', width: 110 }}>Actions</TableCell>
+                    <TableCell sx={{ fontWeight: 800, color: '#495057', minWidth: 200 }}>Klucz</TableCell>
+                    <TableCell sx={{ fontWeight: 800, color: '#495057', minWidth: 220 }}>Wartość</TableCell>
+                    <TableCell sx={{ fontWeight: 800, color: '#495057', width: 120 }}>Grupa</TableCell>
+                    <TableCell sx={{ fontWeight: 800, color: '#495057', minWidth: 220 }}>Opis</TableCell>
+                    <TableCell sx={{ fontWeight: 800, color: '#495057', width: 150 }}>Zaktualizowano</TableCell>
+                    <TableCell align="right" sx={{ fontWeight: 800, color: '#495057', width: 110 }}>Akcje</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -961,7 +961,7 @@ export default function AdminSettings({ onShowToast }) {
                   ) : filteredRows.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={7} align="center" sx={{ py: 6, color: 'text.secondary' }}>
-                        No settings found matching criteria.
+                        Nie znaleziono ustawień spełniających kryteria.
                       </TableCell>
                     </TableRow>
                   ) : (
@@ -984,7 +984,7 @@ export default function AdminSettings({ onShowToast }) {
                           />
                         </TableCell>
                         <TableCell>
-                          <Tooltip title={row.value || '(empty)'} arrow placement="top">
+                          <Tooltip title={row.value || '(puste)'} arrow placement="top">
                             <Typography
                               variant="body2"
                               sx={{
@@ -996,7 +996,7 @@ export default function AdminSettings({ onShowToast }) {
                                 color: '#1F2226',
                               }}
                             >
-                              {row.value || <span style={{ color: '#9CA3AF', fontStyle: 'italic' }}>empty</span>}
+                              {row.value || <span style={{ color: '#9CA3AF', fontStyle: 'italic' }}>puste</span>}
                             </Typography>
                           </Tooltip>
                         </TableCell>
@@ -1016,16 +1016,16 @@ export default function AdminSettings({ onShowToast }) {
                           {row.description || '—'}
                         </TableCell>
                         <TableCell sx={{ color: 'text.secondary', fontSize: '0.8rem' }}>
-                          {row.updated_at ? new Date(row.updated_at).toLocaleString() : '—'}
+                          {row.updated_at ? new Date(row.updated_at).toLocaleString('pl-PL') : '—'}
                         </TableCell>
                         <TableCell align="right">
                           <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 0.5 }}>
-                            <Tooltip title="Edit Setting">
+                            <Tooltip title="Edytuj ustawienie">
                               <IconButton size="small" onClick={() => handleOpenEdit(row)} sx={{ color: '#3B82F6' }}>
                                 <Edit2 size={16} />
                               </IconButton>
                             </Tooltip>
-                            <Tooltip title="Delete Setting">
+                            <Tooltip title="Usuń ustawienie">
                               <IconButton size="small" onClick={() => handleOpenDelete(row)} sx={{ color: '#DC2626' }}>
                                 <Trash2 size={16} />
                               </IconButton>
@@ -1061,16 +1061,16 @@ export default function AdminSettings({ onShowToast }) {
       >
         <DialogTitle sx={{ fontWeight: 800, color: '#DC2626', display: 'flex', alignItems: 'center', gap: 1 }}>
           <AlertTriangle size={22} color="#DC2626" />
-          Delete Setting
+          Usuń ustawienie
         </DialogTitle>
         <DialogContent>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Are you sure you want to delete setting <strong>&quot;{settingToDelete?.key}&quot;</strong>? This action cannot be undone and may affect system behavior relying on this key.
+            Czy na pewno chcesz usunąć ustawienie <strong>&quot;{settingToDelete?.key}&quot;</strong>? Tej operacji nie można cofnąć i może ona wpłynąć na działanie systemu korzystającego z tego klucza.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
           <Button onClick={() => setDeleteDialogOpen(false)} disabled={deleting} sx={{ color: 'text.secondary', fontWeight: 600 }}>
-            Cancel
+            Anuluj
           </Button>
           <Button
             variant="contained"
@@ -1079,7 +1079,7 @@ export default function AdminSettings({ onShowToast }) {
             disabled={deleting}
             sx={{ fontWeight: 700, px: 2.5 }}
           >
-            {deleting ? 'Deleting...' : 'Delete'}
+            {deleting ? 'Usuwanie...' : 'Usuń'}
           </Button>
         </DialogActions>
       </Dialog>

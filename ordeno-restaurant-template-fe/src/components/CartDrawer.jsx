@@ -48,7 +48,7 @@ export default function CartDrawer() {
   } = useCart();
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
+    return new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
   };
 
   const handleProceedCheckout = () => {
@@ -79,7 +79,7 @@ export default function CartDrawer() {
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <ShoppingBag size={22} color="#EE4D2D" />
           <Typography variant="h6" sx={{ fontWeight: 800 }}>
-            Your Cart ({cartCount})
+            Twój koszyk ({cartCount})
           </Typography>
         </Box>
         <IconButton size="small" onClick={() => setIsCartOpen(false)}>
@@ -115,7 +115,7 @@ export default function CartDrawer() {
               '&:hover': { bgcolor: deliveryMode === 'delivery' ? '#D73211' : 'transparent' },
             }}
           >
-            <Bike size={15} style={{ marginRight: 6 }} /> Doorstep Delivery{settings?.estimated_time ? ` (${settings.estimated_time})` : ''}
+            <Bike size={15} style={{ marginRight: 6 }} /> Dostawa pod drzwi{settings?.estimated_time ? ` (${settings.estimated_time})` : ''}
           </Button>
           <Button
             size="small"
@@ -130,7 +130,7 @@ export default function CartDrawer() {
               '&:hover': { bgcolor: deliveryMode === 'pickup' ? '#D73211' : 'transparent' },
             }}
           >
-            Pick-up in Store (Free)
+            Odbiór w lokalu (Gratis)
           </Button>
         </Box>
 
@@ -147,7 +147,7 @@ export default function CartDrawer() {
               onClick={() => setIsAddressModalOpen(true)}
               sx={{ color: '#EE4D2D', fontWeight: 700, fontSize: '0.75rem', p: 0, minWidth: 'auto', flexShrink: 0 }}
             >
-              Change
+              Zmień
             </Button>
           </Box>
         )}
@@ -157,7 +157,7 @@ export default function CartDrawer() {
             <MapPin size={16} color="#EE4D2D" style={{ marginTop: 2, flexShrink: 0 }} />
             <Box>
               <Typography variant="caption" sx={{ color: '#1F2226', fontWeight: 700, display: 'block' }}>
-                Pickup: {settings?.restaurant_name}
+                Odbiór osobisty: {settings?.restaurant_name}
               </Typography>
               <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.3 }}>
                 {settings?.address}
@@ -175,8 +175,8 @@ export default function CartDrawer() {
               <Sparkles size={14} color={progressPercent >= 100 ? '#00B14F' : '#EE4D2D'} />
               <Typography variant="caption" sx={{ fontWeight: 700, color: progressPercent >= 100 ? '#00B14F' : '#EE4D2D' }}>
                 {progressPercent >= 100
-                  ? 'Free Delivery 0 VND unlocked!'
-                  : `Add ${formatPrice(remainingForFreeShip)} more for Free Shipping`}
+                  ? 'Odblokowano darmową dostawę (0 PLN)!'
+                  : `Dodaj jeszcze ${formatPrice(remainingForFreeShip)}, aby otrzymać darmową dostawę`}
               </Typography>
             </Box>
             <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary' }}>
@@ -206,10 +206,10 @@ export default function CartDrawer() {
               <ShoppingBag size={40} color="#EE4D2D" />
             </Box>
             <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 0.5 }}>
-              Your cart is empty
+              Twój koszyk jest pusty
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
-              Explore our crispy chicken, burgers, and bubble teas to start ordering!
+              Odkryj naszego chrupiącego kurczaka, burgery i herbaty bąbelkowe, aby rozpocząć zamówienie!
             </Typography>
             <Button
               variant="contained"
@@ -219,7 +219,7 @@ export default function CartDrawer() {
                 navigate('/thuc-don');
               }}
             >
-              Browse Menu Now
+              Przeglądaj menu
             </Button>
           </Box>
         ) : (
@@ -242,7 +242,7 @@ export default function CartDrawer() {
                   <Box
                     component="img"
                     src={item.image || item.image_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&auto=format&fit=crop&q=80'}
-                    alt={item.name || `Sản phẩm #${item.id}`}
+                    alt={item.name || `Produkt #${item.id}`}
                     sx={{ width: 68, height: 68, borderRadius: 2, objectFit: 'cover', flexShrink: 0 }}
                   />
 
@@ -259,11 +259,11 @@ export default function CartDrawer() {
                         }}
                         noWrap
                       >
-                        {item.name || `Sản phẩm #${item.id}`}
+                        {item.name || `Produkt #${item.id}`}
                       </Typography>
                       {(item.is_invalid || item.is_available === false) && (
                         <Chip
-                          label="Không hợp lệ"
+                          label="Niedostępny"
                           size="small"
                           color="error"
                           sx={{ height: 18, fontSize: '0.65rem', fontWeight: 800 }}
@@ -321,7 +321,7 @@ export default function CartDrawer() {
                           mb: 0.5,
                         }}
                       >
-                        Ghi chú: {item.note || item.options?.note}
+                        Uwagi: {item.note || item.options?.note}
                       </Typography>
                     )}
 
@@ -397,21 +397,21 @@ export default function CartDrawer() {
       {cart.length > 0 && (
         <Box sx={{ p: 2, borderTop: '2px solid #ECEEF1', bgcolor: '#FFFFFF' }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.8 }}>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>Subtotal ({cartCount} items):</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>Suma częściowa ({cartCount} szt.):</Typography>
             <Typography variant="body2" sx={{ fontWeight: 700 }}>{formatPrice(cartSubtotal)}</Typography>
           </Box>
 
           <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.8 }}>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>Delivery Fee:</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>Koszt dostawy:</Typography>
             <Typography variant="body2" sx={{ fontWeight: 700, color: deliveryFee === 0 ? '#00B14F' : '#1F2226' }}>
-              {deliveryFee === 0 ? 'Free (0.00 PLN)' : formatPrice(deliveryFee)}
+              {deliveryFee === 0 ? 'Gratis (0,00 PLN)' : formatPrice(deliveryFee)}
             </Typography>
           </Box>
 
           <Divider sx={{ my: 1.2 }} />
 
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mb: 2 }}>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>Total Payment:</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>Razem do zapłaty:</Typography>
             <Typography variant="h5" sx={{ fontWeight: 800, color: '#EE4D2D' }}>
               {formatPrice(cartTotal)}
             </Typography>
@@ -433,7 +433,7 @@ export default function CartDrawer() {
               '&:hover': { bgcolor: '#D73211' },
             }}
           >
-            Order Now • {formatPrice(cartTotal)}
+            Zamów teraz • {formatPrice(cartTotal)}
           </Button>
         </Box>
       )}

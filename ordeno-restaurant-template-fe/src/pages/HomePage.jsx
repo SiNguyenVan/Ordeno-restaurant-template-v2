@@ -88,7 +88,7 @@ export default function HomePage() {
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
           const mappedCats = [
-            { id: 'all', name: 'All Dishes', iconName: 'Flame' },
+            { id: 'all', name: 'Wszystkie dania', iconName: 'Flame' },
             ...data.map((c) => ({
               id: c.slug || String(c.id),
               name: c.name,
@@ -105,10 +105,10 @@ export default function HomePage() {
           ];
           setCategories(mappedCats);
         } else {
-          setCategories([{ id: 'all', name: 'All Dishes', iconName: 'Flame' }]);
+          setCategories([{ id: 'all', name: 'Wszystkie dania', iconName: 'Flame' }]);
         }
       })
-      .catch(() => setCategories([{ id: 'all', name: 'All Dishes', iconName: 'Flame' }]));
+      .catch(() => setCategories([{ id: 'all', name: 'Wszystkie dania', iconName: 'Flame' }]));
 
     // Tải voucher từ API
     getVouchers()
@@ -117,7 +117,7 @@ export default function HomePage() {
           const mappedVouchers = data.map((v) => ({
             ...v,
             badge: v.discount_type === 'PERCENT' ? `-${v.discount_value}%` : `-${Math.round(v.discount_value / 1000)}K`,
-            expiry: 'Exp: 31/12',
+            expiry: 'Ważny do: 31.12',
           }));
           setVouchersList(mappedVouchers);
         } else {
@@ -288,12 +288,12 @@ export default function HomePage() {
                   }}
                 >
                   <Box>
-                    <Chip label="FREE DELIVERY" size="small" color="primary" sx={{ fontWeight: 800, mb: 0.8 }} />
+                    <Chip label="DARMOWA DOSTAWA" size="small" color="primary" sx={{ fontWeight: 800, mb: 0.8 }} />
                     <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                      Zero Shipping Citywide
+                      Dostawa za 0 PLN w całym mieście
                     </Typography>
                     <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                      Orders above 99,000 VND
+                      Zamówienia powyżej 99 PLN
                     </Typography>
                   </Box>
                   <Box sx={{ bgcolor: '#EE4D2D', color: '#FFF', p: 1, borderRadius: '50%' }}>
@@ -320,12 +320,12 @@ export default function HomePage() {
                   }}
                 >
                   <Box>
-                    <Chip label="30,000 VND OFF" size="small" sx={{ bgcolor: '#FFB800', color: '#1F2226', fontWeight: 800, mb: 0.8 }} />
+                    <Chip label="RABAT 30 PLN" size="small" sx={{ bgcolor: '#FFB800', color: '#1F2226', fontWeight: 800, mb: 0.8 }} />
                     <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                      Welcome Voucher
+                      Kupon powitalny
                     </Typography>
                     <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                      Use code: <strong>GIAM30K</strong>
+                      Użyj kodu: <strong>GIAM30K</strong>
                     </Typography>
                   </Box>
                   <Box sx={{ bgcolor: '#FFB800', color: '#1F2226', p: 1, borderRadius: '50%' }}>
@@ -430,7 +430,7 @@ export default function HomePage() {
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6, color: '#EE4D2D' }}>
                 <Flame size={28} className="delivery-pulse" />
                 <Typography variant="h5" sx={{ fontWeight: 900, letterSpacing: '-0.02em', color: '#EE4D2D' }}>
-                  FEATURED FLASH DEALS
+                  GORĄCE OFERTY DNIA
                 </Typography>
               </Box>
 
@@ -461,7 +461,7 @@ export default function HomePage() {
               endIcon={<ChevronRight size={18} />}
               sx={{ color: '#EE4D2D', fontWeight: 800, fontSize: '0.9rem' }}
             >
-              View all flash deals
+              Zobacz wszystkie oferty
             </Button>
           </Box>
 
@@ -495,7 +495,7 @@ export default function HomePage() {
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <Tag size={22} color="#EE4D2D" />
             <Typography variant="h5" sx={{ fontWeight: 800, color: '#1F2226' }}>
-              Daily Vouchers & Free Delivery
+              Codzienne kupony i darmowa dostawa
             </Typography>
           </Box>
         </Box>
@@ -543,7 +543,7 @@ export default function HomePage() {
                     onClick={() => handleClaimVoucher(v.code)}
                     sx={{ py: 0.4, px: 1.5, fontSize: '0.75rem', fontWeight: 800 }}
                   >
-                    Claim
+                    Odbierz
                   </Button>
                 </Box>
               </Paper>
@@ -559,11 +559,11 @@ export default function HomePage() {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <Sparkles size={20} color="#EE4D2D" />
               <Typography variant="overline" sx={{ color: '#EE4D2D', fontWeight: 800, letterSpacing: '0.12em' }}>
-                TODAY'S PICKS
+                PROPOZYCJE NA DZIŚ
               </Typography>
             </Box>
             <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226' }}>
-              What to Eat Today
+              Co dziś zjeść?
             </Typography>
           </Box>
 
@@ -593,7 +593,7 @@ export default function HomePage() {
               endIcon={<ChevronRight size={18} />}
               sx={{ fontWeight: 700 }}
             >
-              Explore Full Menu
+              Zobacz pełne menu
             </Button>
           </Box>
         </Box>
@@ -640,14 +640,14 @@ export default function HomePage() {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
               <Sparkles size={20} color="#FFB800" />
               <Typography variant="overline" sx={{ color: '#FFB800', fontWeight: 800, letterSpacing: '0.1em' }}>
-                GOLDEN DELIVERY GUARANTEE
+                ZŁOTA GWARANCJA DOSTAWY
               </Typography>
             </Box>
             <Typography variant="h4" sx={{ fontWeight: 800, mb: 1.5 }}>
-              On-Time Delivery - Always Crispy & Hot
+              Dostawa na czas — zawsze chrupiące i gorące
             </Typography>
             <Typography variant="body2" sx={{ color: '#A0A6B1', lineHeight: 1.7 }}>
-              Food is securely sealed in food-grade thermal insulation packaging meeting international KFC & Jollibee standards. If your delivery exceeds 40 minutes, Ordeno Food will provide an instant 50,000 VND compensation voucher for your next order!
+              Dania są szczelnie zapakowane w termoizolacyjne opakowania spożywcze spełniające najwyższe międzynarodowe standardy. Jeśli dostawa przekroczy 40 minut, Ordeno Food przyzna Ci natychmiastowy kupon rekompensacyjny 50 PLN na kolejne zamówienie!
             </Typography>
           </Box>
 
@@ -666,7 +666,7 @@ export default function HomePage() {
               flexShrink: 0,
             }}
           >
-            Order Now
+            Zamów teraz
           </Button>
         </Paper>
       </Container>

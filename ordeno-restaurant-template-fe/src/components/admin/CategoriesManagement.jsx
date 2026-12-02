@@ -94,7 +94,7 @@ export default function CategoriesManagement({ onShowToast }) {
       }
     } catch (err) {
       console.error('Error loading categories:', err);
-      showToastMsg('Unable to load categories from server', 'error');
+      showToastMsg('Nie udało się załadować kategorii z serwera', 'error');
     } finally {
       setLoading(false);
     }
@@ -140,10 +140,10 @@ export default function CategoriesManagement({ onShowToast }) {
 
       if (editingCategory) {
         await updateAdminCategory(editingCategory.id, payload);
-        showToastMsg(`Category "${payload.name}" updated successfully!`, 'success');
+        showToastMsg(`Kategoria „${payload.name}” została zaktualizowana!`, 'success');
       } else {
         await createAdminCategory(payload);
-        showToastMsg(`Category "${payload.name}" created successfully!`, 'success');
+        showToastMsg(`Kategoria „${payload.name}” została utworzona!`, 'success');
       }
 
       setModalOpen(false);
@@ -152,7 +152,7 @@ export default function CategoriesManagement({ onShowToast }) {
       const msg =
         typeof err === 'string'
           ? err
-          : err?.response?.data?.message || err?.message || 'Error occurred while saving category';
+          : err?.response?.data?.message || err?.message || 'Wystąpił błąd podczas zapisywania kategorii';
       showToastMsg(msg, 'error');
     }
   };
@@ -164,9 +164,9 @@ export default function CategoriesManagement({ onShowToast }) {
       setCategories((prev) =>
         prev.map((c) => (c.id === id ? { ...c, is_active: !c.is_active } : c))
       );
-      showToastMsg('Category status updated successfully', 'success');
+      showToastMsg('Status kategorii został zaktualizowany', 'success');
     } catch (err) {
-      showToastMsg('Error toggling category status', 'error');
+      showToastMsg('Błąd podczas zmiany statusu kategorii', 'error');
     }
   };
 
@@ -175,7 +175,7 @@ export default function CategoriesManagement({ onShowToast }) {
     if (!categoryToDelete) return;
     try {
       await deleteAdminCategory(categoryToDelete.id);
-      showToastMsg(`Category "${categoryToDelete.name}" deleted successfully!`, 'success');
+      showToastMsg(`Kategoria „${categoryToDelete.name}” została usunięta!`, 'success');
       setDeleteDialogOpen(false);
       setCategoryToDelete(null);
       fetchCategories();
@@ -183,7 +183,7 @@ export default function CategoriesManagement({ onShowToast }) {
       const msg =
         typeof err === 'string'
           ? err
-          : err?.response?.data?.message || err?.message || 'Unable to delete category';
+          : err?.response?.data?.message || err?.message || 'Nie udało się usunąć kategorii';
       showToastMsg(msg, 'error');
     }
   };
@@ -202,10 +202,10 @@ export default function CategoriesManagement({ onShowToast }) {
       >
         <Box>
           <Typography variant="h5" sx={{ fontWeight: 900, color: '#1F2226' }}>
-            Category Management
+            Zarządzanie kategoriami
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
-            Manage menu categories, display orders, and catalog routes.
+            Zarządzaj kategoriami menu, kolejnością wyświetlania i ścieżkami katalogu.
           </Typography>
         </Box>
 
@@ -218,7 +218,7 @@ export default function CategoriesManagement({ onShowToast }) {
               border: '1px solid #E5E7EB',
               '&:hover': { bgcolor: '#F9FAFB' },
             }}
-            title="Refresh categories"
+            title="Odśwież kategorie"
           >
             <RefreshCw size={18} className={loading ? 'animate-spin' : ''} />
           </IconButton>
@@ -234,7 +234,7 @@ export default function CategoriesManagement({ onShowToast }) {
               '&:hover': { bgcolor: '#D73211' },
             }}
           >
-            Add Category
+            Dodaj kategorię
           </Button>
         </Box>
       </Box>
@@ -257,7 +257,7 @@ export default function CategoriesManagement({ onShowToast }) {
         >
           <CircularProgress size={36} sx={{ color: '#EE4D2D' }} />
           <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-            Loading categories...
+            Ładowanie kategorii...
           </Typography>
         </Paper>
       ) : categories.length === 0 ? (
@@ -273,13 +273,13 @@ export default function CategoriesManagement({ onShowToast }) {
         >
           <FolderKanban size={48} color="#9CA3AF" style={{ margin: '0 auto 12px' }} />
           <Typography variant="h6" sx={{ fontWeight: 800, color: '#374151' }}>
-            No categories found
+            Nie znaleziono kategorii
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5, mb: 2 }}>
-            Click "Add Category" to create your first menu group.
+            Kliknij „Dodaj kategorię”, aby utworzyć pierwszą grupę menu.
           </Typography>
           <Button variant="contained" onClick={handleOpenAdd} sx={{ bgcolor: '#EE4D2D', fontWeight: 800 }}>
-            Create First Category
+            Utwórz pierwszą kategorię
           </Button>
         </Paper>
       ) : (
@@ -297,13 +297,13 @@ export default function CategoriesManagement({ onShowToast }) {
             <Table>
               <TableHead sx={{ bgcolor: '#F9FAFB' }}>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Order</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Category Name</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Route (Slug)</TableCell>
-                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Dishes</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Kolejność</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Nazwa kategorii</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Ścieżka (Slug)</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Dania</TableCell>
                   <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Status</TableCell>
                   <TableCell align="right" sx={{ fontWeight: 800, color: '#6C757D' }}>
-                    Actions
+                    Akcje
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -350,7 +350,7 @@ export default function CategoriesManagement({ onShowToast }) {
                             {cat.name}
                           </Typography>
                           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                            {cat.description || 'No description'}
+                            {cat.description || 'Brak opisu'}
                           </Typography>
                         </Box>
                       </Box>
@@ -368,7 +368,7 @@ export default function CategoriesManagement({ onShowToast }) {
                     <TableCell>
                       <Chip
                         icon={<UtensilsCrossed size={13} color="#EE4D2D" />}
-                        label={`${cat.product_count || 0} dishes`}
+                        label={`${cat.product_count || 0} dań`}
                         size="small"
                         sx={{ bgcolor: '#FFF5F2', color: '#EE4D2D', fontWeight: 700 }}
                       />
@@ -390,7 +390,7 @@ export default function CategoriesManagement({ onShowToast }) {
                           color: cat.is_active ? '#00B14F' : '#9CA3AF',
                         }}
                       >
-                        {cat.is_active ? 'Active' : 'Inactive'}
+                        {cat.is_active ? 'Aktywna' : 'Nieaktywna'}
                       </Typography>
                     </TableCell>
 
@@ -400,7 +400,7 @@ export default function CategoriesManagement({ onShowToast }) {
                           size="small"
                           onClick={() => handleOpenEdit(cat)}
                           sx={{ color: '#4A5568' }}
-                          title="Edit category"
+                          title="Edytuj kategorię"
                         >
                           <Edit2 size={16} />
                         </IconButton>
@@ -411,7 +411,7 @@ export default function CategoriesManagement({ onShowToast }) {
                             setDeleteDialogOpen(true);
                           }}
                           sx={{ color: '#EF4444' }}
-                          title="Delete category"
+                          title="Usuń kategorię"
                         >
                           <Trash2 size={16} />
                         </IconButton>
@@ -429,7 +429,7 @@ export default function CategoriesManagement({ onShowToast }) {
       <Dialog open={modalOpen} onClose={() => setModalOpen(false)} maxWidth="xs" fullWidth>
         <Box component="form" onSubmit={handleSubmit(onSubmitCategory)}>
           <DialogTitle sx={{ fontWeight: 800 }}>
-            {editingCategory ? 'Edit Category' : 'Create New Category'}
+            {editingCategory ? 'Edytuj kategorię' : 'Utwórz nową kategorię'}
           </DialogTitle>
           <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 1 }}>
             {/* Category Name */}
@@ -437,7 +437,7 @@ export default function CategoriesManagement({ onShowToast }) {
               required
               fullWidth
               size="small"
-              label="Category Name"
+              label="Nazwa kategorii"
               {...register('name')}
               error={Boolean(errors.name)}
               helperText={errors.name?.message}
@@ -447,7 +447,7 @@ export default function CategoriesManagement({ onShowToast }) {
             <TextField
               fullWidth
               size="small"
-              label="Display Order"
+              label="Kolejność wyświetlania"
               type="number"
               {...register('display_order')}
               error={Boolean(errors.display_order)}
@@ -458,7 +458,7 @@ export default function CategoriesManagement({ onShowToast }) {
             <TextField
               fullWidth
               size="small"
-              label="Image URL"
+              label="URL zdjęcia"
               {...register('image_url')}
               error={Boolean(errors.image_url)}
               helperText={errors.image_url?.message}
@@ -482,7 +482,7 @@ export default function CategoriesManagement({ onShowToast }) {
                   sx={{ width: 48, height: 48 }}
                 />
                 <Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap>
-                  Category image preview
+                  Podgląd zdjęcia kategorii
                 </Typography>
               </Box>
             )}
@@ -493,7 +493,7 @@ export default function CategoriesManagement({ onShowToast }) {
               multiline
               rows={2.5}
               size="small"
-              label="Description"
+              label="Opis"
               {...register('description')}
               error={Boolean(errors.description)}
               helperText={errors.description?.message}
@@ -514,7 +514,7 @@ export default function CategoriesManagement({ onShowToast }) {
                   }
                   label={
                     <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                      Active / Visible
+                      Aktywna / Widoczna
                     </Typography>
                   }
                 />
@@ -527,7 +527,7 @@ export default function CategoriesManagement({ onShowToast }) {
               sx={{ color: '#6C757D', fontWeight: 700 }}
               disabled={isSubmitting}
             >
-              Cancel
+              Anuluj
             </Button>
             <Button
               type="submit"
@@ -542,9 +542,9 @@ export default function CategoriesManagement({ onShowToast }) {
               {isSubmitting ? (
                 <CircularProgress size={20} color="inherit" />
               ) : editingCategory ? (
-                'Save Changes'
+                'Zapisz zmiany'
               ) : (
-                'Create Category'
+                'Utwórz kategorię'
               )}
             </Button>
           </DialogActions>
@@ -560,16 +560,16 @@ export default function CategoriesManagement({ onShowToast }) {
       >
         <DialogTitle sx={{ fontWeight: 800, display: 'flex', alignItems: 'center', gap: 1 }}>
           <AlertTriangle size={22} color="#DC2626" />
-          Confirm Delete Category
+          Potwierdź usunięcie kategorii
         </DialogTitle>
         <DialogContent>
           <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
-            Are you sure you want to delete category <strong>{categoryToDelete?.name}</strong>?
+            Czy na pewno chcesz usunąć kategorię <strong>{categoryToDelete?.name}</strong>?
           </Typography>
           {categoryToDelete?.product_count > 0 && (
             <Alert severity="warning" sx={{ mt: 1, fontSize: '0.82rem', fontWeight: 600 }}>
-              This category currently has <strong>{categoryToDelete.product_count} linked dishes</strong>.
-              These dishes will become uncategorized.
+              Ta kategoria ma obecnie <strong>{categoryToDelete.product_count} powiązanych dań</strong>.
+              Dania te zostaną oznaczone jako bez kategorii.
             </Alert>
           )}
         </DialogContent>
@@ -578,7 +578,7 @@ export default function CategoriesManagement({ onShowToast }) {
             onClick={() => setDeleteDialogOpen(false)}
             sx={{ color: '#6C757D', fontWeight: 700 }}
           >
-            Cancel
+            Anuluj
           </Button>
           <Button
             onClick={handleConfirmDelete}
@@ -586,7 +586,7 @@ export default function CategoriesManagement({ onShowToast }) {
             color="error"
             sx={{ fontWeight: 800 }}
           >
-            Delete
+            Usuń
           </Button>
         </DialogActions>
       </Dialog>

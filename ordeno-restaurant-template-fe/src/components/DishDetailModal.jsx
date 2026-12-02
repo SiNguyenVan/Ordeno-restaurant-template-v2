@@ -18,7 +18,7 @@ export default function DishDetailModal({ open, onClose, dish, onAddToCart }) {
   if (!dish) return null;
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
+    return new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
   };
 
   const handleAdd = () => {
@@ -108,8 +108,8 @@ export default function DishDetailModal({ open, onClose, dish, onAddToCart }) {
             <Box sx={{ bgcolor: '#FBF9F5', p: 1.5, borderRadius: 2, border: '1px solid #E8DFD5', display: 'flex', alignItems: 'center', gap: 1 }}>
               <Clock size={18} color="#C89116" />
               <Box>
-                <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Prep Time</Typography>
-                <Typography variant="caption" sx={{ fontWeight: 700 }}>10 - 15 minutes</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Czas przygotowania</Typography>
+                <Typography variant="caption" sx={{ fontWeight: 700 }}>10 - 15 minut</Typography>
               </Box>
             </Box>
           </Grid>
@@ -117,8 +117,8 @@ export default function DishDetailModal({ open, onClose, dish, onAddToCart }) {
             <Box sx={{ bgcolor: '#FBF9F5', p: 1.5, borderRadius: 2, border: '1px solid #E8DFD5', display: 'flex', alignItems: 'center', gap: 1 }}>
               <Users size={18} color="#C89116" />
               <Box>
-                <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Portion</Typography>
-                <Typography variant="caption" sx={{ fontWeight: 700 }}>Serves 2 - 4 diners</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Porcja</Typography>
+                <Typography variant="caption" sx={{ fontWeight: 700 }}>Dla 2 - 4 osób</Typography>
               </Box>
             </Box>
           </Grid>
@@ -158,7 +158,7 @@ export default function DishDetailModal({ open, onClose, dish, onAddToCart }) {
               '&:hover': { bgcolor: added ? '#2e7d32' : '#701515' },
             }}
           >
-            {added ? 'Added to Pre-order' : `Add to Feast (${formatPrice(dish.price * quantity)})`}
+            {added ? 'Dodano do zamówienia' : `Dodaj do zamówienia (${formatPrice(dish.price * quantity)})`}
           </Button>
         </Box>
       </DialogContent>

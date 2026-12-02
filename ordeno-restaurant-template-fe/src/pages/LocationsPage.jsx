@@ -48,13 +48,13 @@ export default function LocationsPage() {
       >
         <Container maxWidth="md">
           <Typography variant="overline" sx={{ color: '#E5AF3C', fontWeight: 700, letterSpacing: '0.15em' }}>
-            ORDENO RESTAURANT NETWORK
+            SIEĆ RESTAURACJI ORDENO
           </Typography>
           <Typography variant="h3" sx={{ fontWeight: 800, mt: 1, mb: 1.5 }}>
-            Our Restaurant Branches
+            Nasze lokale
           </Typography>
           <Typography variant="body1" sx={{ color: '#BFB5AC', maxWidth: 650, mx: 'auto' }}>
-            Prime locations featuring convenient transportation, expansive car parking, and monumental dining spaces.
+            Doskonałe lokalizacje z wygodnym dojazdem, przestronnym parkingiem i imponującymi salami restauracyjnymi.
           </Typography>
         </Container>
       </Box>
@@ -68,7 +68,7 @@ export default function LocationsPage() {
         ) : branches.length === 0 ? (
           <Box sx={{ textAlign: 'center', py: 8 }}>
             <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-              No store locations available at this moment.
+              Obecnie brak dostępnych lokalizacji.
             </Typography>
           </Box>
         ) : (
@@ -76,7 +76,7 @@ export default function LocationsPage() {
             {branches.map((b) => {
               const fullAddress = [b.address, b.ward, b.district, b.city].filter(Boolean).join(', ');
               const storeImage = b.image || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80';
-              const features = b.features || ['Air-Conditioned VIP Suites', 'Parking Available', 'Fast Counter Service'];
+              const features = b.features || ['Klimatyzowane pokoje VIP', 'Dostępny parking', 'Szybka obsługa przy ladzie'];
 
               return (
                 <Grid size={{ xs: 12, md: 6 }} key={b.id}>
@@ -100,7 +100,7 @@ export default function LocationsPage() {
                           gap: 0.8,
                         }}
                       >
-                        <Users size={16} /> Open: {b.opening_time} - {b.closing_time}
+                        <Users size={16} /> Otwarte: {b.opening_time} - {b.closing_time}
                       </Box>
                     </Box>
 
@@ -120,14 +120,14 @@ export default function LocationsPage() {
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
                           <Phone size={18} color="#C89116" />
                           <Typography variant="body2" sx={{ fontWeight: 700, color: '#C89116' }}>
-                            Branch Hotline: {b.phone}
+                            Infolinia lokalu: {b.phone}
                           </Typography>
                         </Box>
                       )}
 
                       <Box sx={{ mb: 3, flexGrow: 1 }}>
                         <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', display: 'block', mb: 1 }}>
-                          Highlights & Facilities:
+                          Atuty i udogodnienia:
                         </Typography>
                         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                           {features.map((feat, idx) => (
@@ -145,7 +145,7 @@ export default function LocationsPage() {
                           startIcon={<Calendar size={18} />}
                           sx={{ fontWeight: 700 }}
                         >
-                          Book at this branch
+                          Zarezerwuj w tym lokalu
                         </Button>
                         <Button
                           variant="outlined"

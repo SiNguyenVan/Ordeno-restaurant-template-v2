@@ -34,18 +34,18 @@ export default function Footer() {
           {[
             {
               icon: <Bike size={32} color="#EE4D2D" />,
-              title: 'Fast 20 - 30 Min Delivery',
-              desc: 'High-speed couriers ensuring meals arrive piping-hot and crispy.',
+              title: 'Szybka dostawa w 20–30 min',
+              desc: 'Szybcy kurierzy dbają o to, aby dania dotarły gorące i chrupiące.',
             },
             {
               icon: <ShieldCheck size={32} color="#00B14F" />,
-              title: 'Thermal Insulation Packaging',
-              desc: 'Eco-friendly boxes with 3-layer thermal insulation keeping food fresh.',
+              title: 'Opakowania termoizolacyjne',
+              desc: 'Ekologiczne pudełka z 3-warstwową izolacją termiczną utrzymującą świeżość potraw.',
             },
             {
               icon: <Award size={32} color="#FFB800" />,
-              title: 'Daily Vouchers & Free Delivery',
-              desc: 'Thousands of discount codes, 0 VND shipping promos and flash deals daily.',
+              title: 'Codzienne kupony i darmowa dostawa',
+              desc: 'Tysiące kodów rabatowych, promocji na dostawę za 0 PLN i codziennych okazji.',
             },
           ].map((item, idx) => (
             <Grid size={{ xs: 12, md: 4 }} key={idx}>
@@ -117,12 +117,12 @@ export default function Footer() {
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <Phone size={16} color="#EE4D2D" />
                 <Typography variant="body2">
-                  Delivery Hotline: <strong style={{ color: '#FFF' }}>{hotline}</strong> (Toll-Free)
+                  Infolinia dostaw: <strong style={{ color: '#FFF' }}>{hotline}</strong> (Bezpłatna)
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <Clock size={16} color="#EE4D2D" />
-                <Typography variant="body2">Hours: {operatingHours}</Typography>
+                <Typography variant="body2">Godziny otwarcia: {operatingHours}</Typography>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <Mail size={16} color="#EE4D2D" />
@@ -134,16 +134,16 @@ export default function Footer() {
           {/* Quick Categories */}
           <Grid size={{ xs: 6, sm: 4, md: 2.5 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#FFF', mb: 2 }}>
-              Popular Categories
+              Popularne kategorie
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
               {[
-                { name: 'Joyful Chicken Combos', path: '/thuc-don?category=combo' },
-                { name: 'KFC-Style Crispy Chicken', path: '/thuc-don?category=chicken' },
-                { name: 'Flame Grilled Cheeseburgers', path: '/thuc-don?category=burger' },
-                { name: 'Sweet Bolognese Spaghetti', path: '/thuc-don?category=rice-pasta' },
-                { name: 'Brown Sugar Boba Tea 35K', path: '/thuc-don?category=drink' },
-                { name: 'French Cheese Fries', path: '/thuc-don?category=snack' },
+                { name: 'Zestawy z kurczakiem', path: '/thuc-don?category=combo' },
+                { name: 'Chrupiący kurczak w stylu KFC', path: '/thuc-don?category=chicken' },
+                { name: 'Cheeseburgery z grilla', path: '/thuc-don?category=burger' },
+                { name: 'Spaghetti Bolognese', path: '/thuc-don?category=rice-pasta' },
+                { name: 'Herbata bąbelkowa z brązowym cukrem', path: '/thuc-don?category=drink' },
+                { name: 'Frytki z serem', path: '/thuc-don?category=snack' },
               ].map((c, i) => (
                 <Link
                   key={i}
@@ -161,14 +161,14 @@ export default function Footer() {
           {/* Policy & Help */}
           <Grid size={{ xs: 6, sm: 4, md: 2.5 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#FFF', mb: 2 }}>
-              Customer Support
+              Obsługa klienta
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
               {[
-                { name: 'Refund & Return Policy', path: '/' },
-                { name: 'Food Safety & Hygiene Standards', path: '/' },
-                { name: 'Register as Driver Partner', path: '/' },
-                { name: 'Feedback & Complaints', path: '/' },
+                { name: 'Polityka zwrotów i reklamacji', path: '/' },
+                { name: 'Standardy bezpieczeństwa i higieny żywności', path: '/' },
+                { name: 'Zostań kurierem partnerskim', path: '/' },
+                { name: 'Opinie i skargi', path: '/' },
               ].map((c, i) => (
                 <Link
                   key={i}
@@ -186,10 +186,10 @@ export default function Footer() {
           {/* Payment & Delivery Partner */}
           <Grid size={{ xs: 12, sm: 4, md: 3 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#FFF', mb: 2 }}>
-              Payment Methods
+              Metody płatności
             </Typography>
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 3 }}>
-              {['Cash on Delivery', 'E-Wallet', 'ZaloPay', 'Credit / Debit', 'QR Bank Pay'].map((p, i) => (
+              {['Płatność przy odbiorze', 'Portfel elektroniczny', 'ZaloPay', 'Karta płatnicza', 'Płatność QR'].map((p, i) => (
                 <Chip
                   key={i}
                   label={p}
@@ -205,10 +205,10 @@ export default function Footer() {
             </Box>
 
             <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#FFF', mb: 1 }}>
-              Delivery Assurance
+              Gwarancja dostawy
             </Typography>
             <Typography variant="caption" sx={{ color: '#A0A6B1', display: 'block', lineHeight: 1.5 }}>
-              Meals are sealed in food-grade thermal containers. Guaranteed on-time delivery with compensation for delays over 40 minutes.
+              Dania są szczelnie pakowane w pojemniki termiczne przeznaczone do kontaktu z żywnością. Gwarantujemy punktualną dostawę z rekompensatą za opóźnienia powyżej 40 minut.
             </Typography>
           </Grid>
         </Grid>
@@ -217,10 +217,10 @@ export default function Footer() {
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
           <Typography variant="caption" sx={{ color: '#7E8694' }}>
-            © {new Date().getFullYear()} Ordeno Food & Delivery Co., Ltd. Online food courier operating license No. 0108968686.
+            © {new Date().getFullYear()} ORDENO FOOD & Delivery Sp. z o.o. Licencja na działalność kurierską nr 0108968686.
           </Typography>
           <Typography variant="caption" sx={{ color: '#7E8694' }}>
-            Inspired by service excellence of ShopeeFood, Jollibee & KFC
+            Inspirowane najwyższymi standardami obsługi ShopeeFood, Jollibee i KFC
           </Typography>
         </Box>
       </Container>

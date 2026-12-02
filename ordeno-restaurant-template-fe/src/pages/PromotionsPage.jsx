@@ -27,7 +27,7 @@ export default function PromotionsPage() {
             data.map((v) => ({
               ...v,
               badge: v.discount_type === 'PERCENT' ? `-${v.discount_value}%` : `-${Math.round(v.discount_value / 1000)}K`,
-              expiry: 'Exp: 31/12',
+              expiry: 'Ważny do: 31.12',
             }))
           );
         }
@@ -58,10 +58,10 @@ export default function PromotionsPage() {
             <Tag size={32} color="#FFF" />
           </Box>
           <Typography variant="h4" sx={{ fontWeight: 900, mb: 1 }}>
-            Voucher & Free Shipping Hub
+            Centrum kuponów i darmowej dostawy
           </Typography>
           <Typography variant="body1" sx={{ color: '#FFE0D6', maxWidth: 600, mx: 'auto' }}>
-            Collect 0 VND shipping vouchers, up to 50K discounts, and special family combo coupons refreshed daily!
+            Odbieraj kupony na dostawę za 0 PLN, rabaty do 50 PLN oraz specjalne zniżki na zestawy rodzinne aktualizowane codziennie!
           </Typography>
         </Box>
 
@@ -75,7 +75,7 @@ export default function PromotionsPage() {
         {displayVouchers.length === 0 ? (
           <Paper elevation={0} sx={{ p: 4, textAlign: 'center', borderRadius: 3, bgcolor: '#FFF', border: '1px solid #ECEEF1' }}>
             <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-              No promotions or vouchers active at the moment. Please check back soon!
+              Obecnie brak aktywnych promocji i kuponów. Zajrzyj wkrótce!
             </Typography>
           </Paper>
         ) : (
@@ -127,7 +127,7 @@ export default function PromotionsPage() {
                       startIcon={copiedCode === v.code ? <Check size={14} /> : <Copy size={14} />}
                       sx={{ color: '#6C757D', fontSize: '0.75rem', fontWeight: 700 }}
                     >
-                      {copiedCode === v.code ? 'Copied' : 'Copy Code'}
+                      {copiedCode === v.code ? 'Skopiowano' : 'Kopiuj kod'}
                     </Button>
                   </Box>
                 </Box>
@@ -145,7 +145,7 @@ export default function PromotionsPage() {
                     alignSelf: { xs: 'stretch', sm: 'center' },
                   }}
                 >
-                  Apply Now
+                  Zastosuj teraz
                 </Button>
               </Paper>
             </Grid>

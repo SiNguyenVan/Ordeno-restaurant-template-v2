@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import { CheckCircle2, Clock, Home, ShoppingBag, XCircle, Bike, ExternalLink, Phone, User, Store } from 'lucide-react';
 const formatPrice = (amount) =>
-  new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(amount)) + ' PLN';
+  new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(amount)) + ' PLN';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
@@ -84,7 +84,7 @@ export default function PaymentStatusPage() {
           setStatus('PENDING');
         }
       } catch {
-        setConnectionError('Invalid payment status response from server.');
+        setConnectionError('Nieprawidłowa odpowiedź statusu płatności z serwera.');
       }
     };
 
@@ -103,7 +103,7 @@ export default function PaymentStatusPage() {
         // Giữ kết nối để EventSource tự thử lại nếu lỗi mạng tạm thời
       }
 
-      setConnectionError('Reconnecting to payment confirmation stream...');
+      setConnectionError('Ponowne łączenie ze strumieniem potwierdzenia płatności...');
     };
 
     return () => {
@@ -134,11 +134,11 @@ export default function PaymentStatusPage() {
             <CheckCircle2 size={42} />
           </Box>
           <Chip
-            label="Payment Successful"
+            label="Płatność zakończona sukcesem"
             sx={{ bgcolor: '#E6F9EE', color: '#00B14F', fontWeight: 800, mb: 1.5 }}
           />
           <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1 }}>
-            Thank you for your order!
+            Dziękujemy za zamówienie!
           </Typography>
           {paymentData?.message && (
             <Typography variant="body1" sx={{ color: 'text.secondary', mb: 3 }}>
@@ -161,7 +161,7 @@ export default function PaymentStatusPage() {
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                   <Store size={20} color="#16A34A" />
                   <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#15803D' }}>
-                    Store Pick-up
+                    Odbiór osobisty w lokalu
                   </Typography>
                 </Box>
                 {paymentData?.order_status && (
@@ -173,7 +173,7 @@ export default function PaymentStatusPage() {
                 )}
               </Box>
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                Your order has been confirmed and is being prepared. Please visit the restaurant counter to collect your order.
+                Twoje zamówienie zostało potwierdzone i jest w trakcie przygotowania. Zapraszamy po odbiór przy ladzie restauracji.
               </Typography>
             </Box>
           ) : (
@@ -191,7 +191,7 @@ export default function PaymentStatusPage() {
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                   <Bike size={20} color="#EE4D2D" />
                   <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                    Live Courier Tracking (Stuart)
+                    Śledzenie kuriera na żywo (Stuart)
                   </Typography>
                 </Box>
                 {(paymentData?.stuart_status || paymentData?.order_status) && (
@@ -206,14 +206,14 @@ export default function PaymentStatusPage() {
               <Stack spacing={0.75}>
                 {paymentData?.stuart_job_id && (
                   <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                    Stuart Job ID: <strong>#{paymentData.stuart_job_id}</strong>
+                    Numer zlecenia Stuart: <strong>#{paymentData.stuart_job_id}</strong>
                   </Typography>
                 )}
                 {paymentData?.courier_name && (
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
                     <User size={14} color="#6C757D" />
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                      Courier: {paymentData.courier_name}
+                      Kurier: {paymentData.courier_name}
                     </Typography>
                   </Box>
                 )}
@@ -227,7 +227,7 @@ export default function PaymentStatusPage() {
                 )}
                 {!paymentData?.stuart_job_id && (
                   <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                    Waiting for courier assignment from Stuart...
+                    Oczekiwanie na przydzielenie kuriera Stuart...
                   </Typography>
                 )}
               </Stack>
@@ -243,7 +243,7 @@ export default function PaymentStatusPage() {
                   endIcon={<ExternalLink size={14} />}
                   sx={{ mt: 1.5, textTransform: 'none', fontWeight: 700 }}
                 >
-                  Open Live Map Tracking
+                  Otwórz mapę śledzenia na żywo
                 </Button>
               )}
             </Box>
@@ -272,11 +272,11 @@ export default function PaymentStatusPage() {
             <XCircle size={42} />
           </Box>
           <Chip
-            label="Payment Failed"
+            label="Płatność nie powiodła się"
             sx={{ bgcolor: '#FEE2E2', color: '#DC2626', fontWeight: 800, mb: 1.5 }}
           />
           <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1 }}>
-            Payment was not completed
+            Płatność nie została sfinalizowana
           </Typography>
           {paymentData?.message && (
             <Typography variant="body1" sx={{ color: 'text.secondary', mb: 3 }}>
@@ -307,10 +307,10 @@ export default function PaymentStatusPage() {
             <XCircle size={42} />
           </Box>
           <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1 }}>
-            Order not found
+            Nie znaleziono zamówienia
           </Typography>
           <Typography variant="body1" sx={{ color: 'text.secondary', mb: 3 }}>
-            We could not find a matching order to track payment status.
+            Nie znaleźliśmy zamówienia o podanym numerze do sprawdzenia statusu płatności.
           </Typography>
         </>
       );
@@ -322,10 +322,10 @@ export default function PaymentStatusPage() {
           <CircularProgress size={64} thickness={4} sx={{ color: '#EE4D2D' }} />
         </Box>
         <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1 }}>
-          Verifying your payment...
+          Weryfikacja płatności...
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', mb: 3 }}>
-          Please keep this page open while we receive payment confirmation from PayU.
+          Nie zamykaj tej strony — czekamy na potwierdzenie płatności z PayU.
         </Typography>
       </>
     );
@@ -358,7 +358,7 @@ export default function PaymentStatusPage() {
               <Stack spacing={1.25} sx={{ textAlign: 'left', mb: 3 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                    Order Code
+                    Numer zamówienia
                   </Typography>
                   <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#1F2226' }}>
                     {paymentData?.order_code}
@@ -367,17 +367,17 @@ export default function PaymentStatusPage() {
 
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                    Method
+                    Sposób dostawy
                   </Typography>
                   <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#1F2226' }}>
-                    {paymentData?.delivery_method === 'pickup' ? 'Store Pick-up' : 'Doorstep Delivery'}
+                    {paymentData?.delivery_method === 'pickup' ? 'Odbiór osobisty' : 'Dostawa pod drzwi'}
                   </Typography>
                 </Box>
 
                 {paymentData?.payu_order_id && (
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      PayU Transaction ID
+                      ID transakcji PayU
                     </Typography>
                     <Typography variant="body2" sx={{ fontWeight: 700, color: '#1F2226' }}>
                       {paymentData.payu_order_id}
@@ -388,7 +388,7 @@ export default function PaymentStatusPage() {
                 {typeof paymentData?.total_amount === 'number' && (
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      Total Amount
+                      Kwota łączna
                     </Typography>
                     <Typography variant="subtitle1" sx={{ fontWeight: 900, color: '#EE4D2D' }}>
                       {formatPrice(paymentData.total_amount)}
@@ -413,7 +413,7 @@ export default function PaymentStatusPage() {
                 '&:hover': { bgcolor: '#D73211' },
               }}
             >
-              {status === 'FAILED' ? 'Order Again' : 'Continue Ordering'}
+              {status === 'FAILED' ? 'Zamów ponownie' : 'Kontynuuj zamawianie'}
             </Button>
             <Button
               component={Link}
@@ -422,7 +422,7 @@ export default function PaymentStatusPage() {
               startIcon={<Home size={18} />}
               sx={{ fontWeight: 700, px: 3, py: 1.2, borderColor: '#D1D5DB', color: '#1F2226' }}
             >
-              Back to Home
+              Powrót na stronę główną
             </Button>
           </Stack>
         </Paper>

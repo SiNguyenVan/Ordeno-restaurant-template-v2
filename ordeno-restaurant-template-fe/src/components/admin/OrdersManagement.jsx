@@ -49,27 +49,27 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { cancelOrderSchema } from '../../schemas/order.schema';
 import orderService from '../../services/orderService';
 const formatVND = (amount) =>
-  new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(amount || 0)) + ' PLN';
+  new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(amount || 0)) + ' PLN';
 import {
   ORDER_STATUS_CONFIG,
   PAYMENT_STATUS_CONFIG,
 } from '../../constants/orderStatus';
 
 const STATUS_TABS = [
-  { id: 'ALL', label: 'All Orders' },
-  { id: 'PENDING', label: 'Pending' },
-  { id: 'CONFIRM', label: 'Confirmed' },
-  { id: 'COMPLETED', label: 'Completed' },
-  { id: 'FAILED', label: 'Failed' },
+  { id: 'ALL', label: 'Wszystkie zamówienia' },
+  { id: 'PENDING', label: 'Oczekujące' },
+  { id: 'CONFIRM', label: 'Potwierdzone' },
+  { id: 'COMPLETED', label: 'Zakończone' },
+  { id: 'FAILED', label: 'Nieudane' },
 ];
 
 const ORDER_TIMELINE_STEPS = ['PENDING', 'CONFIRM', 'COMPLETED'];
 
 const QUICK_CANCEL_REASONS = [
-  'Out of ingredients for ordered dishes',
-  'Customer requested cancellation',
-  'Delivery address out of service area / unreachable customer',
-  'Duplicate order mistake',
+  'Brak składników do zamówionych dań',
+  'Klient poprosił o anulowanie',
+  'Adres dostawy poza strefą obsługi / brak kontaktu z klientem',
+  'Błędnie zdublowane zamówienie',
 ];
 
 export default function OrdersManagement({ onShowToast }) {
@@ -172,7 +172,7 @@ export default function OrdersManagement({ onShowToast }) {
         console.error('Error fetching orders:', err);
         if (onShowToast) {
           onShowToast(
-            err.response?.data?.message || err.message || 'Failed to load orders list',
+            err.response?.data?.message || err.message || 'Nie udało się załadować listy zamówień',
             'error'
           );
         }
@@ -263,7 +263,7 @@ export default function OrdersManagement({ onShowToast }) {
 
       if (onShowToast) {
         onShowToast(
-          `Order #${orderId} moved to status "${ORDER_STATUS_CONFIG[nextStatus]?.label || nextStatus}"!`,
+          `Zamówienie #${orderId} zmieniło status na „${ORDER_STATUS_CONFIG[nextStatus]?.label || nextStatus}”!`,
           'success'
         );
       }
@@ -281,7 +281,7 @@ export default function OrdersManagement({ onShowToast }) {
       fetchOrders(page, limit);
     } catch (err) {
       console.error('Error updating order status:', err);
-      const msg = err.response?.data?.message || err.message || 'Failed to update order status';
+      const msg = err.response?.data?.message || err.message || 'Nie udało się zaktualizować statusu zamówienia';
       if (onShowToast) onShowToast(msg, 'error');
     } finally {
       setActionLoading(false);
@@ -300,7 +300,7 @@ export default function OrdersManagement({ onShowToast }) {
       const updated = res?.data || res;
 
       if (onShowToast) {
-        onShowToast(`Order #${selectedOrder.id} has been marked as failed!`, 'info');
+        onShowToast(`Zamówienie #${selectedOrder.id} zostało oznaczone jako nieudane!`, 'info');
       }
 
       setCancelDialogOpen(false);
@@ -317,7 +317,7 @@ export default function OrdersManagement({ onShowToast }) {
       fetchOrders(page, limit);
     } catch (err) {
       console.error('Error cancelling order:', err);
-      const msg = err.response?.data?.message || err.message || 'Error cancelling order';
+      const msg = err.response?.data?.message || err.message || 'Błąd podczas anulowania zamówienia';
       if (onShowToast) onShowToast(msg, 'error');
     } finally {
       setActionLoading(false);
@@ -334,7 +334,7 @@ export default function OrdersManagement({ onShowToast }) {
       const updated = res?.data || res;
 
       if (onShowToast) {
-        onShowToast(`Order #${orderId} has been marked as PAID!`, 'success');
+        onShowToast(`Zamówienie #${orderId} zostało oznaczone jako OPŁACONE!`, 'success');
       }
 
       if (selectedOrder && selectedOrder.id === orderId) {
@@ -349,7 +349,7 @@ export default function OrdersManagement({ onShowToast }) {
       fetchOrders(page, limit);
     } catch (err) {
       console.error('Error updating payment status:', err);
-      const msg = err.response?.data?.message || err.message || 'Failed to update payment status';
+      const msg = err.response?.data?.message || err.message || 'Nie udało się zaktualizować statusu płatności';
       if (onShowToast) onShowToast(msg, 'error');
     } finally {
       setActionLoading(false);
@@ -363,7 +363,7 @@ export default function OrdersManagement({ onShowToast }) {
 
   const handlePrintReceipt = (orderId) => {
     if (onShowToast) {
-      onShowToast(`Kitchen receipt for order #${orderId} sent to thermal printer!`, 'success');
+      onShowToast(`Paragon kuchenny dla zamówienia #${orderId} został wysłany do drukarki termicznej!`, 'success');
     }
   };
 
@@ -428,7 +428,7 @@ export default function OrdersManagement({ onShowToast }) {
         >
           <TextField
             size="small"
-            placeholder="Search by order ID, customer name, phone number..."
+            placeholder="Szukaj po numerze zamówienia, nazwisku klienta, telefonie..."
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             fullWidth
@@ -456,13 +456,13 @@ export default function OrdersManagement({ onShowToast }) {
             size="small"
             sx={{ bgcolor: '#EE4D2D', px: 2, fontWeight: 700, '&:hover': { bgcolor: '#D73211' } }}
           >
-            Search
+            Szukaj
           </Button>
         </Box>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap', width: { xs: '100%', sm: 'auto' } }}>
           <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-            Payment Method:
+            Metoda płatności:
           </Typography>
           <Select
             size="small"
@@ -470,11 +470,11 @@ export default function OrdersManagement({ onShowToast }) {
             onChange={handlePaymentFilterChange}
             sx={{ minWidth: 140, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
-            <MenuItem value="ALL">All Methods</MenuItem>
+            <MenuItem value="ALL">Wszystkie metody</MenuItem>
             <MenuItem value="PAYU">PayU</MenuItem>
-            <MenuItem value="MOMO">MoMo Wallet</MenuItem>
+            <MenuItem value="MOMO">Portfel MoMo</MenuItem>
             <MenuItem value="ZALOPAY">ZaloPay</MenuItem>
-            <MenuItem value="BANKING">Bank Transfer (QR)</MenuItem>
+            <MenuItem value="BANKING">Przelew bankowy (QR)</MenuItem>
           </Select>
 
           <Select
@@ -483,16 +483,16 @@ export default function OrdersManagement({ onShowToast }) {
             onChange={handleSortChange}
             sx={{ minWidth: 140, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
-            <MenuItem value="newest">Newest</MenuItem>
-            <MenuItem value="oldest">Oldest</MenuItem>
-            <MenuItem value="total-desc">Highest Total</MenuItem>
-            <MenuItem value="total-asc">Lowest Total</MenuItem>
+            <MenuItem value="newest">Najnowsze</MenuItem>
+            <MenuItem value="oldest">Najstarsze</MenuItem>
+            <MenuItem value="total-desc">Najwyższa kwota</MenuItem>
+            <MenuItem value="total-asc">Najniższa kwota</MenuItem>
           </Select>
 
           <IconButton
             size="small"
             onClick={() => fetchOrders(page, limit)}
-            title="Refresh list"
+            title="Odśwież listę"
             sx={{ bgcolor: '#F3F4F6' }}
           >
             <RefreshCw size={17} />
@@ -506,14 +506,14 @@ export default function OrdersManagement({ onShowToast }) {
           <Table>
             <TableHead sx={{ bgcolor: '#F9FAFB' }}>
               <TableRow>
-                <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Order ID</TableCell>
-                <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Customer & Address</TableCell>
-                <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Items Ordered</TableCell>
-                <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Payment</TableCell>
-                <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Total Amount</TableCell>
+                <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Nr zamówienia</TableCell>
+                <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Klient i adres</TableCell>
+                <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Zamówione dania</TableCell>
+                <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Płatność</TableCell>
+                <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Kwota całkowita</TableCell>
                 <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Status</TableCell>
                 <TableCell align="right" sx={{ fontWeight: 800, color: '#6C757D' }}>
-                  Actions
+                  Akcje
                 </TableCell>
               </TableRow>
             </TableHead>
@@ -523,7 +523,7 @@ export default function OrdersManagement({ onShowToast }) {
                   <TableCell colSpan={7} sx={{ textAlign: 'center', py: 6 }}>
                     <CircularProgress size={32} sx={{ color: '#EE4D2D', mb: 1 }} />
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      Loading orders list...
+                      Ładowanie listy zamówień...
                     </Typography>
                   </TableCell>
                 </TableRow>
@@ -531,7 +531,7 @@ export default function OrdersManagement({ onShowToast }) {
                 <TableRow>
                   <TableCell colSpan={7} sx={{ textAlign: 'center', py: 6 }}>
                     <Typography variant="body1" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-                      No orders found matching the current filter.
+                      Nie znaleziono zamówień pasujących do wybranych filtrów.
                     </Typography>
                   </TableCell>
                 </TableRow>
@@ -568,8 +568,8 @@ export default function OrdersManagement({ onShowToast }) {
                           <Clock size={12} color="#8C93A0" />
                           <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
                             {order.created_at || order.createdAt
-                              ? new Date(order.created_at || order.createdAt).toLocaleString('en-US')
-                              : 'Just now'}
+                              ? new Date(order.created_at || order.createdAt).toLocaleString('pl-PL')
+                              : 'Przed chwilą'}
                           </Typography>
                         </Box>
                       </TableCell>
@@ -598,7 +598,7 @@ export default function OrdersManagement({ onShowToast }) {
 
                       <TableCell>
                         <Typography variant="body2" sx={{ fontWeight: 700, color: '#1F2226' }}>
-                          {itemsCount} {itemsCount === 1 ? 'dish' : 'dishes'}
+                          {itemsCount} {itemsCount === 1 ? 'danie' : 'dań'}
                         </Typography>
                         {order.items_summary && (
                           <Typography
@@ -650,7 +650,7 @@ export default function OrdersManagement({ onShowToast }) {
                         </Typography>
                         {(order.voucher_code || order.voucherCode) && (
                           <Typography variant="caption" sx={{ color: '#00B14F', fontWeight: 700, display: 'block' }}>
-                            Voucher: {order.voucher_code || order.voucherCode}
+                            Kupon: {order.voucher_code || order.voucherCode}
                           </Typography>
                         )}
                       </TableCell>
@@ -700,7 +700,7 @@ export default function OrdersManagement({ onShowToast }) {
                               '&:hover': { bgcolor: '#F8FAFC', borderColor: '#CBD5E1' },
                             }}
                           >
-                            Details
+                            Szczegóły
                           </Button>
                         </Box>
                       </TableCell>
@@ -726,11 +726,11 @@ export default function OrdersManagement({ onShowToast }) {
             }}
           >
             <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-              Showing{' '}
+              Wyświetlanie{' '}
               <strong style={{ color: '#1F2226' }}>
                 {(page - 1) * limit + 1} - {Math.min(page * limit, pagination.total)}
               </strong>{' '}
-              of <strong style={{ color: '#1F2226' }}>{pagination.total}</strong> orders
+              z <strong style={{ color: '#1F2226' }}>{pagination.total}</strong> zamówień
             </Typography>
 
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -740,10 +740,10 @@ export default function OrdersManagement({ onShowToast }) {
                 onChange={handleLimitChange}
                 sx={{ height: 36, fontSize: '0.82rem', fontWeight: 600 }}
               >
-                <MenuItem value={5}>5 / page</MenuItem>
-                <MenuItem value={10}>10 / page</MenuItem>
-                <MenuItem value={20}>20 / page</MenuItem>
-                <MenuItem value={50}>50 / page</MenuItem>
+                <MenuItem value={5}>5 / strona</MenuItem>
+                <MenuItem value={10}>10 / strona</MenuItem>
+                <MenuItem value={20}>20 / strona</MenuItem>
+                <MenuItem value={50}>50 / strona</MenuItem>
               </Select>
 
               <Pagination
@@ -799,10 +799,10 @@ export default function OrdersManagement({ onShowToast }) {
                   {selectedOrder.order_code || selectedOrder.orderCode || `ORD-${selectedOrder.id}`}
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  Order date:{' '}
+                  Data zamówienia:{' '}
                   {selectedOrder.created_at || selectedOrder.createdAt
-                    ? new Date(selectedOrder.created_at || selectedOrder.createdAt).toLocaleString('en-US')
-                    : 'Just now'}
+                    ? new Date(selectedOrder.created_at || selectedOrder.createdAt).toLocaleString('pl-PL')
+                    : 'Przed chwilą'}
                 </Typography>
               </Box>
               <IconButton onClick={() => setSelectedOrder(null)} size="small">
@@ -821,15 +821,15 @@ export default function OrdersManagement({ onShowToast }) {
               {/* Stepper Progress */}
               <Paper elevation={0} sx={{ p: 2, borderRadius: 2.5, bgcolor: '#FFF', border: '1px solid #ECEEF1' }}>
                 <Typography variant="caption" sx={{ fontWeight: 800, color: '#6C757D', display: 'block', mb: 1.5, textTransform: 'uppercase' }}>
-                  Order Progress
+                  Postęp zamówienia
                 </Typography>
                 {currentOrderStatus === 'FAILED' ? (
                   <Box sx={{ p: 2, bgcolor: '#FEE2E2', borderRadius: 2, color: '#DC2626' }}>
                     <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
-                      Order Failed / Cancelled
+                      Zamówienie nieudane / anulowane
                     </Typography>
                     <Typography variant="body2" sx={{ mt: 0.5 }}>
-                      Reason: {selectedOrder.note || 'Payment failed or cancelled'}
+                      Powód: {selectedOrder.note || 'Płatność nieudana lub anulowana'}
                     </Typography>
                   </Box>
                 ) : (
@@ -856,7 +856,7 @@ export default function OrdersManagement({ onShowToast }) {
               {/* Customer & Delivery Card */}
               <Paper elevation={0} sx={{ p: 2, borderRadius: 2.5, bgcolor: '#FFF', border: '1px solid #ECEEF1' }}>
                 <Typography variant="caption" sx={{ fontWeight: 800, color: '#6C757D', display: 'block', mb: 1.5, textTransform: 'uppercase' }}>
-                  Customer & Delivery
+                  Klient i dostawa
                 </Typography>
 
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -867,7 +867,7 @@ export default function OrdersManagement({ onShowToast }) {
                         {selectedOrder.customer_name || selectedOrder.customerName}
                       </Typography>
                       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                        Cust ID: CUST-{selectedOrder.id}
+                        ID klienta: CUST-{selectedOrder.id}
                       </Typography>
                     </Box>
                   </Box>
@@ -891,7 +891,7 @@ export default function OrdersManagement({ onShowToast }) {
                   {selectedOrder.note && currentOrderStatus !== 'CANCELLED' && (
                     <Box sx={{ bgcolor: '#FFFBEB', p: 1.5, borderRadius: 2, border: '1px dashed #FDE68A' }}>
                       <Typography variant="caption" sx={{ fontWeight: 700, color: '#B45309', display: 'block' }}>
-                        Customer note:
+                        Uwagi klienta:
                       </Typography>
                       <Typography variant="body2" sx={{ color: '#92400E', fontSize: '0.85rem' }}>
                         &ldquo;{selectedOrder.note}&rdquo;
@@ -904,7 +904,7 @@ export default function OrdersManagement({ onShowToast }) {
               {/* Items List */}
               <Paper elevation={0} sx={{ p: 2, borderRadius: 2.5, bgcolor: '#FFF', border: '1px solid #ECEEF1' }}>
                 <Typography variant="caption" sx={{ fontWeight: 800, color: '#6C757D', display: 'block', mb: 1.5, textTransform: 'uppercase' }}>
-                  Ordered Items ({selectedOrder.items?.length || 0})
+                  Zamówione pozycje ({selectedOrder.items?.length || 0})
                 </Typography>
 
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -938,7 +938,7 @@ export default function OrdersManagement({ onShowToast }) {
                     ))
                   ) : (
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      No item details available.
+                      Brak szczegółów pozycji.
                     </Typography>
                   )}
                 </Box>
@@ -949,7 +949,7 @@ export default function OrdersManagement({ onShowToast }) {
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.8 }}>
                   <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      Subtotal:
+                      Suma częściowa:
                     </Typography>
                     <Typography variant="body2" sx={{ fontWeight: 700 }}>
                       {formatVND(selectedOrder.subtotal || 0)}
@@ -957,18 +957,18 @@ export default function OrdersManagement({ onShowToast }) {
                   </Box>
                   <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      Delivery Fee:
+                      Koszt dostawy:
                     </Typography>
                     <Typography variant="body2" sx={{ fontWeight: 700 }}>
                       {(selectedOrder.shipping_fee || selectedOrder.shippingFee) === 0
-                        ? 'FREE'
+                        ? 'GRATIS'
                         : formatVND(selectedOrder.shipping_fee || selectedOrder.shippingFee || 0)}
                     </Typography>
                   </Box>
                   {(selectedOrder.discount_amount || selectedOrder.discountAmount) > 0 && (
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', color: '#00B14F' }}>
                       <Typography variant="body2">
-                        Discount ({selectedOrder.voucher_code || selectedOrder.voucherCode}):
+                        Rabat ({selectedOrder.voucher_code || selectedOrder.voucherCode}):
                       </Typography>
                       <Typography variant="body2" sx={{ fontWeight: 800 }}>
                         -{formatVND(selectedOrder.discount_amount || selectedOrder.discountAmount)}
@@ -978,7 +978,7 @@ export default function OrdersManagement({ onShowToast }) {
                   <Divider sx={{ my: 1 }} />
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Typography variant="subtitle1" sx={{ fontWeight: 900 }}>
-                      Total:
+                      Razem:
                     </Typography>
                     <Typography variant="h6" sx={{ fontWeight: 900, color: '#EE4D2D' }}>
                       {formatVND(selectedOrder.total_amount ?? selectedOrder.totalAmount ?? 0)}
@@ -1017,7 +1017,7 @@ export default function OrdersManagement({ onShowToast }) {
                   startIcon={<Printer size={16} />}
                   sx={{ borderColor: '#E2E8F0', color: '#4A5568', fontWeight: 700, px: 2 }}
                 >
-                  Print Receipt
+                  Drukuj paragon
                 </Button>
               </Box>
 
@@ -1029,13 +1029,13 @@ export default function OrdersManagement({ onShowToast }) {
                     onClick={() => handleMarkPaid(selectedOrder.id)}
                     sx={{ color: '#00B14F', fontWeight: 700 }}
                   >
-                    Mark as Paid
+                    Oznacz jako opłacone
                   </Button>
                 ) : (
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: '#00B14F' }}>
                     <CheckCircle size={16} />
                     <Typography variant="caption" sx={{ fontWeight: 800 }}>
-                      Paid ({selectedOrder.payment_method || 'PAYU'})
+                      Opłacone ({selectedOrder.payment_method || 'PAYU'})
                     </Typography>
                   </Box>
                 )}
@@ -1052,7 +1052,7 @@ export default function OrdersManagement({ onShowToast }) {
                     startIcon={<Ban size={14} />}
                     sx={{ fontWeight: 700, ml: 'auto' }}
                   >
-                    Cancel Order
+                    Anuluj zamówienie
                   </Button>
                 )}
               </Box>
@@ -1070,15 +1070,15 @@ export default function OrdersManagement({ onShowToast }) {
       >
         <Box component="form" onSubmit={handleSubmit(onSubmitCancel)}>
           <DialogTitle sx={{ fontWeight: 800, color: '#DC2626' }}>
-            Confirm Cancellation of Order #{selectedOrder?.order_code || selectedOrder?.orderCode || selectedOrder?.id}
+            Potwierdź anulowanie zamówienia #{selectedOrder?.order_code || selectedOrder?.orderCode || selectedOrder?.id}
           </DialogTitle>
           <DialogContent>
             <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-              Are you sure you want to cancel this order? Please provide a cancellation reason to notify the customer and update the system log.
+              Czy na pewno chcesz anulować to zamówienie? Podaj powód anulowania, aby powiadomić klienta i zapisać informację w systemie.
             </Typography>
 
             <Typography variant="caption" sx={{ fontWeight: 700, color: '#4A5568', display: 'block', mb: 1 }}>
-              Quick cancellation suggestions:
+              Szybkie powody anulowania:
             </Typography>
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.8, mb: 2 }}>
               {QUICK_CANCEL_REASONS.map((reason, idx) => (
@@ -1101,8 +1101,8 @@ export default function OrdersManagement({ onShowToast }) {
               fullWidth
               multiline
               rows={3}
-              label="Cancellation Reason *"
-              placeholder="Enter detailed reason (minimum 3 characters)..."
+              label="Powód anulowania *"
+              placeholder="Wpisz szczegółowy powód (minimum 3 znaki)..."
               {...register('note')}
               error={Boolean(errors.note)}
               helperText={errors.note?.message}
@@ -1114,7 +1114,7 @@ export default function OrdersManagement({ onShowToast }) {
               sx={{ color: '#6C757D', fontWeight: 700 }}
               disabled={isSubmitting}
             >
-              Close
+              Zamknij
             </Button>
             <Button
               type="submit"
@@ -1123,7 +1123,7 @@ export default function OrdersManagement({ onShowToast }) {
               sx={{ fontWeight: 800 }}
               disabled={isSubmitting}
             >
-              {isSubmitting ? 'Cancelling...' : 'Confirm Cancellation'}
+              {isSubmitting ? 'Anulowanie...' : 'Potwierdź anulowanie'}
             </Button>
           </DialogActions>
         </Box>

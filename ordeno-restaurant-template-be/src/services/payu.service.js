@@ -85,7 +85,7 @@ class PayUService {
    */
   async createOrder(orderData) {
     const token = await this.getAccessToken();
-    const baseUrl = this.baseUrl || process.env.PAYU_BASE_URL;
+    const baseUrl = this.baseUrl;
 
     try {
       const response = await axios.post(

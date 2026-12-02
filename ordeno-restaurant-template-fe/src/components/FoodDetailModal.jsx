@@ -69,7 +69,7 @@ export default function FoodDetailModal({ open, onClose, food }) {
   const discountPercent = food.discountPercent || (originalPrice && originalPrice > food.price ? Math.round(((originalPrice - food.price) / originalPrice) * 100) : null);
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
+    return new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
   };
 
   // Tính tiền chênh lệch từ các modifier đã chọn (tất cả là radio)
@@ -192,7 +192,7 @@ export default function FoodDetailModal({ open, onClose, food }) {
               borderRadius: 2,
             }}
           >
-            Save {discountPercent}%
+            Oszczędzasz {discountPercent}%
           </Box>
         )}
       </Box>
@@ -220,7 +220,7 @@ export default function FoodDetailModal({ open, onClose, food }) {
               <Star size={16} fill="#FFB800" color="#FFB800" />
               <span>{food.rating}</span>
               {food.soldCount && (
-                <Typography variant="caption" sx={{ color: 'text.secondary' }}>({food.soldCount} sold)</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>({food.soldCount} sprzedanych)</Typography>
               )}
             </Box>
           ) : null}
@@ -236,7 +236,7 @@ export default function FoodDetailModal({ open, onClose, food }) {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1, color: '#EE4D2D' }}>
               <UtensilsCrossed size={18} />
               <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
-                Combo Includes:
+                Zestaw zawiera:
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
@@ -270,7 +270,7 @@ export default function FoodDetailModal({ open, onClose, food }) {
                     {index + 1}. {group.name}
                   </Typography>
                   <Chip
-                    label={group.is_required ? 'Required' : 'Optional'}
+                    label={group.is_required ? 'Wymagane' : 'Opcjonalne'}
                     size="small"
                     sx={{
                       fontSize: '0.7rem',
@@ -320,12 +320,12 @@ export default function FoodDetailModal({ open, onClose, food }) {
 
         {/* Special instructions */}
         <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 1 }}>
-          Special Instructions
+          Uwagi specjalne
         </Typography>
         <TextField
           fullWidth
           size="small"
-          placeholder="E.g., Less ice, extra sauce, deliver to room 302..."
+          placeholder="Np. mniej lodu, dodatkowy sos, dostawa pod drzwi 302..."
           value={note}
           onChange={(e) => setNote(e.target.value)}
         />
@@ -369,7 +369,7 @@ export default function FoodDetailModal({ open, onClose, food }) {
             '&:hover': { bgcolor: added ? '#00B14F' : '#D73211' },
           }}
         >
-          {added ? 'Added to Cart!' : `Add to Cart • ${formatPrice(finalPrice)}`}
+          {added ? 'Dodano do koszyka!' : `Dodaj do koszyka • ${formatPrice(finalPrice)}`}
         </Button>
       </Box>
     </Dialog>

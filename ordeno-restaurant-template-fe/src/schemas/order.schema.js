@@ -16,11 +16,11 @@ export const VIETNAMESE_NAME_REGEX = /^[a-zA-ZÀ-ỹ\s'-]+$/u;
 
 export function parseAndValidatePhone(rawPhone) {
   if (!rawPhone || typeof rawPhone !== 'string') {
-    return { valid: false, message: 'Phone number is required' };
+    return { valid: false, message: 'Numer telefonu jest wymagany' };
   }
   const cleaned = rawPhone.trim().replace(/[\s-]/g, '');
   if (!cleaned) {
-    return { valid: false, message: 'Phone number is required' };
+    return { valid: false, message: 'Numer telefonu jest wymagany' };
   }
   if (/^[1-9]\d{8}$/.test(cleaned)) return { valid: true };
   if (/^48[1-9]\d{8}$/.test(cleaned)) return { valid: true };
@@ -30,44 +30,44 @@ export function parseAndValidatePhone(rawPhone) {
   if (/^\+[1-9]\d{7,14}$/.test(cleaned)) return { valid: true };
   return {
     valid: false,
-    message: 'Invalid phone number (e.g. 501234567 or +48501234567)',
+    message: 'Nieprawidłowy numer telefonu (np. 501234567 lub +48501234567)',
   };
 }
 
 export const PHONE_DIGITS_REGEX = /^\+?[0-9\s-]{9,20}$/;
 
 /**
- * Validation schema for checkout / createOrder (Customer)
+ * Schemat walidacji składania zamówienia (Klient)
  */
 export const createOrderSchema = z
   .object({
     fullname: z
-      .string({ required_error: 'Full name is required' })
+      .string({ required_error: 'Imię i nazwisko jest wymagane' })
       .trim()
-      .min(1, 'Full name is required')
-      .min(2, 'Full name must be at least 2 characters')
-      .max(100, 'Full name must not exceed 100 characters')
+      .min(1, 'Imię i nazwisko jest wymagane')
+      .min(2, 'Imię i nazwisko musi mieć co najmniej 2 znaki')
+      .max(100, 'Imię i nazwisko nie może przekraczać 100 znaków')
       .refine((val) => VIETNAMESE_NAME_REGEX.test(val), {
-        message: 'Full name can only contain letters and spaces',
+        message: 'Imię i nazwisko może zawierać wyłącznie litery i spacje',
       }),
     phone: z
-      .string({ required_error: 'Phone number is required' })
+      .string({ required_error: 'Numer telefonu jest wymagany' })
       .trim()
-      .min(1, 'Phone number is required')
+      .min(1, 'Numer telefonu jest wymagany')
       .refine((val) => parseAndValidatePhone(val).valid, {
-        message: 'Invalid phone number (e.g. 501234567 or +48501234567)',
+        message: 'Nieprawidłowy numer telefonu (np. 501234567 lub +48501234567)',
       }),
     deliveryMode: z.enum(DELIVERY_METHODS).default(DELIVERY_METHOD.DELIVERY),
     address: z
       .string()
       .trim()
-      .max(255, 'Delivery address must not exceed 255 characters')
+      .max(255, 'Adres dostawy nie może przekraczać 255 znaków')
       .optional()
       .or(z.literal('')),
     driverNote: z
       .string()
       .trim()
-      .max(500, 'Note must not exceed 500 characters')
+      .max(500, 'Uwagi nie mogą przekraczać 500 znaków')
       .optional()
       .or(z.literal('')),
     deliveryTiming: z.string().default('asap'),
@@ -79,13 +79,13 @@ export const createOrderSchema = z
       if (!addr) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'Delivery address is required',
+          message: 'Adres dostawy jest wymagany',
           path: ['address'],
         });
       } else if (addr.length < 5) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'Delivery address must be at least 5 characters',
+          message: 'Adres dostawy musi mieć co najmniej 5 znaków',
           path: ['address'],
         });
       }
@@ -93,25 +93,25 @@ export const createOrderSchema = z
   });
 
 /**
- * Validation schema for cancelling order with required reason
+ * Schemat walidacji anulowania zamówienia
  */
 export const cancelOrderSchema = z.object({
   note: z
     .string()
     .trim()
-    .min(3, 'Please provide a cancellation reason (minimum 3 characters)')
-    .max(500, 'Cancellation reason must not exceed 500 characters'),
+    .min(3, 'Podaj powód anulowania (minimum 3 znaki)')
+    .max(500, 'Powód anulowania nie może przekraczać 500 znaków'),
 });
 
 /**
- * Validation schema for updating order status
+ * Schemat walidacji aktualizacji statusu zamówienia
  */
 export const updateOrderStatusSchema = z
   .object({
     order_status: z.enum(ORDER_STATUSES, {
-      required_error: 'Please select an order status',
+      required_error: 'Wybierz status zamówienia',
     }),
-    note: z.string().trim().max(500, 'Note must not exceed 500 characters').optional().or(z.literal('')),
+    note: z.string().trim().max(500, 'Uwagi nie mogą przekraczać 500 znaków').optional().or(z.literal('')),
   })
   .refine(
     (data) => {
@@ -121,16 +121,16 @@ export const updateOrderStatusSchema = z
       return true;
     },
     {
-      message: 'Please provide a cancellation reason (minimum 3 characters)',
+      message: 'Podaj powód anulowania (minimum 3 znaki)',
       path: ['note'],
     }
   );
 
 /**
- * Validation schema for updating payment status
+ * Schemat walidacji aktualizacji statusu płatności
  */
 export const updatePaymentStatusSchema = z.object({
   payment_status: z.enum(PAYMENT_STATUSES, {
-    required_error: 'Invalid payment status',
+    required_error: 'Nieprawidłowy status płatności',
   }),
 });

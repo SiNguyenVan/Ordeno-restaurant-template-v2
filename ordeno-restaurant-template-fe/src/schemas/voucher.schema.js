@@ -1,42 +1,39 @@
 import { z } from 'zod';
 import { VOUCHER_DISCOUNT_TYPE, VOUCHER_DISCOUNT_TYPES } from '../constants/enums';
 
-/**
- * Validation schema for creating a voucher (Create Voucher)
- */
 export const createVoucherSchema = z
   .object({
     code: z
-      .string({ required_error: 'Please enter voucher code' })
+      .string({ required_error: 'Podaj kod rabatowy' })
       .trim()
       .toUpperCase()
-      .min(3, 'Voucher code must be at least 3 characters')
-      .max(30, 'Voucher code must not exceed 30 characters')
-      .regex(/^[A-Z0-9_-]+$/, 'Voucher code can only contain uppercase letters, numbers, hyphens (-), and underscores (_)'),
+      .min(3, 'Kod rabatowy musi mieć co najmniej 3 znaki')
+      .max(30, 'Kod rabatowy nie może przekraczać 30 znaków')
+      .regex(/^[A-Z0-9_-]+$/, 'Kod może zawierać tylko wielkie litery, cyfry, myślnik (-) i podkreślnik (_)'),
     title: z
-      .string({ required_error: 'Please enter voucher title' })
+      .string({ required_error: 'Podaj nazwę kuponu' })
       .trim()
-      .min(2, 'Voucher title must be at least 2 characters')
-      .max(150, 'Title must not exceed 150 characters'),
-    description: z.string().trim().max(500, 'Description must not exceed 500 characters').optional().nullable(),
+      .min(2, 'Nazwa kuponu musi mieć co najmniej 2 znaki')
+      .max(150, 'Nazwa kuponu nie może przekraczać 150 znaków'),
+    description: z.string().trim().max(500, 'Opis nie może przekraczać 500 znaków').optional().nullable(),
     discount_type: z.enum(VOUCHER_DISCOUNT_TYPES, {
-      required_error: 'Please select a discount type',
+      required_error: 'Wybierz rodzaj rabatu',
     }),
     discount_value: z.coerce
       .number({
-        required_error: 'Please enter discount value',
-        invalid_type_error: 'Discount value must be a number',
+        required_error: 'Podaj wartość rabatu',
+        invalid_type_error: 'Wartość rabatu musi być liczbą',
       })
-      .min(1, 'Discount value must be greater than 0'),
+      .min(1, 'Wartość rabatu musi być większa niż 0'),
     min_order_amount: z.coerce
-      .number({ invalid_type_error: 'Minimum order amount must be a number' })
-      .min(0, 'Minimum order amount cannot be negative')
+      .number({ invalid_type_error: 'Minimalna kwota zamówienia musi być liczbą' })
+      .min(0, 'Minimalna kwota zamówienia nie może być ujemna')
       .default(0),
     max_discount_amount: z.preprocess(
       (val) => (val === '' || val === null || val === undefined ? null : Number(val)),
       z
-        .number({ invalid_type_error: 'Maximum discount must be a number' })
-        .min(0, 'Maximum discount cannot be negative')
+        .number({ invalid_type_error: 'Maksymalny rabat musi być liczbą' })
+        .min(0, 'Maksymalny rabat nie może być ujemny')
         .nullable()
         .optional()
     ),
@@ -49,9 +46,9 @@ export const createVoucherSchema = z
       z.string().nullable().optional()
     ),
     usage_limit: z.coerce
-      .number({ invalid_type_error: 'Usage limit must be a number' })
-      .int('Usage limit must be an integer')
-      .min(1, 'Usage limit must be at least 1')
+      .number({ invalid_type_error: 'Limit użyć musi być liczbą' })
+      .int('Limit użyć musi być liczbą całkowitą')
+      .min(1, 'Limit użyć to minimum 1')
       .default(100),
     is_active: z.boolean().default(true),
   })
@@ -63,7 +60,7 @@ export const createVoucherSchema = z
       return true;
     },
     {
-      message: 'Percentage discount cannot exceed 100%',
+      message: 'Rabat procentowy nie może przekraczać 100%',
       path: ['discount_value'],
     }
   )
@@ -75,26 +72,20 @@ export const createVoucherSchema = z
       return true;
     },
     {
-      message: 'End date must be greater than or equal to start date',
+      message: 'Data zakończenia musi być późniejsza lub równa dacie rozpoczęcia',
       path: ['end_date'],
     }
   );
 
-/**
- * Validation schema for updating a voucher (Update Voucher)
- */
 export const updateVoucherSchema = createVoucherSchema;
 
-/**
- * Default form values for Voucher Form
- */
 export const defaultVoucherValues = {
   code: '',
   title: '',
   description: '',
   discount_type: VOUCHER_DISCOUNT_TYPE.FIXED,
-  discount_value: 20000,
-  min_order_amount: 100000,
+  discount_value: 10,
+  min_order_amount: 40,
   max_discount_amount: '',
   start_date: '',
   end_date: '',

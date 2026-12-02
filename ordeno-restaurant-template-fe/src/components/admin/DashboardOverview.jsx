@@ -30,7 +30,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 const formatVND = (amount) =>
-  new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(amount || 0)) + ' PLN';
+  new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(amount || 0)) + ' PLN';
 import { ORDER_STATUS_CONFIG } from '../../constants/orderStatus';
 import { updateAdminOrderStatus } from '../../services/orderService';
 import apiClient from '../../services/apiClient';
@@ -94,7 +94,7 @@ export default function DashboardOverview({
     name: d.name,
     price: d.price,
     image: d.image_url,
-    soldCount: `${d.total_quantity_sold || 0} sold`,
+    soldCount: `${d.total_quantity_sold || 0} szt.`,
     rating: 5.0,
   }));
 
@@ -102,7 +102,7 @@ export default function DashboardOverview({
 
   const statCards = [
     {
-      title: 'Gross Revenue',
+      title: 'Przychód brutto',
       value: formatVND(kpi.totalRevenue),
       delta: kpi.revenueDelta,
       icon: TrendingUp,
@@ -110,15 +110,15 @@ export default function DashboardOverview({
       bg: '#FFF1ED',
     },
     {
-      title: 'Total Orders',
-      value: (kpi.totalOrders || 0).toLocaleString('en-US'),
+      title: 'Liczba zamówień',
+      value: (kpi.totalOrders || 0).toLocaleString('pl-PL'),
       delta: kpi.ordersDelta,
       icon: ShoppingBag,
       accent: '#2563EB',
       bg: '#EFF6FF',
     },
     {
-      title: 'Avg. Order Value',
+      title: 'Śr. wartość zamówienia',
       value: formatVND(kpi.averageOrderValue),
       delta: kpi.aovDelta,
       icon: Receipt,
@@ -126,7 +126,7 @@ export default function DashboardOverview({
       bg: '#E6F9EE',
     },
     {
-      title: 'Avg. Delivery Speed',
+      title: 'Śr. czas dostawy',
       value: kpi.avgPrepDeliveryTime,
       delta: kpi.onTimeRate,
       icon: Clock,
@@ -162,10 +162,10 @@ export default function DashboardOverview({
       >
         <Box>
           <Typography variant="h5" sx={{ fontWeight: 900, color: '#1F2226' }}>
-            Store Performance
+            Wyniki restauracji
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Real-time analytics for revenue, orders, and kitchen efficiency
+            Statystyki przychodów, zamówień i wydajności kuchni w czasie rzeczywistym
           </Typography>
         </Box>
 
@@ -195,9 +195,9 @@ export default function DashboardOverview({
             },
           }}
         >
-          <ToggleButton value="today">Today</ToggleButton>
-          <ToggleButton value="7d">Last 7 Days</ToggleButton>
-          <ToggleButton value="30d">Last 30 Days</ToggleButton>
+          <ToggleButton value="today">Dzisiaj</ToggleButton>
+          <ToggleButton value="7d">Ostatnie 7 dni</ToggleButton>
+          <ToggleButton value="30d">Ostatnie 30 dni</ToggleButton>
         </ToggleButtonGroup>
       </Box>
 
@@ -276,16 +276,16 @@ export default function DashboardOverview({
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 1 }}>
               <Box>
                 <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                  Revenue & Order Volume
+                  Przychody i liczba zamówień
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  Hover any bar to inspect revenue and completed orders
+                  Najedź na słupek, aby sprawdzić przychód i zrealizowane zamówienia
                 </Typography>
               </Box>
               {peakItem && (
                 <Chip
                   icon={<Flame size={14} color="#EE4D2D" />}
-                  label={`Peak: ${peakItem.label}`}
+                  label={`Szczyt: ${peakItem.label}`}
                   size="small"
                   sx={{ bgcolor: '#FFF5F2', color: '#EE4D2D', fontWeight: 700 }}
                 />
@@ -296,7 +296,7 @@ export default function DashboardOverview({
             {chartSeries.length === 0 ? (
               <Box sx={{ height: 230, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                  No order data recorded for this timeframe yet.
+                  Brak danych o zamówieniach dla wybranego okresu.
                 </Typography>
               </Box>
             ) : (
@@ -335,10 +335,10 @@ export default function DashboardOverview({
                               {item.label}
                             </Typography>
                             <Typography variant="caption" sx={{ display: 'block' }}>
-                              Revenue: {formatVND(item.revenue)}
+                              Przychód: {formatVND(item.revenue)}
                             </Typography>
                             <Typography variant="caption" sx={{ display: 'block', color: '#FFB800' }}>
-                              Orders: {item.orders}
+                              Zamówienia: {item.orders}
                             </Typography>
                           </Box>
                         }
@@ -434,10 +434,10 @@ export default function DashboardOverview({
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2.5 }}>
               <Box>
                 <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                  Live Order Queue
+                  Kolejka zamówień
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  {totalOrdersCount} orders in period
+                  {totalOrdersCount} zamówień w okresie
                 </Typography>
               </Box>
               <Button
@@ -446,7 +446,7 @@ export default function DashboardOverview({
                 onClick={() => onNavigateTab('orders')}
                 sx={{ color: '#EE4D2D', fontWeight: 700, px: 1 }}
               >
-                Manage
+                Zarządzaj
               </Button>
             </Box>
 
@@ -514,10 +514,10 @@ export default function DashboardOverview({
             >
               <Box>
                 <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                  Incoming & Active Orders
+                  Nowe i aktywne zamówienia
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  Quick-advance orders directly from the dashboard
+                  Szybka zmiana statusu zamówień bezpośrednio z panelu
                 </Typography>
               </Box>
               <Button
@@ -526,7 +526,7 @@ export default function DashboardOverview({
                 onClick={() => onNavigateTab('orders')}
                 sx={{ color: '#EE4D2D', fontWeight: 700 }}
               >
-                All Orders
+                Wszystkie zamówienia
               </Button>
             </Box>
 
@@ -534,12 +534,12 @@ export default function DashboardOverview({
               <Table size="small">
                 <TableHead sx={{ bgcolor: '#F9FAFB' }}>
                   <TableRow>
-                    <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.5 }}>Order</TableCell>
-                    <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Customer</TableCell>
-                    <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Total</TableCell>
+                    <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.5 }}>Zamówienie</TableCell>
+                    <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Klient</TableCell>
+                    <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Razem</TableCell>
                     <TableCell sx={{ fontWeight: 800, color: '#6C757D' }}>Status</TableCell>
                     <TableCell align="right" sx={{ fontWeight: 800, color: '#6C757D' }}>
-                      Quick Action
+                      Szybka akcja
                     </TableCell>
                   </TableRow>
                 </TableHead>
@@ -547,7 +547,7 @@ export default function DashboardOverview({
                   {recentOrders.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={5} align="center" sx={{ py: 3, color: 'text.secondary' }}>
-                        No orders recorded yet.
+                        Brak zarejestrowanych zamówień.
                       </TableCell>
                     </TableRow>
                   ) : (
@@ -577,7 +577,7 @@ export default function DashboardOverview({
                               {order.customer_name}
                             </Typography>
                             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                              {order.total_items || 1} items · {order.payment_method}
+                              {order.total_items || 1} poz. · {order.payment_method}
                             </Typography>
                           </TableCell>
                           <TableCell>
@@ -618,7 +618,7 @@ export default function DashboardOverview({
                               <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, color: '#00B14F' }}>
                                 <CheckCircle2 size={15} />
                                 <Typography variant="caption" sx={{ fontWeight: 700 }}>
-                                  Done
+                                  Gotowe
                                 </Typography>
                               </Box>
                             )}
@@ -648,10 +648,10 @@ export default function DashboardOverview({
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2.2 }}>
               <Box>
                 <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                  Best-Selling Dishes
+                  Najlepiej sprzedające się dania
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  Top performers by customer orders
+                  Najpopularniejsze pozycje według zamówień klientów
                 </Typography>
               </Box>
               <Button
@@ -667,7 +667,7 @@ export default function DashboardOverview({
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               {topDishes.length === 0 ? (
                 <Box sx={{ py: 3, textAlign: 'center', color: 'text.secondary' }}>
-                  <Typography variant="body2">No dish sales recorded yet.</Typography>
+                  <Typography variant="body2">Brak zarejestrowanej sprzedaży dań.</Typography>
                 </Box>
               ) : (
                 topDishes.map((dish, idx) => (
@@ -704,7 +704,7 @@ export default function DashboardOverview({
                         {dish.name}
                       </Typography>
                       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                        Sold: <strong>{dish.soldCount}</strong>
+                        Sprzedano: <strong>{dish.soldCount}</strong>
                       </Typography>
                     </Box>
                     <Typography variant="body2" sx={{ fontWeight: 800, color: '#EE4D2D', whiteSpace: 'nowrap' }}>

@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
     setErrorMessage('');
 
     if (!identifier.trim() || !password.trim()) {
-      setErrorMessage('Please enter both username/email and password.');
+      setErrorMessage('Podaj nazwę użytkownika/e-mail oraz hasło.');
       return;
     }
 
@@ -65,7 +65,7 @@ export default function AdminLoginPage() {
       setErrorMessage(
         typeof err === 'string'
           ? err
-          : err?.message || 'Invalid username or password.'
+          : err?.message || 'Nieprawidłowa nazwa użytkownika lub hasło.'
       );
     }
   };
@@ -109,7 +109,7 @@ export default function AdminLoginPage() {
             '&:hover': { bgcolor: '#F8FAFC', color: '#EE4D2D' },
           }}
         >
-          Return to Storefront
+          Powrót do sklepu
         </Button>
       </Box>
 
@@ -159,7 +159,7 @@ export default function AdminLoginPage() {
             </Typography>
 
             <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
-              Management Portal for {settings?.restaurant_name}
+              Panel zarządzania dla {settings?.restaurant_name}
             </Typography>
           </Box>
 
@@ -173,12 +173,12 @@ export default function AdminLoginPage() {
           <Box component="form" onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
             <Box>
               <Typography variant="caption" sx={{ fontWeight: 700, color: '#1F2226', mb: 0.75, display: 'block' }}>
-                Email or Username
+                E-mail lub nazwa użytkownika
               </Typography>
               <TextField
                 fullWidth
                 size="small"
-                placeholder="admin@ordenofood.com or admin"
+                placeholder="admin@ordenofood.com lub admin"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 disabled={loading}
@@ -195,14 +195,14 @@ export default function AdminLoginPage() {
             <Box>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.75 }}>
                 <Typography variant="caption" sx={{ fontWeight: 700, color: '#1F2226' }}>
-                  Password
+                  Hasło
                 </Typography>
               </Box>
               <TextField
                 fullWidth
                 size="small"
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Enter password..."
+                placeholder="Wpisz hasło..."
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={loading}
@@ -233,7 +233,7 @@ export default function AdminLoginPage() {
                     sx={{ color: '#EE4D2D', '&.Mui-checked': { color: '#EE4D2D' } }}
                   />
                 }
-                label={<Typography variant="caption" sx={{ fontWeight: 600 }}>Remember this device</Typography>}
+                label={<Typography variant="caption" sx={{ fontWeight: 600 }}>Zapamiętaj to urządzenie</Typography>}
               />
             </Box>
 
@@ -252,7 +252,7 @@ export default function AdminLoginPage() {
                 '&:hover': { bgcolor: '#D73211', boxShadow: '0 6px 18px rgba(238, 77, 45, 0.5)' },
               }}
             >
-              {loading ? <CircularProgress size={22} color="inherit" /> : 'Sign In to Admin'}
+              {loading ? <CircularProgress size={22} color="inherit" /> : 'Zaloguj się do panelu'}
             </Button>
           </Box>
 
@@ -261,7 +261,7 @@ export default function AdminLoginPage() {
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1 }}>
             <ShieldCheck size={16} color="#00B14F" />
             <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-              End-to-End Encrypted Admin Session
+              Szyfrowana sesja administratora
             </Typography>
           </Box>
         </Paper>

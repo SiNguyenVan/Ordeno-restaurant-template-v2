@@ -24,7 +24,7 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
     date: new Date().toISOString().split('T')[0],
     time: '18:30',
     guests: '4',
-    spaceType: 'Main Dining Hall',
+    spaceType: 'Sala główna',
     note: '',
   });
 
@@ -55,7 +55,7 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.phone) {
-      alert('Please provide your full name and phone number');
+      alert('Podaj swoje imię i nazwisko oraz numer telefonu');
       return;
     }
     const code = 'TNQ-' + Math.floor(100000 + Math.random() * 900000);
@@ -84,7 +84,7 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
     >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 1 }}>
         <Typography variant="h5" sx={{ fontWeight: 700, color: '#8B1D1D', display: 'flex', alignItems: 'center', gap: 1 }}>
-          <Calendar size={24} color="#8B1D1D" /> Online Table Reservation
+          <Calendar size={24} color="#8B1D1D" /> Rezerwacja stolika online
         </Typography>
         <IconButton onClick={onClose} size="small">
           <X size={20} />
@@ -97,33 +97,33 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
             <CheckCircle2 size={56} color="#8B1D1D" />
           </Box>
           <Typography variant="h5" sx={{ fontWeight: 700, mb: 1, color: '#8B1D1D' }}>
-            Reservation Confirmed!
+            Rezerwacja potwierdzona!
           </Typography>
           <Typography variant="body1" sx={{ color: 'text.secondary', mb: 2 }}>
-            Thank you <strong>{formData.name}</strong>. We have received your booking details:
+            Dziękujemy, <strong>{formData.name}</strong>. Otrzymaliśmy szczegóły Twojej rezerwacji:
           </Typography>
 
           <Box sx={{ bgcolor: '#FBF9F5', p: 2.5, borderRadius: 2, border: '1px dashed #d4a373', mb: 3, textAlign: 'left' }}>
-            <Typography variant="body2" sx={{ mb: 1 }}><strong>Booking Reference:</strong> <span style={{ color: '#8B1D1D', fontWeight: 700 }}>{bookingCode}</span></Typography>
-            <Typography variant="body2" sx={{ mb: 1 }}><strong>Location:</strong> {formData.branch}</Typography>
-            <Typography variant="body2" sx={{ mb: 1 }}><strong>Date & Time:</strong> {formData.time} on {formData.date}</Typography>
-            <Typography variant="body2" sx={{ mb: 1 }}><strong>Party Size:</strong> {formData.guests} Guests ({formData.spaceType})</Typography>
-            {formData.note && <Typography variant="body2"><strong>Special Request:</strong> {formData.note}</Typography>}
+            <Typography variant="body2" sx={{ mb: 1 }}><strong>Numer rezerwacji:</strong> <span style={{ color: '#8B1D1D', fontWeight: 700 }}>{bookingCode}</span></Typography>
+            <Typography variant="body2" sx={{ mb: 1 }}><strong>Lokal:</strong> {formData.branch}</Typography>
+            <Typography variant="body2" sx={{ mb: 1 }}><strong>Data i godzina:</strong> {formData.time}, {formData.date}</Typography>
+            <Typography variant="body2" sx={{ mb: 1 }}><strong>Liczba gości:</strong> {formData.guests} os. ({formData.spaceType})</Typography>
+            {formData.note && <Typography variant="body2"><strong>Uwagi specjalne:</strong> {formData.note}</Typography>}
           </Box>
 
           <Alert severity="info" sx={{ mb: 3, textAlign: 'left', borderRadius: 2 }}>
-            Our concierge will call your phone number <strong>{formData.phone}</strong> within 10 minutes to verify your table arrangement.
+            Nasz personel zadzwoni pod numer <strong>{formData.phone}</strong> w ciągu 10 minut, aby potwierdzić rezerwację stolika.
           </Alert>
 
           <Button variant="contained" color="primary" onClick={handleReset} fullWidth size="large">
-            Done & Close
+            Gotowe i zamknij
           </Button>
         </DialogContent>
       ) : (
         <form onSubmit={handleSubmit}>
           <DialogContent sx={{ pt: 1 }}>
             <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
-              Reserve in advance to guarantee the best seating and receive a 10% discount on food or special birthday treats.
+              Zarezerwuj stolik z wyprzedzeniem, aby zagwarantować najlepsze miejsca i otrzymać 10% zniżki na dania lub urodzinową niespodziankę.
             </Typography>
 
             <Grid container spacing={2}>
@@ -131,24 +131,24 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
                 <TextField
                   fullWidth
                   required
-                  label="Full Name"
+                  label="Imię i nazwisko"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   size="small"
-                  placeholder="John Doe"
+                  placeholder="Jan Kowalski"
                 />
               </Grid>
               <Grid size={{ xs: 12, sm: 6 }}>
                 <TextField
                   fullWidth
                   required
-                  label="Phone Number"
+                  label="Numer telefonu"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
                   size="small"
-                  placeholder="+84 9xx xxx xxx"
+                  placeholder="+48 5xx xxx xxx"
                 />
               </Grid>
 
@@ -156,7 +156,7 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
                 <TextField
                   select
                   fullWidth
-                  label="Select Restaurant Branch"
+                  label="Wybierz lokal restauracji"
                   name="branch"
                   value={formData.branch}
                   onChange={handleChange}
@@ -174,7 +174,7 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
                 <TextField
                   fullWidth
                   type="date"
-                  label="Dining Date"
+                  label="Data wizyty"
                   name="date"
                   value={formData.date}
                   onChange={handleChange}
@@ -186,7 +186,7 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
                 <TextField
                   select
                   fullWidth
-                  label="Arrival Time"
+                  label="Godzina przybycia"
                   name="time"
                   value={formData.time}
                   onChange={handleChange}
@@ -204,7 +204,7 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
                 <TextField
                   fullWidth
                   type="number"
-                  label="Number of Guests"
+                  label="Liczba gości"
                   name="guests"
                   value={formData.guests}
                   onChange={handleChange}
@@ -216,15 +216,15 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
                 <TextField
                   select
                   fullWidth
-                  label="Preferred Ambience"
+                  label="Preferowana strefa"
                   name="spaceType"
                   value={formData.spaceType}
                   onChange={handleChange}
                   size="small"
                 >
-                  <MenuItem value="Main Dining Hall">Main Dining Hall</MenuItem>
-                  <MenuItem value="Private VIP Suite">Private VIP Suite</MenuItem>
-                  <MenuItem value="Outdoor Eco Garden">Outdoor Eco Garden</MenuItem>
+                  <MenuItem value="Sala główna">Sala główna</MenuItem>
+                  <MenuItem value="Prywatna sala VIP">Prywatna sala VIP</MenuItem>
+                  <MenuItem value="Ogródek zewnętrzny">Ogródek zewnętrzny</MenuItem>
                 </TextField>
               </Grid>
 
@@ -233,7 +233,7 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
                   fullWidth
                   multiline
                   rows={2}
-                  label="Special Requests (Birthday decor, invoice, pre-ordered food...)"
+                  label="Uwagi specjalne (dekoracja urodzinowa, faktura, wcześniejsze zamówienie...)"
                   name="note"
                   value={formData.note}
                   onChange={handleChange}
@@ -245,10 +245,10 @@ export default function BookingModal({ open, onClose, defaultBranch = '' }) {
 
           <DialogActions sx={{ px: 3, pb: 2.5, pt: 1 }}>
             <Button onClick={onClose} variant="outlined" color="inherit">
-              Cancel
+              Anuluj
             </Button>
             <Button type="submit" variant="contained" color="primary" sx={{ px: 4 }}>
-              Confirm Reservation
+              Potwierdź rezerwację
             </Button>
           </DialogActions>
         </form>

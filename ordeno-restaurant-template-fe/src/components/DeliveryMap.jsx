@@ -101,12 +101,12 @@ export default function DeliveryMap({
   address = '',
   initialPosition = null,
   restaurantPosition = null,
-  restaurantName = 'Restaurant',
+  restaurantName = 'Restauracja',
   restaurantAddress = '',
   onSelect,
   height = 360,
   readOnly = false,
-  popupTitle = 'Selected Location',
+  popupTitle = 'Wybrana lokalizacja',
 }) {
   const parsedInitial = parseCoords(initialPosition);
   const parsedRestaurant = parseCoords(restaurantPosition);
@@ -119,7 +119,7 @@ export default function DeliveryMap({
   const [searchResults, setSearchResults] = useState([]);
 
   const position = pickedPosition || parsedInitial || parsedRestaurant || DEFAULT_CENTER;
-  const displayLabel = label || address || 'Click on the map to place a pin';
+  const displayLabel = label || address || 'Kliknij na mapie, aby postawić pinezkę';
 
   const confirmLocation = useCallback(
     async (lat, lng) => {
@@ -148,7 +148,7 @@ export default function DeliveryMap({
     setGeoError('');
     setPickedPosition([lat, lng]);
     setHasPendingPin(true);
-    setLabel(`${lat.toFixed(5)}, ${lng.toFixed(5)} (click "Confirm Location" or drag pin)`);
+    setLabel(`${lat.toFixed(5)}, ${lng.toFixed(5)} (kliknij „Potwierdź lokalizację” lub przeciągnij pinezkę)`);
   }, []);
 
   const markerEventHandlers = useMemo(
@@ -166,11 +166,11 @@ export default function DeliveryMap({
 
   const handleUseCurrentLocation = () => {
     if (!window.isSecureContext) {
-      setGeoError('Geolocation requires HTTPS or localhost.');
+      setGeoError('Geolokalizacja wymaga połączenia HTTPS lub localhost.');
       return;
     }
     if (!navigator.geolocation) {
-      setGeoError('Geolocation is not supported by your browser.');
+      setGeoError('Twoja przeglądarka nie obsługuje geolokalizacji.');
       return;
     }
     setGeoError('');
@@ -183,7 +183,7 @@ export default function DeliveryMap({
       (err) => {
         if (err.code === 1) {
           setLoading(false);
-          setGeoError('Location permission denied. Please allow location access.');
+          setGeoError('Odmówiono dostępu do lokalizacji. Zezwól na dostęp do lokalizacji.');
           return;
         }
         // Retry once with lower accuracy for desktop browsers without GPS
@@ -194,7 +194,7 @@ export default function DeliveryMap({
           },
           () => {
             setLoading(false);
-            setGeoError('Unable to retrieve your current location.');
+            setGeoError('Nie udało się pobrać Twojej bieżącej lokalizacji.');
           },
           { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
         );
@@ -212,7 +212,7 @@ export default function DeliveryMap({
       const results = await searchPlaces(query, 5);
       if (results.length === 0) {
         setSearchResults([]);
-        setGeoError('No matching address found. Try another keyword.');
+        setGeoError('Nie znaleziono pasującego adresu. Spróbuj innego słowa kluczowego.');
       } else if (results.length === 1) {
         const match = results[0];
         setSearchResults([]);
@@ -224,7 +224,7 @@ export default function DeliveryMap({
         setSearchResults(results);
       }
     } catch {
-      setGeoError('Failed to search address. Please try again.');
+      setGeoError('Nie udało się wyszukać adresu. Spróbuj ponownie.');
     } finally {
       setLoading(false);
     }
@@ -282,10 +282,10 @@ export default function DeliveryMap({
           <MapPin size={16} color="#EE4D2D" />
           <Typography variant="caption" sx={{ fontWeight: 700, color: '#1F2226' }} noWrap>
             {readOnly
-              ? 'Store Location'
+              ? 'Lokalizacja lokalu'
               : hasPendingPin
-                ? 'Pin placed — click "Confirm Location" or drag pin'
-                : 'Click map or drag pin to choose delivery location'}
+                ? 'Pinezka postawiona — kliknij „Potwierdź lokalizację” lub przeciągnij pinezkę'
+                : 'Kliknij na mapę lub przeciągnij pinezkę, aby wybrać adres dostawy'}
           </Typography>
           {loading && <CircularProgress size={14} sx={{ color: '#EE4D2D', ml: 0.5 }} />}
         </Box>
@@ -300,7 +300,7 @@ export default function DeliveryMap({
               disabled={loading}
               sx={{ textTransform: 'none', fontSize: '0.75rem', py: 0.25 }}
             >
-              My Location
+              Moja lokalizacja
             </Button>
             <Button
               size="small"
@@ -316,7 +316,7 @@ export default function DeliveryMap({
                 fontWeight: 700,
               }}
             >
-              Confirm Location
+              Potwierdź lokalizację
             </Button>
           </Box>
         )}
@@ -335,7 +335,7 @@ export default function DeliveryMap({
             <TextField
               fullWidth
               size="small"
-              placeholder="Search address or place name..."
+              placeholder="Wyszukaj adres lub nazwę miejsca..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => {
@@ -361,7 +361,7 @@ export default function DeliveryMap({
                 '&:hover': { bgcolor: '#D73211' },
               }}
             >
-              Search
+              Szukaj
             </Button>
           </Box>
 

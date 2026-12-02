@@ -23,13 +23,13 @@ export default function AboutPage() {
       >
         <Container maxWidth="md">
           <Typography variant="overline" sx={{ color: '#E5AF3C', fontWeight: 700, letterSpacing: '0.15em' }}>
-            OUR HERITAGE STORY
+            NASZA HISTORIA I TRADYCJA
           </Typography>
           <Typography variant="h3" sx={{ fontWeight: 800, mt: 1, mb: 1.5 }}>
-            About Trau Ngon Quan
+            O nas — Trau Ngon Quan
           </Typography>
           <Typography variant="body1" sx={{ color: '#BFB5AC', maxWidth: 650, mx: 'auto' }}>
-            Over a decade of honoring the culinary heritage of fresh water buffalo cuisine with 108 authentic dishes full of natural tenderness.
+            Ponad dekada pielęgnowania kulinarnego dziedzictwa kuchni ze świeżego mięsa bawolego — 108 autentycznych dań pełnych naturalnej kruchości.
           </Typography>
         </Container>
       </Box>
@@ -41,7 +41,7 @@ export default function AboutPage() {
             <Box
               component="img"
               src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80"
-              alt="Trau Ngon Quan Restaurant"
+              alt="Restauracja Trau Ngon Quan"
               sx={{
                 width: '100%',
                 borderRadius: 4,
@@ -51,16 +51,16 @@ export default function AboutPage() {
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="overline" sx={{ color: '#8B1D1D', fontWeight: 700, letterSpacing: '0.12em' }}>
-              BORN FROM PASSION FOR TRADITION
+              ZRODZENI Z PASJI DO TRADYCJI
             </Typography>
             <Typography variant="h4" sx={{ fontWeight: 800, color: '#1B1614', mt: 0.5, mb: 2.5 }}>
-              Preserving the Pure Sweetness of Fresh Buffalo Meat
+              Zachowujemy naturalny smak świeżego mięsa bawolego
             </Typography>
             <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.8, mb: 2 }}>
-              Founded in 2015 in the ancient land of Kinh Bac, renowned for its rich cultural and culinary tradition, Trau Ngon Quan was established with a singular mission: to bring diners authentic, flavorful, and elevated dishes crafted from fresh water buffalo.
+              Założona w 2015 roku w historycznym regionie Kinh Bac, słynącym z bogatej tradycji kulturowej i kulinarnej, restauracja Trau Ngon Quan powstała z jedną misją: serwować gościom autentyczne, wyraziste i wykwintne dania ze świeżego mięsa bawolego.
             </Typography>
             <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.8, mb: 3 }}>
-              The core concept of <strong>"Fresh-Cut Buffalo Meat"</strong> is our uncompromising quality benchmark: meat is strictly selected, butchered daily, and cooked while the muscle fibers retain their natural elasticity. This guarantees a melt-in-your-mouth tenderness, deep savory sweetness, without any dry or tough texture.
+              Nasza filozofia <strong>„Świeżo krojonego mięsa bawolego”</strong> to bezkompromisowy standard jakości: mięso jest starannie selekcjonowane, porcjowane każdego dnia i przygotowywane, gdy włókna zachowują naturalną sprężystość. Gwarantuje to rozpływającą się w ustach kruchość i głęboki smak bez przesuszenia.
             </Typography>
 
             <Box sx={{ display: 'flex', gap: 2 }}>
@@ -71,7 +71,7 @@ export default function AboutPage() {
                 startIcon={<Calendar size={18} />}
                 sx={{ px: 3.5, py: 1.3, fontWeight: 700 }}
               >
-                Reserve Your Experience
+                Zarezerwuj stolik
               </Button>
             </Box>
           </Grid>
@@ -80,25 +80,25 @@ export default function AboutPage() {
         {/* 3 Core Values */}
         <Box sx={{ mt: 10 }}>
           <Typography variant="h4" sx={{ textAlign: 'center', fontWeight: 800, color: '#1B1614', mb: 5 }}>
-            Our 3 Core Values
+            Nasze 3 kluczowe wartości
           </Typography>
 
           <Grid container spacing={4}>
             {[
               {
                 icon: <Award size={36} color="#8B1D1D" />,
-                title: 'Genuine Freshness Daily',
-                desc: 'Committed to 100% freshly sourced meat prepared daily, saying strictly no to frozen preservation or chemical tenderizers.',
+                title: 'Prawdziwa świeżość każdego dnia',
+                desc: 'Gwarantujemy w 100% świeże mięso przygotowywane codziennie — stanowczo rezygnujemy z mrożenia i chemicznych zmiękczaczy.',
               },
               {
                 icon: <Sparkles size={36} color="#8B1D1D" />,
-                title: 'Mastery of 108 Recipes',
-                desc: 'The most comprehensive buffalo menu in Vietnam, blending regional culinary heritage with contemporary cooking techniques.',
+                title: 'Mistrzostwo 108 receptur',
+                desc: 'Najbogatsze menu dań z bawołu, łączące regionalne dziedzictwo kulinarne z nowoczesnymi technikami gotowania.',
               },
               {
                 icon: <Heart size={36} color="#8B1D1D" />,
-                title: 'Heartfelt Hospitality',
-                desc: 'Every guest is welcomed as family, treated to thoughtful care, attentive service, and an unforgettable dining experience.',
+                title: 'Serdeczna gościnność',
+                desc: 'Każdego gościa witamy jak rodzinę, zapewniając troskliwą obsługę i niezapomniane wrażenia kulinarne.',
               },
             ].map((v, i) => (
               <Grid size={{ xs: 12, md: 4 }} key={i}>

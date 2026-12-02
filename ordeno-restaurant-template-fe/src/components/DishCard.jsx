@@ -3,7 +3,7 @@ import { Flame } from 'lucide-react';
 
 export default function DishCard({ dish, onOrder }) {
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
+    return new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
   };
 
   return (
@@ -137,7 +137,7 @@ export default function DishCard({ dish, onOrder }) {
               },
             }}
           >
-            Select
+            Wybierz
           </Button>
         </Box>
       </CardContent>

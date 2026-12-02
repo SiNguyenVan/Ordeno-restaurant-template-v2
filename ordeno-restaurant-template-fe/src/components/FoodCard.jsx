@@ -8,12 +8,12 @@ export default function FoodCard({ food }) {
 
   const originalPrice = food.original_price ?? food.originalPrice;
   const image = food.image_url || food.image;
-  const prepTime = food.prep_time_minutes ? `${food.prep_time_minutes} mins` : (food.prepTime || '');
+  const prepTime = food.prep_time_minutes ? `${food.prep_time_minutes} min` : (food.prepTime || '');
   const discountPercent = food.discountPercent || (originalPrice && originalPrice > food.price ? Math.round(((originalPrice - food.price) / originalPrice) * 100) : null);
-  const badge = food.badge || (food.is_featured ? 'Featured' : (food.is_combo ? 'Combo' : null));
+  const badge = food.badge || (food.is_featured ? 'Polecane' : (food.is_combo ? 'Zestaw' : null));
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
+    return new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
   };
 
   const handleOpenDetail = (e) => {
@@ -165,7 +165,7 @@ export default function FoodCard({ food }) {
               {food.rating && food.soldCount && <span style={{ color: '#ccc' }}>•</span>}
               {food.soldCount && (
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  Sold {food.soldCount}
+                  Sprzedano {food.soldCount}
                 </Typography>
               )}
             </Box>
@@ -226,7 +226,7 @@ export default function FoodCard({ food }) {
                 '&:hover': { bgcolor: '#D73211' },
               }}
             >
-              Add
+              Dodaj
             </Button>
           </Box>
         </CardContent>
