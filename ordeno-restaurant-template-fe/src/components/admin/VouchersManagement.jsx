@@ -30,6 +30,8 @@ import {
   FormControlLabel,
   InputAdornment,
   Select,
+  useTheme,
+  useMediaQuery,
 } from '@mui/material';
 import {
   Plus,
@@ -62,6 +64,9 @@ import {
 } from '../../services/voucherService';
 
 export default function VouchersManagement({ onShowToast }) {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   const [vouchers, setVouchers] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -111,7 +116,6 @@ export default function VouchersManagement({ onShowToast }) {
       const list = Array.isArray(res) ? res : res?.data || [];
       setVouchers(list);
     } catch (err) {
-      console.error('Error fetching vouchers:', err);
       const msg = typeof err === 'string' ? err : err?.message || 'Nie udało się załadować listy kuponów z serwera';
       showToastMsg(msg, 'error');
     } finally {
@@ -180,7 +184,6 @@ export default function VouchersManagement({ onShowToast }) {
       setModalOpen(false);
       fetchVouchers();
     } catch (err) {
-      console.error('Error saving voucher:', err);
       const msg =
         typeof err === 'string'
           ? err
@@ -205,7 +208,6 @@ export default function VouchersManagement({ onShowToast }) {
         'success'
       );
     } catch (err) {
-      console.error('Error updating voucher status:', err);
       const msg =
         typeof err === 'string'
           ? err
@@ -227,7 +229,6 @@ export default function VouchersManagement({ onShowToast }) {
       setVoucherToDelete(null);
       fetchVouchers();
     } catch (err) {
-      console.error('Error deleting voucher:', err);
       const msg =
         typeof err === 'string'
           ? err
@@ -291,7 +292,7 @@ export default function VouchersManagement({ onShowToast }) {
           </Typography>
         </Box>
 
-        <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center' }}>
+        <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center', flexWrap: 'wrap', width: { xs: '100%', sm: 'auto' }, justifyContent: { xs: 'flex-end', sm: 'flex-start' } }}>
           <IconButton
             onClick={fetchVouchers}
             disabled={loading}
@@ -420,7 +421,7 @@ export default function VouchersManagement({ onShowToast }) {
             size="small"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            sx={{ minWidth: 140, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
+            sx={{ minWidth: { xs: 0, sm: 140 }, flex: { xs: '1 1 130px', sm: '0 0 auto' }, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
             <MenuItem value="ALL">Wszystkie typy</MenuItem>
             <MenuItem value="PERCENT">Procentowy (%)</MenuItem>
@@ -434,7 +435,7 @@ export default function VouchersManagement({ onShowToast }) {
             size="small"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            sx={{ minWidth: 140, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
+            sx={{ minWidth: { xs: 0, sm: 140 }, flex: { xs: '1 1 130px', sm: '0 0 auto' }, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
             <MenuItem value="ALL">Wszystkie</MenuItem>
             <MenuItem value="ACTIVE">Aktywne</MenuItem>
@@ -501,8 +502,8 @@ export default function VouchersManagement({ onShowToast }) {
             overflow: 'hidden',
           }}
         >
-          <TableContainer>
-            <Table>
+          <TableContainer sx={{ overflowX: 'auto' }}>
+            <Table sx={{ minWidth: 920 }}>
               <TableHead sx={{ bgcolor: '#F9FAFB' }}>
                 <TableRow>
                   <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Kod kuponu</TableCell>
@@ -702,7 +703,7 @@ export default function VouchersManagement({ onShowToast }) {
       )}
 
       {/* Create / Edit Voucher Modal (React Hook Form + Zod Resolver) */}
-      <Dialog open={modalOpen} onClose={() => setModalOpen(false)} maxWidth="sm" fullWidth>
+      <Dialog open={modalOpen} onClose={() => setModalOpen(false)} maxWidth="sm" fullWidth fullScreen={isMobile}>
         <Box component="form" onSubmit={handleSubmit(onSubmitVoucher)}>
           <DialogTitle sx={{ fontWeight: 800 }}>
             {editingVoucher ? `Edytuj kupon „${editingVoucher.code}”` : 'Utwórz nowy kupon'}

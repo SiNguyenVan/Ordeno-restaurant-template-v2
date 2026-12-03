@@ -117,6 +117,7 @@ CREATE TABLE IF NOT EXISTS orders (
     customer_name TEXT NOT NULL,
     customer_phone TEXT NOT NULL,
     delivery_method TEXT DEFAULT 'delivery', -- 'delivery', 'pickup'
+    transport_type TEXT DEFAULT 'bike', -- 'bike', 'motorbike', 'cargobike', 'car'
     delivery_address TEXT,
     delivery_lat REAL,
     delivery_long REAL,

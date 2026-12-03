@@ -92,7 +92,7 @@ export default function FoodCard({ food }) {
         )}
 
         {/* Image */}
-        <Box sx={{ position: 'relative', height: 185, overflow: 'hidden' }}>
+        <Box sx={{ position: 'relative', height: { xs: 170, sm: 185 }, overflow: 'hidden' }}>
           <CardMedia
             component="img"
             image={image}
@@ -134,7 +134,7 @@ export default function FoodCard({ food }) {
         </Box>
 
         {/* Content */}
-        <CardContent sx={{ p: 2, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+        <CardContent sx={{ p: { xs: 1.5, sm: 2 }, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
           {/* Title */}
           <Typography
             variant="subtitle1"
@@ -143,7 +143,7 @@ export default function FoodCard({ food }) {
               color: '#1F2226',
               lineHeight: 1.3,
               mb: 0.6,
-              height: 42,
+              minHeight: 42,
               display: '-webkit-box',
               WebkitLineClamp: 2,
               WebkitBoxOrient: 'vertical',
@@ -195,17 +195,19 @@ export default function FoodCard({ food }) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: 1,
               pt: 1.5,
               borderTop: '1px dashed #ECEEF1',
               mt: 'auto',
             }}
           >
-            <Box>
-              <Typography variant="h6" sx={{ fontWeight: 800, color: '#EE4D2D', fontSize: '1.15rem', lineHeight: 1.1 }}>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#EE4D2D', fontSize: { xs: '1.05rem', sm: '1.15rem' }, lineHeight: 1.1, whiteSpace: 'nowrap' }}>
                 {formatPrice(food.price)}
               </Typography>
               {originalPrice && (
-                <Typography variant="caption" sx={{ textDecoration: 'line-through', color: 'text.secondary', fontSize: '0.75rem' }}>
+                <Typography variant="caption" sx={{ textDecoration: 'line-through', color: 'text.secondary', fontSize: '0.75rem', display: 'block' }}>
                   {formatPrice(originalPrice)}
                 </Typography>
               )}
@@ -215,13 +217,15 @@ export default function FoodCard({ food }) {
               variant="contained"
               size="small"
               onClick={handleOpenDetail}
-              startIcon={<Plus size={16} />}
+              startIcon={<Plus size={15} />}
               sx={{
                 borderRadius: 2,
-                px: 1.8,
-                py: 0.8,
+                px: { xs: 1.4, sm: 1.8 },
+                py: 0.7,
                 fontWeight: 700,
-                fontSize: '0.82rem',
+                fontSize: '0.8rem',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
                 bgcolor: '#EE4D2D',
                 '&:hover': { bgcolor: '#D73211' },
               }}

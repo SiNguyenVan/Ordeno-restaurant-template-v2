@@ -25,6 +25,8 @@ import {
   Snackbar,
   Alert,
   FormControlLabel,
+  useTheme,
+  useMediaQuery,
 } from '@mui/material';
 import {
   Plus,
@@ -49,6 +51,9 @@ import {
 } from '../../services/categoryService';
 
 export default function CategoriesManagement({ onShowToast }) {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -92,8 +97,7 @@ export default function CategoriesManagement({ onShowToast }) {
       if (Array.isArray(data)) {
         setCategories(data);
       }
-    } catch (err) {
-      console.error('Error loading categories:', err);
+    } catch {
       showToastMsg('Nie udało się załadować kategorii z serwera', 'error');
     } finally {
       setLoading(false);
@@ -209,7 +213,7 @@ export default function CategoriesManagement({ onShowToast }) {
           </Typography>
         </Box>
 
-        <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center' }}>
+        <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center', flexWrap: 'wrap', width: { xs: '100%', sm: 'auto' }, justifyContent: { xs: 'flex-end', sm: 'flex-start' } }}>
           <IconButton
             onClick={fetchCategories}
             disabled={loading}
@@ -293,8 +297,8 @@ export default function CategoriesManagement({ onShowToast }) {
             overflow: 'hidden',
           }}
         >
-          <TableContainer>
-            <Table>
+          <TableContainer sx={{ overflowX: 'auto' }}>
+            <Table sx={{ minWidth: 720 }}>
               <TableHead sx={{ bgcolor: '#F9FAFB' }}>
                 <TableRow>
                   <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Kolejność</TableCell>
@@ -426,7 +430,7 @@ export default function CategoriesManagement({ onShowToast }) {
       )}
 
       {/* Add / Edit Category Dialog (React Hook Form + Zod Resolver) */}
-      <Dialog open={modalOpen} onClose={() => setModalOpen(false)} maxWidth="xs" fullWidth>
+      <Dialog open={modalOpen} onClose={() => setModalOpen(false)} maxWidth="xs" fullWidth fullScreen={isMobile}>
         <Box component="form" onSubmit={handleSubmit(onSubmitCategory)}>
           <DialogTitle sx={{ fontWeight: 800 }}>
             {editingCategory ? 'Edytuj kategorię' : 'Utwórz nową kategorię'}
@@ -479,9 +483,9 @@ export default function CategoriesManagement({ onShowToast }) {
                 <Avatar
                   src={previewImageUrl}
                   variant="rounded"
-                  sx={{ width: 48, height: 48 }}
+                  sx={{ width: 48, height: 48, flexShrink: 0 }}
                 />
-                <Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap>
+                <Typography variant="caption" sx={{ color: 'text.secondary', minWidth: 0 }} noWrap>
                   Podgląd zdjęcia kategorii
                 </Typography>
               </Box>

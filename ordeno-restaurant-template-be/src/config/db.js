@@ -13,20 +13,6 @@ if (!fs.existsSync(dbDir)) {
   fs.mkdirSync(dbDir, { recursive: true });
 }
 
-// Mặc định reset & chạy lại schema + seed mỗi khi redeploy/khởi động server.
-// Đặt RESET_DB_ON_START=false trong biến môi trường nếu muốn giữ dữ liệu cũ.
-const shouldResetOnStart = process.env.RESET_DB_ON_START !== 'false';
-
-if (shouldResetOnStart) {
-  for (const suffix of ['', '-wal', '-shm']) {
-    const targetFile = `${dbPath}${suffix}`;
-    if (fs.existsSync(targetFile)) {
-      fs.unlinkSync(targetFile);
-    }
-  }
-  console.log(`[DB] Resetting database on startup: ${dbPath}`);
-}
-
 const db = new Database(dbPath);
 
 // Bật WAL mode giúp tối ưu hiệu năng ghi/đọc đồng thời
@@ -36,6 +22,23 @@ db.pragma('foreign_keys = ON');
 
 // Export trước khi require seed.js để tránh circular dependency
 module.exports = db;
+
+// Mặc định reset & chạy lại schema + seed mỗi khi redeploy/khởi động server.
+// Đặt RESET_DB_ON_START=false trong biến môi trường nếu muốn giữ dữ liệu cũ.
+const shouldResetOnStart = process.env.RESET_DB_ON_START !== 'false';
+
+if (shouldResetOnStart) {
+  // Drop toàn bộ bảng trong SQLite thay vì unlink file để tránh lỗi EBUSY trên Windows
+  db.pragma('foreign_keys = OFF');
+  const existingTables = db
+    .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")
+    .all();
+  for (const { name } of existingTables) {
+    db.exec(`DROP TABLE IF EXISTS "${name}"`);
+  }
+  db.pragma('foreign_keys = ON');
+  console.log(`[DB] Resetting database tables on startup: ${dbPath}`);
+}
 
 // Tự động khởi tạo schema và seed dữ liệu nếu database mới/vừa reset
 const tableCheck = db

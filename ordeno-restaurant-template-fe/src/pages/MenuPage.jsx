@@ -102,8 +102,7 @@ export default function MenuPage() {
       const res = await getProducts(params);
       setProducts(res.items);
       setPagination(res.pagination);
-    } catch (err) {
-      console.error('Lỗi khi tải danh sách thực đơn:', err);
+    } catch {
       setProducts([]);
     } finally {
       setLoading(false);
@@ -162,12 +161,12 @@ export default function MenuPage() {
   return (
     <Box sx={{ bgcolor: '#F5F6F8', minHeight: '100vh', pb: 10 }}>
       {/* Header Banner */}
-      <Box sx={{ bgcolor: '#EE4D2D', color: '#FFF', py: 4, textAlign: 'center' }}>
+      <Box sx={{ bgcolor: '#EE4D2D', color: '#FFF', py: { xs: 3, sm: 4 }, textAlign: 'center' }}>
         <Container maxWidth="md">
-          <Typography variant="h4" sx={{ fontWeight: 900, mb: 1 }}>
+          <Typography variant="h4" sx={{ fontWeight: 900, mb: 1, fontSize: { xs: '1.5rem', sm: '2.125rem' } }}>
             Menu dań i napojów z dostawą
           </Typography>
-          <Typography variant="body1" sx={{ color: '#FFE0D6', fontSize: '0.95rem' }}>
+          <Typography variant="body1" sx={{ color: '#FFE0D6', fontSize: { xs: '0.85rem', sm: '0.95rem' } }}>
             Ponad 30 pozycji: chrupiący kurczak, grillowane burgery wołowe, spaghetti z sosem mięsnym i schłodzone herbaty boba z dostawą w 20 minut.
           </Typography>
         </Container>
@@ -175,11 +174,11 @@ export default function MenuPage() {
 
       {/* Filter and Search Bar */}
       <Container maxWidth="lg" sx={{ mt: 3 }}>
-        <Paper elevation={0} sx={{ p: 2.5, borderRadius: 3, mb: 3.5, bgcolor: '#FFFFFF', border: '1px solid #ECEEF1' }}>
+        <Paper elevation={0} sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: 3, mb: 3.5, bgcolor: '#FFFFFF', border: '1px solid #ECEEF1' }}>
           <Grid container spacing={2} alignItems="center">
             {/* Search Input với icon tìm kiếm rõ ràng và nút Tìm kiếm */}
             <Grid size={{ xs: 12, md: 7 }}>
-              <Box sx={{ display: 'flex', gap: 1 }}>
+              <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 1 }}>
                 <TextField
                   fullWidth
                   size="small"
@@ -230,7 +229,9 @@ export default function MenuPage() {
                   sx={{
                     bgcolor: '#EE4D2D',
                     color: '#FFFFFF',
-                    px: 3,
+                    px: { xs: 2, sm: 3 },
+                    py: { xs: 1, sm: 0.75 },
+                    width: { xs: '100%', sm: 'auto' },
                     whiteSpace: 'nowrap',
                     fontWeight: 600,
                     borderRadius: 1.5,
@@ -277,7 +278,7 @@ export default function MenuPage() {
           </Grid>
 
           {/* Category Chips Horizontal List with Lucide Icons */}
-          <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 2, pt: 2, borderTop: '1px solid #ECEEF1' }}>
+          <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 2, pt: 2, borderTop: '1px solid #ECEEF1', maxWidth: '100%' }}>
             {categoryList.map((cat) => (
               <Chip
                 key={cat.id}
@@ -289,9 +290,10 @@ export default function MenuPage() {
                 variant={selectedCategory === cat.id ? 'filled' : 'outlined'}
                 sx={{
                   fontWeight: selectedCategory === cat.id ? 800 : 600,
-                  fontSize: '0.82rem',
-                  py: 1.8,
+                  fontSize: { xs: '0.78rem', sm: '0.82rem' },
+                  py: { xs: 1.4, sm: 1.8 },
                   px: 0.5,
+                  maxWidth: '100%',
                 }}
               />
             ))}
@@ -314,7 +316,7 @@ export default function MenuPage() {
         {loading ? (
           <Grid container spacing={2.5}>
             {Array.from({ length: pageSize }).map((_, index) => (
-              <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index}>
+              <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={index}>
                 <Box sx={{ p: 2, bgcolor: '#FFFFFF', borderRadius: 3, border: '1px solid #ECEEF1' }}>
                   <Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2, mb: 1.5 }} />
                   <Skeleton variant="text" height={26} width="85%" sx={{ mb: 0.5 }} />
@@ -344,7 +346,7 @@ export default function MenuPage() {
           <>
             <Grid container spacing={2.5}>
               {products.map((food) => (
-                <Grid size={{ xs: 12, sm: 6, md: 3 }} key={food.id}>
+                <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={food.id}>
                   <FoodCard food={food} />
                 </Grid>
               ))}
@@ -358,10 +360,14 @@ export default function MenuPage() {
                   page={pagination.page}
                   onChange={handlePageChange}
                   color="primary"
-                  size="large"
+                  size="medium"
                   showFirstButton
                   showLastButton
                   sx={{
+                    '& .MuiPagination-ul': {
+                      flexWrap: 'wrap',
+                      justifyContent: 'center',
+                    },
                     '& .MuiPaginationItem-root': {
                       fontWeight: 700,
                     },

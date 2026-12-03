@@ -30,6 +30,8 @@ import {
   CircularProgress,
   Pagination,
   Alert,
+  useTheme,
+  useMediaQuery,
 } from '@mui/material';
 import {
   Search,
@@ -73,6 +75,9 @@ const QUICK_CANCEL_REASONS = [
 ];
 
 export default function OrdersManagement({ onShowToast }) {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
@@ -169,7 +174,6 @@ export default function OrdersManagement({ onShowToast }) {
         setOrders(items);
         setPagination(pag);
       } catch (err) {
-        console.error('Error fetching orders:', err);
         if (onShowToast) {
           onShowToast(
             err.response?.data?.message || err.message || 'Nie udało się załadować listy zamówień',
@@ -244,8 +248,8 @@ export default function OrdersManagement({ onShowToast }) {
       if (detail && (detail.id || detail.order_code)) {
         setSelectedOrder(detail);
       }
-    } catch (err) {
-      console.error('Error fetching order details:', err);
+    } catch {
+      // handled silently
     } finally {
       setDetailLoading(false);
     }
@@ -280,7 +284,6 @@ export default function OrdersManagement({ onShowToast }) {
 
       fetchOrders(page, limit);
     } catch (err) {
-      console.error('Error updating order status:', err);
       const msg = err.response?.data?.message || err.message || 'Nie udało się zaktualizować statusu zamówienia';
       if (onShowToast) onShowToast(msg, 'error');
     } finally {
@@ -316,7 +319,6 @@ export default function OrdersManagement({ onShowToast }) {
 
       fetchOrders(page, limit);
     } catch (err) {
-      console.error('Error cancelling order:', err);
       const msg = err.response?.data?.message || err.message || 'Błąd podczas anulowania zamówienia';
       if (onShowToast) onShowToast(msg, 'error');
     } finally {
@@ -348,7 +350,6 @@ export default function OrdersManagement({ onShowToast }) {
 
       fetchOrders(page, limit);
     } catch (err) {
-      console.error('Error updating payment status:', err);
       const msg = err.response?.data?.message || err.message || 'Nie udało się zaktualizować statusu płatności';
       if (onShowToast) onShowToast(msg, 'error');
     } finally {
@@ -380,6 +381,7 @@ export default function OrdersManagement({ onShowToast }) {
           onChange={handleTabChange}
           variant="scrollable"
           scrollButtons="auto"
+          allowScrollButtonsMobile
           sx={{
             '& .MuiTabs-indicator': { bgcolor: '#EE4D2D', height: 3, borderRadius: 2 },
             '& .MuiTab-root': {
@@ -454,7 +456,7 @@ export default function OrdersManagement({ onShowToast }) {
             type="submit"
             variant="contained"
             size="small"
-            sx={{ bgcolor: '#EE4D2D', px: 2, fontWeight: 700, '&:hover': { bgcolor: '#D73211' } }}
+            sx={{ bgcolor: '#EE4D2D', px: 2, fontWeight: 700, flexShrink: 0, '&:hover': { bgcolor: '#D73211' } }}
           >
             Szukaj
           </Button>
@@ -468,7 +470,7 @@ export default function OrdersManagement({ onShowToast }) {
             size="small"
             value={paymentFilter}
             onChange={handlePaymentFilterChange}
-            sx={{ minWidth: 140, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
+            sx={{ minWidth: { xs: 0, sm: 140 }, flex: { xs: '1 1 130px', sm: '0 0 auto' }, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
             <MenuItem value="ALL">Wszystkie metody</MenuItem>
             <MenuItem value="PAYU">PayU</MenuItem>
@@ -481,7 +483,7 @@ export default function OrdersManagement({ onShowToast }) {
             size="small"
             value={sortBy}
             onChange={handleSortChange}
-            sx={{ minWidth: 140, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
+            sx={{ minWidth: { xs: 0, sm: 140 }, flex: { xs: '1 1 130px', sm: '0 0 auto' }, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
             <MenuItem value="newest">Najnowsze</MenuItem>
             <MenuItem value="oldest">Najstarsze</MenuItem>
@@ -502,8 +504,8 @@ export default function OrdersManagement({ onShowToast }) {
 
       {/* Orders Data Table */}
       <Paper elevation={0} sx={{ borderRadius: 3, border: '1px solid #ECEEF1', bgcolor: '#FFF', overflow: 'hidden' }}>
-        <TableContainer>
-          <Table>
+        <TableContainer sx={{ overflowX: 'auto' }}>
+          <Table sx={{ minWidth: 860 }}>
             <TableHead sx={{ bgcolor: '#F9FAFB' }}>
               <TableRow>
                 <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Nr zamówienia</TableCell>
@@ -733,7 +735,7 @@ export default function OrdersManagement({ onShowToast }) {
               z <strong style={{ color: '#1F2226' }}>{pagination.total}</strong> zamówień
             </Typography>
 
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
               <Select
                 size="small"
                 value={limit}
@@ -752,8 +754,10 @@ export default function OrdersManagement({ onShowToast }) {
                 onChange={handlePageChange}
                 color="primary"
                 shape="rounded"
-                showFirstButton
-                showLastButton
+                size={isMobile ? 'small' : 'medium'}
+                siblingCount={isMobile ? 0 : 1}
+                showFirstButton={!isMobile}
+                showLastButton={!isMobile}
                 disabled={loading}
                 sx={{
                   '& .MuiPaginationItem-root.Mui-selected': {
@@ -991,7 +995,7 @@ export default function OrdersManagement({ onShowToast }) {
             {/* Drawer Footer Actions */}
             <Box
               sx={{
-                p: 2.5,
+                p: { xs: 2, sm: 2.5 },
                 bgcolor: '#FFF',
                 borderTop: '1px solid #ECEEF1',
                 display: 'flex',
@@ -999,7 +1003,7 @@ export default function OrdersManagement({ onShowToast }) {
                 gap: 1.5,
               }}
             >
-              <Box sx={{ display: 'flex', gap: 1.5 }}>
+              <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 1.5 }}>
                 {currentStatusConfig.nextStatus && (
                   <Button
                     fullWidth
@@ -1013,9 +1017,10 @@ export default function OrdersManagement({ onShowToast }) {
                 )}
                 <Button
                   variant="outlined"
+                  fullWidth={isMobile}
                   onClick={() => handlePrintReceipt(selectedOrder.id)}
                   startIcon={<Printer size={16} />}
-                  sx={{ borderColor: '#E2E8F0', color: '#4A5568', fontWeight: 700, px: 2 }}
+                  sx={{ borderColor: '#E2E8F0', color: '#4A5568', fontWeight: 700, px: 2, flexShrink: 0 }}
                 >
                   Drukuj paragon
                 </Button>
@@ -1067,6 +1072,7 @@ export default function OrdersManagement({ onShowToast }) {
         onClose={() => setCancelDialogOpen(false)}
         maxWidth="sm"
         fullWidth
+        fullScreen={isMobile}
       >
         <Box component="form" onSubmit={handleSubmit(onSubmitCancel)}>
           <DialogTitle sx={{ fontWeight: 800, color: '#DC2626' }}>

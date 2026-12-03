@@ -11,13 +11,13 @@ class AdminController {
       const data = await adminService.getDashboardData(timeframe);
       res.json({
         success: true,
-        message: 'Dashboard data retrieved successfully.',
+        message: 'Dane panelu zostały pobrane pomyślnie.',
         data,
       });
     } catch (error) {
       res.status(500).json({
         success: false,
-        message: error.message || 'Failed to load dashboard data.',
+        message: error.message || 'Nie udało się załadować danych panelu.',
       });
     }
   }
@@ -28,7 +28,7 @@ class AdminController {
       const result = await orderService.getOrders(query);
       res.json({
         success: true,
-        message: 'Orders retrieved successfully.',
+        message: 'Zamówienia zostały pobrane pomyślnie.',
         data: {
           items: result.items,
           pagination: result.pagination,
@@ -37,7 +37,7 @@ class AdminController {
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to load orders.',
+        message: error.message || 'Nie udało się załadować zamówień.',
       });
     }
   }
@@ -48,13 +48,13 @@ class AdminController {
       const order = await orderService.getOrderById(id);
       res.json({
         success: true,
-        message: 'Order details retrieved successfully.',
+        message: 'Szczegóły zamówienia zostały pobrane pomyślnie.',
         data: order,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to load order details.',
+        message: error.message || 'Nie udało się załadować szczegółów zamówienia.',
       });
     }
   }
@@ -68,20 +68,20 @@ class AdminController {
       if (!nextStatus) {
         return res.status(400).json({
           success: false,
-          message: 'Order status is required.',
+          message: 'Status zamówienia jest wymagany.',
         });
       }
 
       const updatedOrder = await orderService.updateOrderStatus(id, nextStatus, note);
       res.json({
         success: true,
-        message: `Order #${id} status updated to "${nextStatus}".`,
+        message: `Status zamówienia #${id} został zaktualizowany na "${nextStatus}".`,
         data: updatedOrder,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to update order status.',
+        message: error.message || 'Nie udało się zaktualizować statusu zamówienia.',
       });
     }
   }
@@ -94,20 +94,20 @@ class AdminController {
       if (!paymentStatus) {
         return res.status(400).json({
           success: false,
-          message: 'Payment status is required.',
+          message: 'Status płatności jest wymagany.',
         });
       }
 
       const updatedOrder = await orderService.updatePaymentStatus(id, paymentStatus);
       res.json({
         success: true,
-        message: `Order #${id} payment status updated to "${paymentStatus}".`,
+        message: `Status płatności zamówienia #${id} został zaktualizowany na "${paymentStatus}".`,
         data: updatedOrder,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to update payment status.',
+        message: error.message || 'Nie udało się zaktualizować statusu płatności.',
       });
     }
   }
@@ -141,7 +141,7 @@ class AdminController {
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to load products.',
+        message: error.message || 'Nie udało się załadować produktów.',
       });
     }
   }
@@ -151,13 +151,13 @@ class AdminController {
       const newProduct = await productService.createProduct(req.body);
       res.status(201).json({
         success: true,
-        message: 'Product created successfully.',
+        message: 'Produkt został utworzony pomyślnie.',
         data: newProduct,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to create product.',
+        message: error.message || 'Nie udało się utworzyć produktu.',
       });
     }
   }
@@ -168,13 +168,13 @@ class AdminController {
       const updated = await productService.updateProduct(Number(id), req.body);
       res.json({
         success: true,
-        message: 'Product updated successfully.',
+        message: 'Produkt został zaktualizowany pomyślnie.',
         data: updated,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to update product.',
+        message: error.message || 'Nie udało się zaktualizować produktu.',
       });
     }
   }
@@ -186,13 +186,13 @@ class AdminController {
       const updated = await productService.toggleProductField(Number(id), field);
       res.json({
         success: true,
-        message: 'Product status updated successfully.',
+        message: 'Status produktu został zaktualizowany pomyślnie.',
         data: updated,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to update product status.',
+        message: error.message || 'Nie udało się zaktualizować statusu produktu.',
       });
     }
   }
@@ -203,12 +203,12 @@ class AdminController {
       const result = await productService.softDeleteProduct(Number(id));
       res.json({
         success: true,
-        message: result.message || 'Product deleted successfully.',
+        message: result.message || 'Produkt został usunięty pomyślnie.',
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to delete product.',
+        message: error.message || 'Nie udało się usunąć produktu.',
       });
     }
   }
@@ -225,7 +225,7 @@ class AdminController {
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to load categories.',
+        message: error.message || 'Nie udało się załadować kategorii.',
       });
     }
   }
@@ -235,13 +235,13 @@ class AdminController {
       const newCategory = await categoryService.createCategory(req.body);
       res.status(201).json({
         success: true,
-        message: 'Category created successfully.',
+        message: 'Kategoria została utworzona pomyślnie.',
         data: newCategory,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to create category.',
+        message: error.message || 'Nie udało się utworzyć kategorii.',
       });
     }
   }
@@ -252,13 +252,13 @@ class AdminController {
       const updated = await categoryService.updateCategory(Number(id), req.body);
       res.json({
         success: true,
-        message: 'Category updated successfully.',
+        message: 'Kategoria została zaktualizowana pomyślnie.',
         data: updated,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to update category.',
+        message: error.message || 'Nie udało się zaktualizować kategorii.',
       });
     }
   }
@@ -269,13 +269,13 @@ class AdminController {
       const updated = await categoryService.toggleCategoryActive(Number(id));
       res.json({
         success: true,
-        message: 'Category status updated successfully.',
+        message: 'Status kategorii został zaktualizowany pomyślnie.',
         data: updated,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to update category status.',
+        message: error.message || 'Nie udało się zaktualizować statusu kategorii.',
       });
     }
   }
@@ -286,12 +286,12 @@ class AdminController {
       const result = await categoryService.deleteCategory(Number(id));
       res.json({
         success: true,
-        message: result.message || 'Category deleted successfully.',
+        message: result.message || 'Kategoria została usunięta pomyślnie.',
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to delete category.',
+        message: error.message || 'Nie udało się usunąć kategorii.',
       });
     }
   }
@@ -308,7 +308,7 @@ class AdminController {
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to load vouchers.',
+        message: error.message || 'Nie udało się załadować kuponów.',
       });
     }
   }
@@ -318,13 +318,13 @@ class AdminController {
       const newVoucher = await voucherService.createVoucher(req.body);
       res.status(201).json({
         success: true,
-        message: 'Voucher created successfully.',
+        message: 'Kupon został utworzony pomyślnie.',
         data: newVoucher,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to create voucher.',
+        message: error.message || 'Nie udało się utworzyć kuponu.',
       });
     }
   }
@@ -335,13 +335,13 @@ class AdminController {
       const updated = await voucherService.updateVoucher(Number(id), req.body);
       res.json({
         success: true,
-        message: 'Voucher updated successfully.',
+        message: 'Kupon został zaktualizowany pomyślnie.',
         data: updated,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to update voucher.',
+        message: error.message || 'Nie udało się zaktualizować kuponu.',
       });
     }
   }
@@ -352,13 +352,13 @@ class AdminController {
       const updated = await voucherService.toggleVoucherActive(Number(id));
       res.json({
         success: true,
-        message: 'Voucher status updated successfully.',
+        message: 'Status kuponu został zaktualizowany pomyślnie.',
         data: updated,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to update voucher status.',
+        message: error.message || 'Nie udało się zaktualizować statusu kuponu.',
       });
     }
   }
@@ -369,12 +369,12 @@ class AdminController {
       const result = await voucherService.deleteVoucher(Number(id));
       res.json({
         success: true,
-        message: result.message || 'Voucher deleted successfully.',
+        message: result.message || 'Kupon został usunięty pomyślnie.',
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to delete voucher.',
+        message: error.message || 'Nie udało się usunąć kuponu.',
       });
     }
   }

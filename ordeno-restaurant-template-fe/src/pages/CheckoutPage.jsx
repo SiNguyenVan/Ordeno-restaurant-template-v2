@@ -29,11 +29,25 @@ import {
   ChevronLeft,
   Tag,
   Check,
+  Bike,
+  Car,
+  Package,
+  Footprints,
+  Gauge,
 } from 'lucide-react';
+import { STUART_TRANSPORT_TYPE } from '../constants/enums';
 import { useCart } from '../context/CartContext';
 import { useSettings } from '../context/SettingsContext';
 import { validateStuartAddress, getStuartPricing } from '../services/stuartService';
 import DeliveryMap from '../components/DeliveryMap';
+
+const TRANSPORT_OPTIONS = [
+  { value: STUART_TRANSPORT_TYPE.BIKE, label: 'Rower', desc: 'Szybko i ekologicznie', icon: Bike },
+  { value: STUART_TRANSPORT_TYPE.MOTORBIKE, label: 'Skuter', desc: 'Najszybsza dostawa', icon: Gauge },
+  { value: STUART_TRANSPORT_TYPE.CARGOBIKE, label: 'Rower cargo', desc: 'Większe paczki', icon: Package },
+  { value: STUART_TRANSPORT_TYPE.CAR, label: 'Samochód', desc: 'Duże zamówienia', icon: Car },
+  { value: STUART_TRANSPORT_TYPE.WALK, label: 'Kurier pieszy', desc: 'Bliskie okolice', icon: Footprints },
+];
 export default function CheckoutPage() {
   const navigate = useNavigate();
   const { settings } = useSettings();
@@ -86,6 +100,7 @@ export default function CheckoutPage() {
       fullname: '',
       phone: '',
       deliveryMode: deliveryMode || 'delivery',
+      transportType: STUART_TRANSPORT_TYPE.BIKE,
       address: deliveryAddress || '',
       driverNote: '',
       deliveryTiming: 'asap',
@@ -95,6 +110,7 @@ export default function CheckoutPage() {
 
   const paymentMethod = watch('paymentMethod');
   const watchedAddress = watch('address');
+  const selectedTransportType = watch('transportType') || STUART_TRANSPORT_TYPE.BIKE;
 
   const restaurantCoords = useMemo(() => {
     if (!settings?.restaurant_address) return null;
@@ -159,9 +175,10 @@ export default function CheckoutPage() {
     return new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(Number(price || 0)) + ' PLN';
   };
 
-  const handleQuoteStuart = async ({ address, lat, long }) => {
-    const cleanAddress = address?.trim();
+  const handleQuoteStuart = async ({ address, lat, long, transportType } = {}) => {
+    const cleanAddress = (address ?? watchedAddress)?.trim();
     if (deliveryMode !== 'delivery' || !cleanAddress) return;
+    const activeTransport = transportType || selectedTransportType || STUART_TRANSPORT_TYPE.BIKE;
 
     setStuartState({ loading: true, valid: null, error: '', amount: null, currency: '' });
     try {
@@ -187,6 +204,7 @@ export default function CheckoutPage() {
         address: cleanAddress,
         lat,
         long,
+        transportType: activeTransport,
         ...(customerPhone ? { phone: customerPhone } : {}),
       });
       const fee = Number(pricingRes?.shipping_fee);
@@ -199,10 +217,22 @@ export default function CheckoutPage() {
         currency: pricingRes?.currency,
       });
     } catch (err) {
-      const msg =
-        typeof err === 'string'
-          ? err
-          : err?.response?.data?.message || err?.message || 'Nie udało się zweryfikować adresu dostawy w Stuart.';
+      const detailsData = err?.response?.data?.details?.data;
+      const transportErr = detailsData?.['job.transport_type'];
+      let msg;
+      if (transportErr) {
+        const detailText = Array.isArray(transportErr) ? transportErr.join(', ') : String(transportErr);
+        msg = `Wybrany środek transportu nie jest obsługiwany w tej strefie (${detailText}). Wybierz inny środek transportu.`;
+      } else if (detailsData && typeof detailsData === 'object') {
+        msg = Object.entries(detailsData)
+          .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : String(v)}`)
+          .join('; ');
+      } else {
+        msg =
+          typeof err === 'string'
+            ? err
+            : err?.response?.data?.message || err?.message || 'Nie udało się zweryfikować adresu dostawy w Stuart.';
+      }
       setStuartShippingFee(0);
       setStuartState({
         loading: false,
@@ -210,6 +240,18 @@ export default function CheckoutPage() {
         error: msg,
         amount: null,
         currency: '',
+      });
+    }
+  };
+
+  const handleSelectTransportType = (nextType) => {
+    setValue('transportType', nextType, { shouldValidate: true, shouldDirty: true });
+    if (deliveryMode === 'delivery' && watchedAddress?.trim()) {
+      handleQuoteStuart({
+        address: watchedAddress,
+        lat: deliveryCoords?.lat,
+        long: deliveryCoords?.long,
+        transportType: nextType,
       });
     }
   };
@@ -226,6 +268,7 @@ export default function CheckoutPage() {
             address: formData.address?.trim() || deliveryAddress || '',
             delivery_lat: deliveryCoords?.lat ?? null,
             delivery_long: deliveryCoords?.long ?? null,
+            transport_type: formData.transportType || selectedTransportType || STUART_TRANSPORT_TYPE.BIKE,
           }),
       driverNote: formData.driverNote?.trim() || '',
       deliveryTiming:
@@ -250,7 +293,6 @@ export default function CheckoutPage() {
       navigate('/');
     } catch (err) {
       setLoadingStage('idle');
-      console.error('Lỗi khi đặt hàng:', err);
       const serverMsg =
         err.response?.data?.message ||
         err.response?.data?.errors?.[0]?.message ||
@@ -281,7 +323,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <Box sx={{ bgcolor: '#F5F6F8', py: 4, minHeight: '100vh' }}>
+    <Box sx={{ bgcolor: '#F5F6F8', py: { xs: 2.5, sm: 4 }, minHeight: '100vh' }}>
       <Container maxWidth="lg">
         <Button
           component={Link}
@@ -292,7 +334,7 @@ export default function CheckoutPage() {
           Kontynuuj zakupy
         </Button>
 
-        <Typography variant="h4" sx={{ fontWeight: 900, mb: 3, color: '#1F2226' }}>
+        <Typography variant="h4" sx={{ fontWeight: 900, mb: { xs: 2, sm: 3 }, color: '#1F2226', fontSize: { xs: '1.5rem', sm: '2.125rem' } }}>
           Zamówienie i dostawa
         </Typography>
 
@@ -315,7 +357,7 @@ export default function CheckoutPage() {
             {/* Left Col: Customer Info & Payment */}
             <Grid size={{ xs: 12, md: 7 }}>
               {/* 1. Delivery Method */}
-              <Paper elevation={0} sx={{ p: 3, borderRadius: 3, mb: 3, bgcolor: '#FFF', border: '1px solid #ECEEF1' }}>
+              <Paper elevation={0} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, mb: 3, bgcolor: '#FFF', border: '1px solid #ECEEF1' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
                   <Clock size={22} color="#EE4D2D" />
                   <Typography variant="h6" sx={{ fontWeight: 800 }}>
@@ -366,7 +408,7 @@ export default function CheckoutPage() {
               </Paper>
 
               {/* 2. Delivery Address */}
-              <Paper elevation={0} sx={{ p: 3, borderRadius: 3, mb: 3, bgcolor: '#FFF', border: '1px solid #ECEEF1' }}>
+              <Paper elevation={0} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, mb: 3, bgcolor: '#FFF', border: '1px solid #ECEEF1' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2.5 }}>
                   <MapPin size={22} color="#EE4D2D" />
                   <Typography variant="h6" sx={{ fontWeight: 800 }}>
@@ -403,7 +445,50 @@ export default function CheckoutPage() {
                   {deliveryMode === 'delivery' && (
                     <>
                       <Grid size={{ xs: 12 }}>
-                        <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: '#1F2226' }}>
+                          Środek transportu kuriera
+                        </Typography>
+                        <Box
+                          sx={{
+                            display: 'grid',
+                            gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)', md: 'repeat(5, 1fr)' },
+                            gap: 1.2,
+                          }}
+                        >
+                          {TRANSPORT_OPTIONS.map((opt) => {
+                            const IconComp = opt.icon;
+                            const isSelected = selectedTransportType === opt.value;
+                            return (
+                              <Box
+                                key={opt.value}
+                                onClick={() => handleSelectTransportType(opt.value)}
+                                sx={{
+                                  p: 1.3,
+                                  borderRadius: 2,
+                                  border: isSelected ? '2px solid #EE4D2D' : '1px solid #ECEEF1',
+                                  bgcolor: isSelected ? '#FFF5F2' : '#FAFAFA',
+                                  cursor: 'pointer',
+                                  textAlign: 'center',
+                                  transition: 'all 0.15s ease',
+                                  '&:hover': { borderColor: '#EE4D2D' },
+                                }}
+                              >
+                                <Box sx={{ display: 'flex', justifyContent: 'center', mb: 0.5, color: isSelected ? '#EE4D2D' : '#6C757D' }}>
+                                  <IconComp size={20} />
+                                </Box>
+                                <Typography variant="body2" sx={{ fontWeight: 800, color: isSelected ? '#EE4D2D' : '#1F2226', lineHeight: 1.2 }}>
+                                  {opt.label}
+                                </Typography>
+                                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.7rem' }}>
+                                  {opt.desc}
+                                </Typography>
+                              </Box>
+                            );
+                          })}
+                        </Box>
+                      </Grid>
+                      <Grid size={{ xs: 12 }}>
+                        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 1, alignItems: { xs: 'stretch', sm: 'flex-start' } }}>
                           <TextField
                             fullWidth
                             required
@@ -429,9 +514,10 @@ export default function CheckoutPage() {
                                 address: watchedAddress,
                                 lat: deliveryCoords?.lat,
                                 long: deliveryCoords?.long,
+                                transportType: selectedTransportType,
                               })
                             }
-                            sx={{ height: 40, flexShrink: 0, textTransform: 'none', fontWeight: 700 }}
+                            sx={{ height: 40, width: { xs: '100%', sm: 'auto' }, flexShrink: 0, textTransform: 'none', fontWeight: 700, whiteSpace: 'nowrap' }}
                           >
                             {stuartState.loading ? 'Sprawdzanie...' : 'Sprawdź koszt'}
                           </Button>
@@ -510,7 +596,7 @@ export default function CheckoutPage() {
               </Paper>
 
               {/* 3. Payment Method */}
-              <Paper elevation={0} sx={{ p: 3, borderRadius: 3, bgcolor: '#FFF', border: '1px solid #ECEEF1' }}>
+              <Paper elevation={0} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, bgcolor: '#FFF', border: '1px solid #ECEEF1' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
                   <CreditCard size={22} color="#EE4D2D" />
                   <Typography variant="h6" sx={{ fontWeight: 800 }}>
@@ -538,7 +624,7 @@ export default function CheckoutPage() {
 
             {/* Right Col: Order Summary & Confirm Button */}
             <Grid size={{ xs: 12, md: 5 }}>
-              <Paper elevation={0} sx={{ p: 3, borderRadius: 3, bgcolor: '#FFF', border: '1px solid #ECEEF1', position: 'sticky', top: 90 }}>
+              <Paper elevation={0} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, bgcolor: '#FFF', border: '1px solid #ECEEF1', position: { xs: 'static', md: 'sticky' }, top: { md: 90 } }}>
                 <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
                   Twoje zamówienie ({cartCount} szt.)
                 </Typography>
@@ -623,7 +709,7 @@ export default function CheckoutPage() {
                     />
                   )}
 
-                  <Box sx={{ display: 'flex', gap: 1, mb: 1 }}>
+                  <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 1, mb: 1 }}>
                     <TextField
                       size="small"
                       fullWidth
@@ -647,7 +733,7 @@ export default function CheckoutPage() {
                       color="primary"
                       disabled={isCalculating}
                       onClick={() => handleApplyVoucher()}
-                      sx={{ flexShrink: 0, fontWeight: 700 }}
+                      sx={{ flexShrink: 0, fontWeight: 700, width: { xs: '100%', sm: 'auto' } }}
                     >
                       {isCalculating ? 'Stosowanie...' : 'Zastosuj'}
                     </Button>
@@ -669,6 +755,8 @@ export default function CheckoutPage() {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: 1,
                         bgcolor: '#FFF5F2',
                         p: 1,
                         borderRadius: 1.5,
@@ -742,8 +830,8 @@ export default function CheckoutPage() {
                   size="large"
                   disabled={isOrderLoading}
                   sx={{
-                    py: 1.5,
-                    fontSize: '1.05rem',
+                    py: { xs: 1.3, sm: 1.5 },
+                    fontSize: { xs: '0.92rem', sm: '1.05rem' },
                     fontWeight: 800,
                     bgcolor: '#EE4D2D',
                     boxShadow: '0 6px 20px rgba(238, 77, 45, 0.4)',

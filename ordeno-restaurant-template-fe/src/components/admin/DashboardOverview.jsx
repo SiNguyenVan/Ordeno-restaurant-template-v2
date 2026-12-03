@@ -52,8 +52,8 @@ export default function DashboardOverview({
       if (res?.data) {
         setBackendData(res.data);
       }
-    } catch (err) {
-      console.error('Failed to load dashboard data:', err);
+    } catch {
+      // handled silently
     } finally {
       setLoading(false);
     }
@@ -67,8 +67,8 @@ export default function DashboardOverview({
     try {
       await updateAdminOrderStatus(orderId, { order_status: nextStatus });
       fetchDashboard();
-    } catch (err) {
-      console.error('Failed to advance order status:', err);
+    } catch {
+      // handled silently
     }
   };
 
@@ -179,13 +179,17 @@ export default function DashboardOverview({
             border: '1px solid #ECEEF1',
             borderRadius: 2.5,
             p: 0.4,
+            width: { xs: '100%', sm: 'auto' },
+            flexWrap: 'wrap',
             '& .MuiToggleButton-root': {
+              flex: { xs: 1, sm: 'initial' },
               border: 'none',
               borderRadius: '8px !important',
-              px: 2,
+              px: { xs: 1.25, sm: 2 },
               py: 0.6,
               fontWeight: 700,
-              fontSize: '0.8rem',
+              fontSize: { xs: '0.75rem', sm: '0.8rem' },
+              whiteSpace: 'nowrap',
               color: '#6C757D',
               '&.Mui-selected': {
                 bgcolor: '#EE4D2D',
@@ -221,12 +225,12 @@ export default function DashboardOverview({
                   '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 8px 20px rgba(0,0,0,0.04)' },
                 }}
               >
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <Box>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 1 }}>
+                  <Box sx={{ minWidth: 0 }}>
                     <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
                       {card.title}
                     </Typography>
-                    <Typography variant="h5" sx={{ fontWeight: 900, color: '#1F2226', mt: 0.5 }}>
+                    <Typography variant="h5" sx={{ fontWeight: 900, color: '#1F2226', mt: 0.5, fontSize: { xs: '1.25rem', sm: '1.5rem' }, wordBreak: 'break-word' }}>
                       {card.value}
                     </Typography>
                   </Box>
@@ -266,7 +270,7 @@ export default function DashboardOverview({
           <Paper
             elevation={0}
             sx={{
-              p: 3,
+              p: { xs: 2, sm: 3 },
               borderRadius: 3,
               border: '1px solid #ECEEF1',
               bgcolor: '#FFF',
@@ -300,7 +304,8 @@ export default function DashboardOverview({
                 </Typography>
               </Box>
             ) : (
-              <>
+              <Box sx={{ overflowX: 'auto', pb: 0.5 }}>
+                <Box sx={{ minWidth: Math.max(360, chartSeries.length * 46) }}>
                 <Box
                   sx={{
                     display: 'flex',
@@ -412,7 +417,8 @@ export default function DashboardOverview({
                     </Typography>
                   ))}
                 </Box>
-              </>
+                </Box>
+              </Box>
             )}
           </Paper>
         </Grid>
@@ -422,7 +428,7 @@ export default function DashboardOverview({
           <Paper
             elevation={0}
             sx={{
-              p: 3,
+              p: { xs: 2, sm: 3 },
               borderRadius: 3,
               border: '1px solid #ECEEF1',
               bgcolor: '#FFF',
@@ -504,12 +510,14 @@ export default function DashboardOverview({
           >
             <Box
               sx={{
-                px: 3,
+                px: { xs: 2, sm: 3 },
                 py: 2.2,
                 borderBottom: '1px solid #ECEEF1',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: 1.5,
               }}
             >
               <Box>
@@ -530,8 +538,8 @@ export default function DashboardOverview({
               </Button>
             </Box>
 
-            <TableContainer>
-              <Table size="small">
+            <TableContainer sx={{ overflowX: 'auto' }}>
+              <Table size="small" sx={{ minWidth: 600 }}>
                 <TableHead sx={{ bgcolor: '#F9FAFB' }}>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.5 }}>Zamówienie</TableCell>
@@ -641,11 +649,11 @@ export default function DashboardOverview({
               borderRadius: 3,
               border: '1px solid #ECEEF1',
               bgcolor: '#FFF',
-              p: 3,
+              p: { xs: 2, sm: 3 },
               height: '100%',
             }}
           >
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2.2 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2.2, flexWrap: 'wrap', gap: 1 }}>
               <Box>
                 <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
                   Najlepiej sprzedające się dania

@@ -278,16 +278,16 @@ export default function DeliveryMap({
           gap: 1,
         }}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0 }}>
-          <MapPin size={16} color="#EE4D2D" />
-          <Typography variant="caption" sx={{ fontWeight: 700, color: '#1F2226' }} noWrap>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0, flex: '1 1 200px' }}>
+          <MapPin size={16} color="#EE4D2D" style={{ flexShrink: 0 }} />
+          <Typography variant="caption" sx={{ fontWeight: 700, color: '#1F2226', lineHeight: 1.3 }}>
             {readOnly
               ? 'Lokalizacja lokalu'
               : hasPendingPin
                 ? 'Pinezka postawiona — kliknij „Potwierdź lokalizację” lub przeciągnij pinezkę'
                 : 'Kliknij na mapę lub przeciągnij pinezkę, aby wybrać adres dostawy'}
           </Typography>
-          {loading && <CircularProgress size={14} sx={{ color: '#EE4D2D', ml: 0.5 }} />}
+          {loading && <CircularProgress size={14} sx={{ color: '#EE4D2D', ml: 0.5, flexShrink: 0 }} />}
         </Box>
 
         {!readOnly && (

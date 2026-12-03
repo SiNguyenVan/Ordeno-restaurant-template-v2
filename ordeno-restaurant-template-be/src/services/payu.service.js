@@ -69,7 +69,7 @@ class PayUService {
       } catch (error) {
         clearTokenCache();
         const errorMsg = error.response?.data?.error_description || error.message;
-        throw new Error(`Failed to obtain PayU access token: ${errorMsg}`);
+        throw new Error(`Nie udało się uzyskać tokenu dostępu PayU: ${errorMsg}`);
       } finally {
         pendingTokenPromise = null;
       }
@@ -109,7 +109,7 @@ class PayUService {
       }
       const errorMsg =
         error.response?.data?.status?.statusDesc || error.message;
-      throw new Error(`Failed to create PayU order: ${errorMsg}`);
+      throw new Error(`Nie udało się utworzyć zamówienia PayU: ${errorMsg}`);
     }
   }
 
@@ -139,7 +139,7 @@ class PayUService {
       }
       const errorMsg =
         error.response?.data?.status?.statusDesc || error.message;
-      throw new Error(`Failed to get PayU order: ${errorMsg}`);
+      throw new Error(`Nie udało się pobrać zamówienia PayU: ${errorMsg}`);
     }
   }
 }

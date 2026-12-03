@@ -6,6 +6,7 @@ const {
   PAYMENT_METHOD,
   DELIVERY_METHOD,
   DELIVERY_METHODS,
+  STUART_TRANSPORT_TYPE,
   FILTER_ALL,
 } = require('../constants/enums');
 
@@ -22,11 +23,11 @@ const VIETNAMESE_NAME_REGEX = /^[a-zA-ZÀ-ỹ\s'-]+$/u;
  */
 function parseAndValidatePhone(rawPhone) {
   if (!rawPhone || typeof rawPhone !== 'string') {
-    return { valid: false, message: 'Phone number is required' };
+    return { valid: false, message: 'Numer telefonu jest wymagany' };
   }
   const cleaned = rawPhone.trim().replace(/[\s-]/g, '');
   if (!cleaned) {
-    return { valid: false, message: 'Phone number is required' };
+    return { valid: false, message: 'Numer telefonu jest wymagany' };
   }
 
   // 1. Poland 9-digit format: e.g. 501234567
@@ -60,7 +61,7 @@ function parseAndValidatePhone(rawPhone) {
   return {
     valid: false,
     message:
-      'Invalid phone number format. Please enter a valid Polish number (e.g. 501234567 or +48501234567) or international number with country code (e.g. +48...)',
+      'Nieprawidłowy format numeru telefonu. Wprowadź poprawny polski numer (np. 501234567 lub +48501234567) lub numer międzynarodowy z kodem kraju (np. +48...)',
   };
 }
 
@@ -79,13 +80,13 @@ const createOrderSchema = z
     note: z
       .string()
       .trim()
-      .max(500, 'Note must not exceed 500 characters')
+      .max(500, 'Uwagi nie mogą przekraczać 500 znaków')
       .nullable()
       .optional(),
     driverNote: z
       .string()
       .trim()
-      .max(500, 'Note must not exceed 500 characters')
+      .max(500, 'Uwagi nie mogą przekraczać 500 znaków')
       .nullable()
       .optional(),
     payment_method: z
@@ -93,7 +94,7 @@ const createOrderSchema = z
       .trim()
       .transform((val) => val.toUpperCase())
       .refine((val) => val === PAYMENT_METHOD.PAYU, {
-        message: 'Only PAYU payment method is supported',
+        message: 'Obsługiwana jest wyłącznie metoda płatności PAYU',
       })
       .optional()
       .default(PAYMENT_METHOD.PAYU),
@@ -103,17 +104,21 @@ const createOrderSchema = z
           .object({
             id: z.coerce.number().int().positive().optional(),
             product_id: z.coerce.number().int().positive().optional(),
-            quantity: z.coerce.number().int().min(1, 'Item quantity must be at least 1').default(1),
+            quantity: z.coerce.number().int().min(1, 'Ilość produktu musi wynosić co najmniej 1').default(1),
           })
           .passthrough()
           .refine((item) => Boolean(item.product_id || item.id), {
-            message: 'Each item in the order must have a product ID',
+            message: 'Każda pozycja w zamówieniu musi zawierać identyfikator produktu',
           }),
-        { required_error: 'Your cart is empty' }
+        { required_error: 'Twój koszyk jest pusty' }
       )
-      .min(1, 'Your cart is empty'),
+      .min(1, 'Twój koszyk jest pusty'),
     delivery_method: z.enum(DELIVERY_METHODS).optional(),
     delivery_mode: z.enum(DELIVERY_METHODS).optional().default(DELIVERY_METHOD.DELIVERY),
+    transport_type: z
+      .enum(Object.values(STUART_TRANSPORT_TYPE))
+      .optional()
+      .default(STUART_TRANSPORT_TYPE.BIKE),
     voucher_code: z.string().trim().nullable().optional().default(null),
   })
   .superRefine((data, ctx) => {
@@ -123,25 +128,25 @@ const createOrderSchema = z
     if (!name) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Full name is required',
+        message: 'Imię i nazwisko jest wymagane',
         path: [nameField],
       });
     } else if (name.length < 2) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Full name must be at least 2 characters',
+        message: 'Imię i nazwisko musi mieć co najmniej 2 znaki',
         path: [nameField],
       });
     } else if (name.length > 100) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Full name must not exceed 100 characters',
+        message: 'Imię i nazwisko nie może przekraczać 100 znaków',
         path: [nameField],
       });
     } else if (!VIETNAMESE_NAME_REGEX.test(name)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Full name can only contain letters and spaces',
+        message: 'Imię i nazwisko może zawierać wyłącznie litery i spacje',
         path: [nameField],
       });
     }
@@ -157,7 +162,7 @@ const createOrderSchema = z
     if (!rawPhone) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Phone number is required',
+        message: 'Numer telefonu jest wymagany',
         path: [phoneField],
       });
     } else {
@@ -182,19 +187,19 @@ const createOrderSchema = z
       if (!rawAddress) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'Delivery address is required',
+          message: 'Adres dostawy jest wymagany',
           path: [addressField],
         });
       } else if (rawAddress.length < 5) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'Delivery address must be at least 5 characters',
+          message: 'Adres dostawy musi mieć co najmniej 5 znaków',
           path: [addressField],
         });
       } else if (rawAddress.length > 255) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'Delivery address must not exceed 255 characters',
+          message: 'Adres dostawy nie może przekraczać 255 znaków',
           path: [addressField],
         });
       }
@@ -209,6 +214,7 @@ const createOrderSchema = z
     return {
       ...data,
       delivery_method: method,
+      transport_type: data.transport_type || STUART_TRANSPORT_TYPE.BIKE,
       customer_name: finalName,
       fullname: finalName,
       customer_phone: finalPhone,
@@ -237,9 +243,9 @@ const updateOrderStatusSchema = z
   .object({
     order_status: z.enum(
       ORDER_STATUSES,
-      { required_error: 'Order status is required' }
+      { required_error: 'Status zamówienia jest wymagany' }
     ),
-    note: z.string().trim().max(500, 'Note must not exceed 500 characters').optional().nullable(),
+    note: z.string().trim().max(500, 'Uwagi nie mogą przekraczać 500 znaków').optional().nullable(),
   })
   .refine(
     (data) => {
@@ -250,7 +256,7 @@ const updateOrderStatusSchema = z
       return true;
     },
     {
-      message: 'Please provide a failure/cancellation reason (minimum 3 characters)',
+      message: 'Podaj powód niepowodzenia/anulowania (minimum 3 znaki)',
       path: ['note'],
     }
   );
@@ -258,7 +264,7 @@ const updateOrderStatusSchema = z
 // Schema validate payment status update
 const updatePaymentStatusSchema = z.object({
   payment_status: z.enum(PAYMENT_STATUSES, {
-    required_error: 'Invalid payment status (PENDING, PAID, FAILED)',
+    required_error: 'Nieprawidłowy status płatności (PENDING, PAID, FAILED)',
   }),
 });
 
@@ -291,7 +297,7 @@ const validate = (schema, source = 'body') => (req, res, next) => {
       }));
       return res.status(400).json({
         success: false,
-        message: formattedErrors[0]?.message || 'Invalid request data',
+        message: formattedErrors[0]?.message || 'Nieprawidłowe dane żądania',
         errors: formattedErrors,
       });
     }

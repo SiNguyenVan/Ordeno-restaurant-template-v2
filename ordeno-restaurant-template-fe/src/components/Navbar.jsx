@@ -88,20 +88,21 @@ export default function Navbar() {
         <Container maxWidth="lg">
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
             {/* Delivery / Pickup switcher */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap', maxWidth: '100%' }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.6, sm: 0.8 }, flexWrap: 'wrap' }}>
                 <Button
                   size="small"
                   onClick={() => setDeliveryMode('delivery')}
                   sx={{
                     color: deliveryMode === 'delivery' ? '#FFB800' : '#A0A6B1',
                     fontWeight: 700,
-                    fontSize: '0.75rem',
+                    fontSize: { xs: '0.7rem', sm: '0.75rem' },
                     p: 0,
                     minWidth: 'auto',
+                    whiteSpace: 'nowrap',
                   }}
                 >
-                  <Bike size={13} style={{ marginRight: 4 }} /> Szybka dostawa{settings?.estimated_time ? ` (${settings.estimated_time})` : ''}
+                  <Bike size={13} style={{ marginRight: 4, flexShrink: 0 }} /> Szybka dostawa{settings?.estimated_time ? ` (${settings.estimated_time})` : ''}
                 </Button>
                 <span style={{ color: '#555' }}>|</span>
                 <Button
@@ -110,9 +111,10 @@ export default function Navbar() {
                   sx={{
                     color: deliveryMode === 'pickup' ? '#FFB800' : '#A0A6B1',
                     fontWeight: 700,
-                    fontSize: '0.75rem',
+                    fontSize: { xs: '0.7rem', sm: '0.75rem' },
                     p: 0,
                     minWidth: 'auto',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   Odbiór osobisty
@@ -156,17 +158,19 @@ export default function Navbar() {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 12,
+                gap: 10,
                 textDecoration: 'none',
-                flexShrink: 0,
+                minWidth: 0,
+                flexShrink: 1,
+                overflow: 'hidden',
               }}
             >
               <Box
                 sx={{
                   bgcolor: '#EE4D2D',
                   color: '#FFF',
-                  width: { xs: 40, md: 46 },
-                  height: { xs: 40, md: 46 },
+                  width: { xs: 36, sm: 40, md: 46 },
+                  height: { xs: 36, sm: 40, md: 46 },
                   borderRadius: '50%',
                   display: 'flex',
                   alignItems: 'center',
@@ -179,17 +183,19 @@ export default function Navbar() {
                   },
                 }}
               >
-                <Bike size={24} />
+                <Bike size={22} />
               </Box>
 
-              <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0, overflow: 'hidden' }}>
                 <Box
                   sx={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: 0.75,
+                    gap: 0.6,
                     whiteSpace: 'nowrap',
                     lineHeight: 1.1,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
                   }}
                 >
                   <Typography
@@ -198,9 +204,11 @@ export default function Navbar() {
                       fontWeight: 900,
                       letterSpacing: '-0.02em',
                       color: '#EE4D2D',
-                      fontSize: { xs: '1.25rem', md: '1.5rem' },
+                      fontSize: { xs: '1.05rem', sm: '1.25rem', md: '1.5rem' },
                       lineHeight: 1.1,
                       whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
                     }}
                   >
                     {brandMain}
@@ -212,9 +220,10 @@ export default function Navbar() {
                         fontWeight: 900,
                         letterSpacing: '-0.02em',
                         color: '#FFB800',
-                        fontSize: { xs: '1.25rem', md: '1.5rem' },
+                        fontSize: { xs: '1.05rem', sm: '1.25rem', md: '1.5rem' },
                         lineHeight: 1.1,
                         whiteSpace: 'nowrap',
+                        flexShrink: 0,
                       }}
                     >
                       {brandHighlight}
@@ -226,13 +235,16 @@ export default function Navbar() {
                   <Typography
                     variant="caption"
                     sx={{
-                      display: { xs: 'none', sm: 'block' },
+                      display: { xs: 'none', xl: 'block' },
                       color: '#6C757D',
                       fontWeight: 700,
                       letterSpacing: '0.06em',
                       fontSize: '0.62rem',
                       textTransform: 'uppercase',
                       whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      maxWidth: 260,
                       mt: 0.3,
                       lineHeight: 1,
                     }}
@@ -249,7 +261,8 @@ export default function Navbar() {
               onSubmit={handleSearchSubmit}
               sx={{
                 flexGrow: 1,
-                maxWidth: 480,
+                minWidth: 0,
+                maxWidth: 440,
                 display: { xs: 'none', md: 'block' },
               }}
             >
@@ -295,7 +308,7 @@ export default function Navbar() {
             </Box>
 
             {/* Desktop Navigation Links */}
-            <Box sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: 0.5 }}>
+            <Box sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: 0.5, flexShrink: 0 }}>
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path.split('?')[0];
                 return (
@@ -306,9 +319,11 @@ export default function Navbar() {
                     sx={{
                       color: isActive ? '#EE4D2D' : '#1F2226',
                       fontWeight: isActive ? 800 : 600,
-                      fontSize: '0.88rem',
-                      px: 1.5,
+                      fontSize: '0.86rem',
+                      px: 1.25,
                       py: 1,
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0,
                       borderBottom: isActive ? '3px solid #EE4D2D' : '3px solid transparent',
                       borderRadius: 0,
                       '&:hover': {
@@ -324,14 +339,15 @@ export default function Navbar() {
             </Box>
 
             {/* Action Cart Pill */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1 }, flexShrink: 0 }}>
               <Button
                 variant="contained"
                 onClick={() => setIsCartOpen(true)}
                 sx={{
                   bgcolor: '#EE4D2D',
                   color: '#FFF',
-                  px: { xs: 1.5, sm: 2.2 },
+                  minWidth: { xs: 44, sm: 'auto' },
+                  px: { xs: 1.25, sm: 2.2 },
                   py: 1,
                   borderRadius: 2.5,
                   display: 'flex',
@@ -399,7 +415,7 @@ export default function Navbar() {
         anchor="right"
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
-        PaperProps={{ sx: { width: 300, p: 2 } }}
+        PaperProps={{ sx: { width: { xs: '85vw', sm: 300 }, maxWidth: '100vw', p: 2 } }}
       >
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>

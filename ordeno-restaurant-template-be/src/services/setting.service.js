@@ -24,7 +24,7 @@ class SettingService {
   async getById(id) {
     const setting = settingRepository.getById(id);
     if (!setting) {
-      const err = new Error(`Setting with id ${id} not found`);
+      const err = new Error(`Nie znaleziono ustawienia o id ${id}.`);
       err.statusCode = 404;
       throw err;
     }
@@ -34,7 +34,7 @@ class SettingService {
   async createSetting({ key, value, group_name, description }) {
     const existing = settingRepository.getByKey(key);
     if (existing) {
-      const err = new Error(`Setting key "${key}" already exists`);
+      const err = new Error(`Klucz ustawienia "${key}" już istnieje.`);
       err.statusCode = 400;
       throw err;
     }
@@ -50,7 +50,7 @@ class SettingService {
   async updateSingleSetting(id, { value, group_name, description }) {
     const existing = settingRepository.getById(id);
     if (!existing) {
-      const err = new Error(`Setting with id ${id} not found`);
+      const err = new Error(`Nie znaleziono ustawienia o id ${id}.`);
       err.statusCode = 404;
       throw err;
     }
@@ -65,7 +65,7 @@ class SettingService {
   async deleteSetting(id) {
     const existing = settingRepository.getById(id);
     if (!existing) {
-      const err = new Error(`Setting with id ${id} not found`);
+      const err = new Error(`Nie znaleziono ustawienia o id ${id}.`);
       err.statusCode = 404;
       throw err;
     }

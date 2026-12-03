@@ -4,31 +4,31 @@ const { VOUCHER_DISCOUNT_TYPE, VOUCHER_DISCOUNT_TYPES } = require('../constants/
 const voucherSchema = z
   .object({
     code: z
-      .string({ required_error: 'Voucher code is required' })
+      .string({ required_error: 'Kod kuponu jest wymagany' })
       .trim()
       .toUpperCase()
-      .min(3, 'Voucher code must be at least 3 characters')
-      .max(30, 'Voucher code must not exceed 30 characters')
-      .regex(/^[A-Z0-9_-]+$/, 'Voucher code can only contain uppercase letters, numbers, hyphens (-), and underscores (_)'),
+      .min(3, 'Kod kuponu musi mieć co najmniej 3 znaki')
+      .max(30, 'Kod kuponu nie może przekraczać 30 znaków')
+      .regex(/^[A-Z0-9_-]+$/, 'Kod kuponu może zawierać wyłącznie wielkie litery, cyfry, myślniki (-) i podkreślenia (_)'),
     title: z
-      .string({ required_error: 'Voucher title is required' })
+      .string({ required_error: 'Nazwa kuponu jest wymagana' })
       .trim()
-      .min(2, 'Voucher title must be at least 2 characters')
-      .max(150, 'Voucher title must not exceed 150 characters'),
-    description: z.string().trim().max(500, 'Description must not exceed 500 characters').optional().nullable(),
+      .min(2, 'Nazwa kuponu musi mieć co najmniej 2 znaki')
+      .max(150, 'Nazwa kuponu nie może przekraczać 150 znaków'),
+    description: z.string().trim().max(500, 'Opis nie może przekraczać 500 znaków').optional().nullable(),
     discount_type: z.enum(VOUCHER_DISCOUNT_TYPES, {
-      required_error: 'Discount type must be PERCENT or FIXED',
+      required_error: 'Typ rabatu musi mieć wartość PERCENT lub FIXED',
     }),
     discount_value: z.coerce
-      .number({ required_error: 'Discount value is required', invalid_type_error: 'Discount value must be a number' })
-      .min(1, 'Discount value must be greater than 0'),
+      .number({ required_error: 'Wartość rabatu jest wymagana', invalid_type_error: 'Wartość rabatu musi być liczbą' })
+      .min(1, 'Wartość rabatu musi być większa od 0'),
     min_order_amount: z.coerce
-      .number({ invalid_type_error: 'Minimum order amount must be a number' })
-      .min(0, 'Minimum order amount cannot be negative')
+      .number({ invalid_type_error: 'Minimalna kwota zamówienia musi być liczbą' })
+      .min(0, 'Minimalna kwota zamówienia nie może być ujemna')
       .default(0),
     max_discount_amount: z.preprocess(
       (val) => (val === '' || val === undefined ? null : val),
-      z.coerce.number({ invalid_type_error: 'Maximum discount must be a number' }).min(0, 'Maximum discount cannot be negative').nullable().optional()
+      z.coerce.number({ invalid_type_error: 'Maksymalny rabat musi być liczbą' }).min(0, 'Maksymalny rabat nie może być ujemny').nullable().optional()
     ),
     start_date: z.preprocess(
       (val) => (val === '' || val === undefined ? null : val),
@@ -39,9 +39,9 @@ const voucherSchema = z
       z.string().nullable().optional()
     ),
     usage_limit: z.coerce
-      .number({ invalid_type_error: 'Usage limit must be a number' })
-      .int('Usage limit must be an integer')
-      .min(1, 'Usage limit must be at least 1')
+      .number({ invalid_type_error: 'Limit użyć musi być liczbą' })
+      .int('Limit użyć musi być liczbą całkowitą')
+      .min(1, 'Limit użyć musi wynosić co najmniej 1')
       .default(100),
     is_active: z.coerce.boolean().optional().default(true),
   })
@@ -53,7 +53,7 @@ const voucherSchema = z
       return true;
     },
     {
-      message: 'Percentage discount cannot exceed 100%',
+      message: 'Rabat procentowy nie może przekraczać 100%',
       path: ['discount_value'],
     }
   )
@@ -65,7 +65,7 @@ const voucherSchema = z
       return true;
     },
     {
-      message: 'End date must be greater than or equal to start date',
+      message: 'Data zakończenia musi być późniejsza lub równa dacie rozpoczęcia',
       path: ['end_date'],
     }
   );
@@ -76,18 +76,18 @@ const updateVoucherSchema = z
       .string()
       .trim()
       .toUpperCase()
-      .min(3, 'Voucher code must be at least 3 characters')
-      .max(30, 'Voucher code must not exceed 30 characters')
-      .regex(/^[A-Z0-9_-]+$/, 'Voucher code can only contain uppercase letters, numbers, hyphens (-), and underscores (_)')
+      .min(3, 'Kod kuponu musi mieć co najmniej 3 znaki')
+      .max(30, 'Kod kuponu nie może przekraczać 30 znaków')
+      .regex(/^[A-Z0-9_-]+$/, 'Kod kuponu może zawierać wyłącznie wielkie litery, cyfry, myślniki (-) i podkreślenia (_)')
       .optional(),
-    title: z.string().trim().min(2, 'Title must be at least 2 characters').max(150, 'Title must not exceed 150 characters').optional(),
-    description: z.string().trim().max(500, 'Description must not exceed 500 characters').optional().nullable(),
+    title: z.string().trim().min(2, 'Nazwa musi mieć co najmniej 2 znaki').max(150, 'Nazwa nie może przekraczać 150 znaków').optional(),
+    description: z.string().trim().max(500, 'Opis nie może przekraczać 500 znaków').optional().nullable(),
     discount_type: z.enum(VOUCHER_DISCOUNT_TYPES).optional(),
-    discount_value: z.coerce.number({ invalid_type_error: 'Discount value must be a number' }).min(1, 'Discount value must be greater than 0').optional(),
-    min_order_amount: z.coerce.number({ invalid_type_error: 'Minimum order amount must be a number' }).min(0, 'Minimum order amount cannot be negative').optional(),
+    discount_value: z.coerce.number({ invalid_type_error: 'Wartość rabatu musi być liczbą' }).min(1, 'Wartość rabatu musi być większa od 0').optional(),
+    min_order_amount: z.coerce.number({ invalid_type_error: 'Minimalna kwota zamówienia musi być liczbą' }).min(0, 'Minimalna kwota zamówienia nie może być ujemna').optional(),
     max_discount_amount: z.preprocess(
       (val) => (val === '' || val === undefined ? null : val),
-      z.coerce.number({ invalid_type_error: 'Maximum discount must be a number' }).min(0, 'Maximum discount cannot be negative').nullable().optional()
+      z.coerce.number({ invalid_type_error: 'Maksymalny rabat musi być liczbą' }).min(0, 'Maksymalny rabat nie może być ujemny').nullable().optional()
     ),
     start_date: z.preprocess(
       (val) => (val === '' || val === undefined ? null : val),
@@ -97,7 +97,7 @@ const updateVoucherSchema = z
       (val) => (val === '' || val === undefined ? null : val),
       z.string().nullable().optional()
     ),
-    usage_limit: z.coerce.number({ invalid_type_error: 'Usage limit must be a number' }).int('Usage limit must be an integer').min(1, 'Usage limit must be at least 1').optional(),
+    usage_limit: z.coerce.number({ invalid_type_error: 'Limit użyć musi być liczbą' }).int('Limit użyć musi być liczbą całkowitą').min(1, 'Limit użyć musi wynosić co najmniej 1').optional(),
     is_active: z.coerce.boolean().optional(),
   })
   .refine(
@@ -108,7 +108,7 @@ const updateVoucherSchema = z
       return true;
     },
     {
-      message: 'Percentage discount cannot exceed 100%',
+      message: 'Rabat procentowy nie może przekraczać 100%',
       path: ['discount_value'],
     }
   )
@@ -120,7 +120,7 @@ const updateVoucherSchema = z
       return true;
     },
     {
-      message: 'End date must be greater than or equal to start date',
+      message: 'Data zakończenia musi być późniejsza lub równa dacie rozpoczęcia',
       path: ['end_date'],
     }
   );
@@ -142,7 +142,7 @@ const validate = (schema, source = 'body') => (req, res, next) => {
       }));
       return res.status(400).json({
         success: false,
-        message: formattedErrors[0]?.message || 'Invalid request data',
+        message: formattedErrors[0]?.message || 'Nieprawidłowe dane żądania',
         errors: formattedErrors,
       });
     }

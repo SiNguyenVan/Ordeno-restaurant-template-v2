@@ -113,7 +113,7 @@ export default function AdminLoginPage() {
         </Button>
       </Box>
 
-      <Container maxWidth="xs" sx={{ py: 4 }}>
+      <Container maxWidth="xs" sx={{ py: 4, pt: { xs: 8, sm: 4 }, px: { xs: 0, sm: 2 } }}>
         <Paper
           elevation={0}
           sx={{

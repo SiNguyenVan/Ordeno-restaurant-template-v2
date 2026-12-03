@@ -56,7 +56,7 @@ const verifyOrder = (req, res, next) => {
     if (!verifySignature(req)) {
       return res.status(401).json({
         success: false,
-        message: 'Invalid PayU signature',
+        message: 'Nieprawidłowy podpis PayU',
       });
     }
 

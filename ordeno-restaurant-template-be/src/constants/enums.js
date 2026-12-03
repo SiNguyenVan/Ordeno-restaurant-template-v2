@@ -82,6 +82,14 @@ const STUART_ACTIVE_STATUSES = Object.freeze([
   STUART_STATUS.WAITING_AT_DROPOFF,
 ]);
 
+const STUART_TRANSPORT_TYPE = Object.freeze({
+  WALK: 'walk',
+  BIKE: 'bike',
+  CARGOBIKE: 'cargobike',
+  MOTORBIKE: 'motorbike',
+  CAR: 'car',
+});
+
 const PRODUCT_STATUS = Object.freeze({
   AVAILABLE: 1,
   UNAVAILABLE: 0,
@@ -140,6 +148,7 @@ module.exports = {
   STUART_STATUS,
   STUART_COMPLETED_STATUSES,
   STUART_ACTIVE_STATUSES,
+  STUART_TRANSPORT_TYPE,
   PRODUCT_STATUS,
   PRODUCT_TOGGLE_FIELD,
   PRODUCT_TOGGLE_FIELDS,

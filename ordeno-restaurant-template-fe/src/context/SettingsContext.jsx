@@ -14,8 +14,7 @@ export function SettingsProvider({ children }) {
       if (data && typeof data === 'object') {
         setSettings(data);
       }
-    } catch (err) {
-      console.warn('Could not fetch public settings from backend:', err);
+    } catch {
     } finally {
       setLoading(false);
     }

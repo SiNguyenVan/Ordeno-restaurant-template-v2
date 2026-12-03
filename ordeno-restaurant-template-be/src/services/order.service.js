@@ -1,6 +1,7 @@
 const db = require('../config/db');
 const productRepository = require('../repositories/product.repository');
 const orderRepository = require('../repositories/order.repository');
+const voucherRepository = require('../repositories/voucher.repository');
 const voucherService = require('./voucher.service');
 const payuService = require('./payu.service');
 const stuartService = require('./stuart.service');
@@ -11,6 +12,7 @@ const {
   PAYMENT_STATUS,
   PAYMENT_STATUSES,
   DELIVERY_METHOD,
+  STUART_TRANSPORT_TYPE,
   PRODUCT_STATUS,
   PRODUCT_OPTION_STATUS,
   DELETE_STATUS,
@@ -19,14 +21,14 @@ const {
 class OrderService {
   async getOrderByCode(orderCode) {
     if (!orderCode) {
-      const error = new Error('Please provide an order code');
+      const error = new Error('Proszę podać kod zamówienia.');
       error.statusCode = 400;
       throw error;
     }
 
     const order = orderRepository.findByCode(orderCode.trim());
     if (!order) {
-      const error = new Error('Order not found');
+      const error = new Error('Nie znaleziono zamówienia.');
       error.statusCode = 404;
       throw error;
     }
@@ -47,7 +49,7 @@ class OrderService {
 
     if (!product || product.is_deleted === DELETE_STATUS.DELETED) {
       const error = new Error(
-        `Dish "${item.product_name || product?.name || '#' + productId}" is no longer on the menu or has been deleted.`
+        `Danie "${item.product_name || product?.name || '#' + productId}" nie znajduje się już w menu lub zostało usunięte.`
       );
       error.statusCode = 400;
       throw error;
@@ -55,7 +57,7 @@ class OrderService {
 
     if (product.is_available === PRODUCT_STATUS.UNAVAILABLE) {
       const error = new Error(
-        `Dish "${product.name}" is currently out of stock. Please choose another item.`
+        `Danie "${product.name}" jest obecnie niedostępne. Proszę wybrać inną pozycję.`
       );
       error.statusCode = 400;
       throw error;
@@ -89,19 +91,19 @@ class OrderService {
       `).get(modId);
 
       if (!mod || mod.is_deleted === DELETE_STATUS.DELETED || mod.group_is_deleted === DELETE_STATUS.DELETED) {
-        const error = new Error(`Option for "${product.name}" has been removed from the system.`);
+        const error = new Error(`Opcja dla dania "${product.name}" została usunięta z systemu.`);
         error.statusCode = 400;
         throw error;
       }
 
       if (!groupMap.has(mod.group_id)) {
-        const error = new Error(`Option "${mod.name}" does not belong to "${product.name}".`);
+        const error = new Error(`Opcja "${mod.name}" nie należy do dania "${product.name}".`);
         error.statusCode = 400;
         throw error;
       }
 
       if (mod.is_available === PRODUCT_OPTION_STATUS.UNAVAILABLE) {
-        const error = new Error(`Option "${mod.name}" for "${product.name}" is currently out of stock.`);
+        const error = new Error(`Opcja "${mod.name}" dla dania "${product.name}" jest obecnie niedostępna.`);
         error.statusCode = 400;
         throw error;
       }
@@ -118,7 +120,7 @@ class OrderService {
 
       if (minRequired > 0 && count < minRequired) {
         const error = new Error(
-          `Please select at least ${minRequired} option(s) for "${group.name}" in "${product.name}".`
+          `Proszę wybrać co najmniej ${minRequired} opcję/opcji w grupie "${group.name}" dla dania "${product.name}".`
         );
         error.statusCode = 400;
         throw error;
@@ -126,7 +128,7 @@ class OrderService {
 
       if (maxAllowed > 0 && count > maxAllowed) {
         const error = new Error(
-          `You can select at most ${maxAllowed} option(s) for "${group.name}" in "${product.name}".`
+          `Możesz wybrać maksymalnie ${maxAllowed} opcję/opcji w grupie "${group.name}" dla dania "${product.name}".`
         );
         error.statusCode = 400;
         throw error;
@@ -159,6 +161,7 @@ class OrderService {
       delivery_lat,
       delivery_long,
       delivery_method,
+      transport_type,
       note,
       payment_method,
       items,
@@ -167,6 +170,7 @@ class OrderService {
     } = payload;
 
     const method = delivery_method || payload.delivery_mode;
+    const selectedTransportType = transport_type || STUART_TRANSPORT_TYPE.BIKE;
 
     let subtotal = 0;
     const validatedItems = [];
@@ -180,6 +184,7 @@ class OrderService {
     // Tính Voucher giảm giá nếu hợp lệ, không hợp lệ hoặc rỗng thì lưu null
     let discount_amount = 0;
     let appliedVoucherCode = null;
+    let appliedVoucherId = null;
     const trimmedVoucher = voucher_code ? String(voucher_code).trim() : '';
 
     if (trimmedVoucher) {
@@ -187,9 +192,11 @@ class OrderService {
         const voucherResult = await voucherService.validateVoucher(trimmedVoucher, subtotal);
         discount_amount = voucherResult.discount_amount;
         appliedVoucherCode = voucherResult.code;
+        appliedVoucherId = voucherResult.voucher?.id || null;
       } catch {
         discount_amount = 0;
         appliedVoucherCode = null;
+        appliedVoucherId = null;
       }
     }
 
@@ -201,6 +208,7 @@ class OrderService {
         dropoffLat: delivery_lat,
         dropoffLong: delivery_long,
         phone: customer_phone.trim(),
+        transportType: selectedTransportType,
       });
       shipping_fee = Number(pricing.shipping_fee);
     }
@@ -212,6 +220,7 @@ class OrderService {
       customer_name: customer_name.trim(),
       customer_phone: customer_phone.trim(),
       delivery_method: method,
+      transport_type: method === DELIVERY_METHOD.PICKUP ? null : selectedTransportType,
       delivery_address: method === DELIVERY_METHOD.PICKUP ? '' : delivery_address.trim(),
       delivery_lat: method === DELIVERY_METHOD.PICKUP ? null : delivery_lat,
       delivery_long: method === DELIVERY_METHOD.PICKUP ? null : delivery_long,
@@ -227,6 +236,9 @@ class OrderService {
     };
 
     const newOrderId = orderRepository.createOrderWithItems(orderData, validatedItems);
+    if (appliedVoucherId) {
+      voucherRepository.incrementUsedCount(appliedVoucherId);
+    }
     const ngrokUrl = getNgrokUrl();
     const notifyUrl = process.env.PAYU_NOTIFY_URL?.trim() || (ngrokUrl ? `${ngrokUrl}/api/payu/webhook` : '');
     const continueUrl = process.env.PAYU_CONTINUE_URL?.trim() || `http://localhost:5173/payment/status?orderCode=${encodeURIComponent(order_code)}`;
@@ -244,7 +256,7 @@ class OrderService {
         unitPrice: String(Math.round(Number(item.unit_price) * 100)),
         quantity: String(item.quantity),
       })),
-      description: `Order ${order_code}`,
+      description: `Zamówienie ${order_code}`,
     };
 
     const payuRes = await payuService.createOrder(payUOrderData);
@@ -279,7 +291,7 @@ class OrderService {
   async getOrderById(orderId) {
     const order = orderRepository.getOrderByIdWithItems(orderId);
     if (!order) {
-      const error = new Error(`Order #${orderId} not found`);
+      const error = new Error(`Nie znaleziono zamówienia #${orderId}.`);
       error.statusCode = 404;
       throw error;
     }
@@ -289,7 +301,7 @@ class OrderService {
   async updateOrderStatus(orderId, nextStatus, note) {
     const order = orderRepository.getOrderByIdWithItems(orderId);
     if (!order) {
-      const error = new Error(`Order #${orderId} not found`);
+      const error = new Error(`Nie znaleziono zamówienia #${orderId}.`);
       error.statusCode = 404;
       throw error;
     }
@@ -298,7 +310,7 @@ class OrderService {
 
     // Terminal statuses cannot be changed
     if (currentStatus === ORDER_STATUS.COMPLETED || currentStatus === ORDER_STATUS.FAILED) {
-      const error = new Error(`Order #${orderId} is in "${currentStatus}" status and cannot be modified.`);
+      const error = new Error(`Zamówienie #${orderId} ma status "${currentStatus}" i nie może zostać zmodyfikowane.`);
       error.statusCode = 400;
       throw error;
     }
@@ -309,13 +321,13 @@ class OrderService {
 
     const allowed = ORDER_STATUS_TRANSITIONS[currentStatus] || [];
     if (!allowed.includes(nextStatus)) {
-      const error = new Error(`Cannot transition order status from "${currentStatus}" to "${nextStatus}".`);
+      const error = new Error(`Nie można zmienić statusu zamówienia z "${currentStatus}" na "${nextStatus}".`);
       error.statusCode = 400;
       throw error;
     }
 
     if (nextStatus === ORDER_STATUS.FAILED && (!note || String(note).trim().length < 3)) {
-      const error = new Error('Please provide a failure/cancellation reason (minimum 3 characters).');
+      const error = new Error('Proszę podać powód niepowodzenia/anulowania (minimum 3 znaki).');
       error.statusCode = 400;
       throw error;
     }
@@ -328,13 +340,13 @@ class OrderService {
   async updatePaymentStatus(orderId, paymentStatus) {
     const order = orderRepository.getOrderByIdWithItems(orderId);
     if (!order) {
-      const error = new Error(`Order #${orderId} not found`);
+      const error = new Error(`Nie znaleziono zamówienia #${orderId}.`);
       error.statusCode = 404;
       throw error;
     }
 
     if (!PAYMENT_STATUSES.includes(paymentStatus)) {
-      const error = new Error(`Invalid payment status: "${paymentStatus}".`);
+      const error = new Error(`Nieprawidłowy status płatności: "${paymentStatus}".`);
       error.statusCode = 400;
       throw error;
     }

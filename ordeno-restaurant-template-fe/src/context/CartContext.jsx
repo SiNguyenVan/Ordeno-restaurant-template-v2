@@ -97,8 +97,8 @@ export function CartProvider({ children }) {
         }));
         setAvailableVouchers(normalized);
       }
-    } catch (err) {
-      console.warn('Could not fetch active vouchers from backend:', err);
+    } catch {
+      // Ignore voucher fetch failure
     }
   }, []);
 
@@ -195,12 +195,6 @@ export function CartProvider({ children }) {
     return cart.reduce((total, item) => total + item.price * item.quantity, 0);
   }, [cart]);
 
-  // Hiện tại chưa cần apply setting fee vào tính toán tiền của cart
-  const effectiveDeliveryFee = 0;
-  const effectiveFreeShipThreshold = 0;
-  const initialDeliveryFee = 0;
-  const isFreeShipByThreshold = true;
-
   const { deliveryFee, discountAmount } = useMemo(() => {
     const fee = deliveryMode === 'delivery' && stuartShippingFee !== null
       ? Math.max(0, Number(stuartShippingFee) || 0)
@@ -208,9 +202,7 @@ export function CartProvider({ children }) {
     let discount = 0;
 
     if (activeVoucher) {
-      if (activeVoucher.code === 'FREESHIP') {
-        discount += 0;
-      } else if (activeVoucher.discountType === 'fixed') {
+      if (activeVoucher.discountType === 'fixed') {
         discount += activeVoucher.discountValue || 0;
       } else if (activeVoucher.discountType === 'percent') {
         const pctDiscount = (cartSubtotal * activeVoucher.discountPercent) / 100;
@@ -285,8 +277,8 @@ export function CartProvider({ children }) {
         }
       }
       return result;
-    } catch (err) {
-      console.warn('Could not recalculate cart from backend:', err);
+    } catch {
+      // Ignore recalculation failure
     } finally {
       setIsCalculating(false);
     }
@@ -345,19 +337,13 @@ export function CartProvider({ children }) {
     ? calculationResult.cart_subtotal
     : cartSubtotal;
 
-  const displayDeliveryFee = deliveryMode === 'delivery' && stuartShippingFee !== null
-    ? deliveryFee
-    : (calculationResult?.delivery_fee !== undefined ? calculationResult.delivery_fee : deliveryFee);
+  const displayDeliveryFee = deliveryFee;
 
   const displayDiscountAmount = calculationResult?.discount_amount !== undefined
     ? calculationResult.discount_amount
     : discountAmount;
 
   const displayTotal = Math.max(0, displaySubtotal + displayDeliveryFee - displayDiscountAmount);
-
-  const displayFreeShipThreshold = calculationResult?.free_ship_threshold !== undefined
-    ? calculationResult.free_ship_threshold
-    : effectiveFreeShipThreshold;
 
   const applyVoucher = async (voucherOrCode) => {
     const rawCode = typeof voucherOrCode === 'string' ? voucherOrCode : voucherOrCode?.code;
@@ -428,6 +414,7 @@ export function CartProvider({ children }) {
             delivery_address: customerData.address || deliveryAddress,
             delivery_lat: customerData.delivery_lat ?? deliveryCoords?.lat ?? null,
             delivery_long: customerData.delivery_long ?? deliveryCoords?.long ?? null,
+            transport_type: customerData.transport_type || customerData.transportType || 'bike',
           }),
       note: customerData.driverNote || '',
       payment_method: customerData.paymentMethodCode || 'PAYU',
@@ -491,8 +478,6 @@ export function CartProvider({ children }) {
         deliveryFee: displayDeliveryFee,
         discountAmount: displayDiscountAmount,
         cartTotal: displayTotal,
-        effectiveDeliveryFee,
-        effectiveFreeShipThreshold: displayFreeShipThreshold,
         activeVoucher,
         availableVouchers,
         refreshVouchers,

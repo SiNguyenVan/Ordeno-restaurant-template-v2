@@ -13,7 +13,7 @@ class CategoryService {
   async getCategoryById(id) {
     const category = categoryRepository.findById(id);
     if (!category) {
-      const error = new Error('Category not found.');
+      const error = new Error('Nie znaleziono kategorii.');
       error.statusCode = 404;
       throw error;
     }
@@ -41,7 +41,7 @@ class CategoryService {
   async updateCategory(id, data) {
     const existing = categoryRepository.findById(id);
     if (!existing) {
-      const error = new Error('Category to update not found.');
+      const error = new Error('Nie znaleziono kategorii do zaktualizowania.');
       error.statusCode = 404;
       throw error;
     }
@@ -69,7 +69,7 @@ class CategoryService {
   async toggleCategoryActive(id) {
     const updated = categoryRepository.toggleActive(id);
     if (!updated) {
-      const error = new Error('Category not found.');
+      const error = new Error('Nie znaleziono kategorii.');
       error.statusCode = 404;
       throw error;
     }
@@ -79,11 +79,11 @@ class CategoryService {
   async deleteCategory(id) {
     const result = categoryRepository.softDelete(id);
     if (result.changes === 0) {
-      const error = new Error('Category not found or already deleted.');
+      const error = new Error('Nie znaleziono kategorii lub została już usunięta.');
       error.statusCode = 404;
       throw error;
     }
-    return { success: true, message: 'Category deleted successfully.' };
+    return { success: true, message: 'Kategoria została pomyślnie usunięta.' };
   }
 }
 

@@ -50,9 +50,7 @@ export default function FoodDetailModal({ open, onClose, food }) {
           }
           setSelectedOptions(initial);
         })
-        .catch((err) => {
-          console.error('Lỗi khi tải chi tiết món ăn:', err);
-        })
+        .catch(() => {})
         .finally(() => {
           setLoadingDetail(false);
         });
@@ -150,10 +148,20 @@ export default function FoodDetailModal({ open, onClose, food }) {
       onClose={onClose}
       maxWidth="sm"
       fullWidth
-      PaperProps={{ sx: { borderRadius: 3, overflow: 'hidden', p: 0 } }}
+      PaperProps={{
+        sx: {
+          borderRadius: { xs: 2, sm: 3 },
+          overflow: 'hidden',
+          p: 0,
+          m: { xs: 1.5, sm: 4 },
+          maxHeight: { xs: 'calc(100vh - 24px)', sm: 'calc(100vh - 64px)' },
+          display: 'flex',
+          flexDirection: 'column',
+        },
+      }}
     >
       {/* Header Image */}
-      <Box sx={{ position: 'relative', height: 250 }}>
+      <Box sx={{ position: 'relative', height: { xs: 190, sm: 250 }, flexShrink: 0 }}>
         <img
           src={image}
           alt={food.name}
@@ -197,15 +205,15 @@ export default function FoodDetailModal({ open, onClose, food }) {
         )}
       </Box>
 
-      <DialogContent sx={{ p: 3, maxHeight: '60vh', overflowY: 'auto' }}>
+      <DialogContent sx={{ p: { xs: 2, sm: 3 }, flexGrow: 1, overflowY: 'auto' }}>
         {/* Title & Price */}
-        <Typography variant="h5" sx={{ fontWeight: 800, color: '#1F2226', mb: 1, lineHeight: 1.2 }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: '#1F2226', mb: 1, lineHeight: 1.2, fontSize: { xs: '1.25rem', sm: '1.5rem' } }}>
           {food.name}
         </Typography>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 1.5 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: { xs: 1, sm: 2 }, mb: 1.5 }}>
           <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
-            <Typography variant="h5" sx={{ fontWeight: 800, color: '#EE4D2D' }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: '#EE4D2D', fontSize: { xs: '1.25rem', sm: '1.5rem' } }}>
               {formatPrice(singleUnitPrice)}
             </Typography>
             {originalPrice && (
@@ -296,11 +304,12 @@ export default function FoodDetailModal({ open, onClose, food }) {
                       key={opt.id}
                       value={opt.id}
                       control={<Radio size="small" color="primary" />}
+                      sx={{ mr: 0, width: '100%', '& .MuiFormControlLabel-label': { width: '100%' } }}
                       label={
-                        <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center', gap: 1 }}>
                           <Typography variant="body2">{opt.name}</Typography>
                           {opt.price_modifier > 0 && (
-                            <Typography variant="body2" sx={{ fontWeight: 700, color: '#EE4D2D', ml: 3 }}>
+                            <Typography variant="body2" sx={{ fontWeight: 700, color: '#EE4D2D', ml: { xs: 1.5, sm: 3 }, flexShrink: 0 }}>
                               +{formatPrice(opt.price_modifier)}
                             </Typography>
                           )}
@@ -332,9 +341,24 @@ export default function FoodDetailModal({ open, onClose, food }) {
       </DialogContent>
 
       {/* Footer Actions */}
-      <Box sx={{ p: 2, borderTop: '1px solid #ECEEF1', bgcolor: '#FAFBFC', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Box
+        sx={{
+          position: 'sticky',
+          bottom: 0,
+          zIndex: 2,
+          flexShrink: 0,
+          p: { xs: 1.5, sm: 2 },
+          borderTop: '1px solid #ECEEF1',
+          bgcolor: '#FAFBFC',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: { xs: 1.2, sm: 2 },
+          flexWrap: { xs: 'wrap', sm: 'nowrap' },
+        }}
+      >
         {/* Quantity Stepper */}
-        <Box sx={{ display: 'flex', alignItems: 'center', border: '1px solid #D1D5DB', borderRadius: 2, bgcolor: '#FFF' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', border: '1px solid #D1D5DB', borderRadius: 2, bgcolor: '#FFF', flexShrink: 0 }}>
           <IconButton
             size="small"
             onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -361,10 +385,11 @@ export default function FoodDetailModal({ open, onClose, food }) {
           onClick={handleAddToCart}
           startIcon={added ? <Check size={18} /> : <ShoppingBag size={18} />}
           sx={{
-            px: 3,
-            py: 1.2,
+            flexGrow: { xs: 1, sm: 0 },
+            px: { xs: 2, sm: 3 },
+            py: { xs: 1.1, sm: 1.2 },
             fontWeight: 800,
-            fontSize: '0.95rem',
+            fontSize: { xs: '0.85rem', sm: '0.95rem' },
             bgcolor: added ? '#00B14F' : '#EE4D2D',
             '&:hover': { bgcolor: added ? '#00B14F' : '#D73211' },
           }}

@@ -26,7 +26,7 @@ export default function PromotionsPage() {
           setVouchersList(
             data.map((v) => ({
               ...v,
-              badge: v.discount_type === 'PERCENT' ? `-${v.discount_value}%` : `-${Math.round(v.discount_value / 1000)}K`,
+              badge: v.discount_type === 'PERCENT' ? `-${v.discount_value}%` : `-${v.discount_value} PLN`,
               expiry: 'Ważny do: 31.12',
             }))
           );
@@ -81,20 +81,21 @@ export default function PromotionsPage() {
         ) : (
           <Grid container spacing={3}>
             {displayVouchers.map((v) => (
-            <Grid size={{ xs: 12, sm: 6, md: 6 }} key={v.code}>
+            <Grid size={{ xs: 12, md: 6 }} key={v.code}>
               <Paper
                 elevation={0}
                 sx={{
-                  p: 3,
+                  p: { xs: 2, sm: 3 },
                   borderRadius: 3,
                   bgcolor: '#FFF',
                   border: '1.5px solid #ECEEF1',
                   borderLeft: '6px solid #EE4D2D',
                   display: 'flex',
-                  flexDirection: { xs: 'column', sm: 'row' },
+                  flexDirection: { xs: 'column', lg: 'row' },
                   justifyContent: 'space-between',
-                  alignItems: { xs: 'flex-start', sm: 'center' },
+                  alignItems: { xs: 'stretch', lg: 'center' },
                   gap: 2,
+                  height: '100%',
                   boxShadow: '0 2px 10px rgba(0,0,0,0.04)',
                   transition: 'all 0.2s',
                   '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' },
@@ -142,7 +143,8 @@ export default function PromotionsPage() {
                     fontWeight: 800,
                     bgcolor: '#EE4D2D',
                     flexShrink: 0,
-                    alignSelf: { xs: 'stretch', sm: 'center' },
+                    alignSelf: { xs: 'stretch', lg: 'center' },
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   Zastosuj teraz

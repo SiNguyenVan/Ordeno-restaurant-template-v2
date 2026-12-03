@@ -37,6 +37,8 @@ import {
   CircularProgress,
   Snackbar,
   Alert,
+  useTheme,
+  useMediaQuery,
 } from '@mui/material';
 import {
   Search,
@@ -63,6 +65,9 @@ import {
 } from '../../services/productService';
 
 export default function MenuManagement({ onShowToast }) {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   // View mode
   const [viewMode, setViewMode] = useState('table'); // 'table' | 'grid'
 
@@ -124,8 +129,8 @@ export default function MenuManagement({ onShowToast }) {
         if (Array.isArray(cats)) {
           setCategoriesList(cats);
         }
-      } catch (err) {
-        console.error('Error fetching categories:', err);
+      } catch {
+        // handled silently
       }
     };
     fetchCats();
@@ -162,8 +167,7 @@ export default function MenuManagement({ onShowToast }) {
           setPagination(res.pagination);
         }
       }
-    } catch (err) {
-      console.error('Error fetching products:', err);
+    } catch {
       showToastMsg('Nie udało się załadować produktów z serwera', 'error');
     } finally {
       setLoading(false);
@@ -315,7 +319,7 @@ export default function MenuManagement({ onShowToast }) {
           </Typography>
         </Box>
 
-        <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center' }}>
+        <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center', flexWrap: 'wrap', width: { xs: '100%', sm: 'auto' }, justifyContent: { xs: 'flex-end', sm: 'flex-start' } }}>
           <IconButton
             onClick={fetchProducts}
             disabled={loading}
@@ -374,7 +378,7 @@ export default function MenuManagement({ onShowToast }) {
             placeholder="Szukaj po nazwie lub opisie dania..."
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            sx={{ minWidth: 260, flexGrow: { xs: 1, md: 0 } }}
+            sx={{ minWidth: { xs: '100%', sm: 240 }, flexGrow: { xs: 1, md: 0 } }}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
@@ -395,7 +399,7 @@ export default function MenuManagement({ onShowToast }) {
             size="small"
             value={selectedCategory}
             onChange={(e) => handleCategoryFilterChange(e.target.value)}
-            sx={{ minWidth: 180, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
+            sx={{ minWidth: { xs: 0, sm: 180 }, flex: { xs: '1 1 140px', sm: '0 0 auto' }, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
             <MenuItem value="ALL">Wszystkie kategorie ({categoriesList.length})</MenuItem>
             {categoriesList.map((c) => (
@@ -409,7 +413,7 @@ export default function MenuManagement({ onShowToast }) {
             size="small"
             value={availabilityFilter}
             onChange={(e) => handleAvailabilityFilterChange(e.target.value)}
-            sx={{ minWidth: 160, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
+            sx={{ minWidth: { xs: 0, sm: 160 }, flex: { xs: '1 1 140px', sm: '0 0 auto' }, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
             <MenuItem value="ALL">Wszystkie statusy</MenuItem>
             <MenuItem value="AVAILABLE">Dostępne</MenuItem>
@@ -423,7 +427,7 @@ export default function MenuManagement({ onShowToast }) {
               setSortBy(e.target.value);
               setPage(1);
             }}
-            sx={{ minWidth: 150, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
+            sx={{ minWidth: { xs: 0, sm: 150 }, flex: { xs: '1 1 140px', sm: '0 0 auto' }, bgcolor: '#F9FAFB', fontWeight: 600, fontSize: '0.85rem' }}
           >
             <MenuItem value="newest">Najnowsze</MenuItem>
             <MenuItem value="price-asc">Cena: od najniższej</MenuItem>
@@ -514,8 +518,8 @@ export default function MenuManagement({ onShowToast }) {
             overflow: 'hidden',
           }}
         >
-          <TableContainer>
-            <Table>
+          <TableContainer sx={{ overflowX: 'auto' }}>
+            <Table sx={{ minWidth: 820 }}>
               <TableHead sx={{ bgcolor: '#F9FAFB' }}>
                 <TableRow>
                   <TableCell sx={{ fontWeight: 800, color: '#6C757D', py: 1.8 }}>Danie</TableCell>
@@ -856,7 +860,7 @@ export default function MenuManagement({ onShowToast }) {
             z <strong style={{ color: '#1F2226' }}>{pagination.total}</strong> dań
           </Typography>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
             <Select
               size="small"
               value={limit}
@@ -877,15 +881,17 @@ export default function MenuManagement({ onShowToast }) {
               onChange={(_, p) => setPage(p)}
               color="primary"
               shape="rounded"
-              showFirstButton
-              showLastButton
+              size={isMobile ? 'small' : 'medium'}
+              siblingCount={isMobile ? 0 : 1}
+              showFirstButton={!isMobile}
+              showLastButton={!isMobile}
             />
           </Box>
         </Paper>
       )}
 
       {/* Add / Edit Dish Modal (React Hook Form + Zod Resolver) */}
-      <Dialog open={modalOpen} onClose={() => setModalOpen(false)} maxWidth="sm" fullWidth>
+      <Dialog open={modalOpen} onClose={() => setModalOpen(false)} maxWidth="sm" fullWidth fullScreen={isMobile}>
         <Box component="form" onSubmit={handleSubmit(onSubmitProduct)}>
           <DialogTitle sx={{ fontWeight: 800 }}>
             {editingProduct ? 'Edytuj danie i cenę' : 'Dodaj nowe danie do menu'}
@@ -903,7 +909,7 @@ export default function MenuManagement({ onShowToast }) {
             />
 
             {/* Category & Prep Time */}
-            <Box sx={{ display: 'flex', gap: 2 }}>
+            <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 2 }}>
               <TextField
                 select
                 fullWidth
@@ -933,7 +939,7 @@ export default function MenuManagement({ onShowToast }) {
             </Box>
 
             {/* Price & Original Price */}
-            <Box sx={{ display: 'flex', gap: 2 }}>
+            <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 2 }}>
               <TextField
                 required
                 fullWidth
@@ -980,9 +986,9 @@ export default function MenuManagement({ onShowToast }) {
                 <Avatar
                   src={previewImageUrl}
                   variant="rounded"
-                  sx={{ width: 56, height: 56 }}
+                  sx={{ width: 56, height: 56, flexShrink: 0 }}
                 />
-                <Box>
+                <Box sx={{ minWidth: 0 }}>
                   <Typography variant="caption" sx={{ fontWeight: 700, color: '#334155' }}>
                     Podgląd zdjęcia
                   </Typography>
@@ -1010,7 +1016,7 @@ export default function MenuManagement({ onShowToast }) {
             />
 
             {/* Switches Options */}
-            <Box sx={{ display: 'flex', gap: 3, pt: 1, flexWrap: 'wrap' }}>
+            <Box sx={{ display: 'flex', gap: { xs: 1, sm: 3 }, pt: 1, flexWrap: 'wrap' }}>
               <Controller
                 name="is_combo"
                 control={control}

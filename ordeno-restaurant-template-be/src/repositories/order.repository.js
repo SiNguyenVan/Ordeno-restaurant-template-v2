@@ -1,5 +1,5 @@
 const db = require('../config/db');
-const { DELIVERY_METHOD, FILTER_ALL } = require('../constants/enums');
+const { DELIVERY_METHOD, STUART_TRANSPORT_TYPE, FILTER_ALL } = require('../constants/enums');
 
 class OrderRepository {
   findById(orderId) {
@@ -46,17 +46,18 @@ class OrderRepository {
     const transaction = db.transaction(() => {
       const orderInsert = db.prepare(`
         INSERT INTO orders (
-          order_code, customer_name, customer_phone, delivery_method, delivery_address,
+          order_code, customer_name, customer_phone, delivery_method, transport_type, delivery_address,
           delivery_lat, delivery_long,
           note, payment_method, payment_status, order_status,
           subtotal, shipping_fee, discount_amount, total_amount,
           voucher_code, payu_order_id, is_deleted
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
       `).run(
         orderData.order_code,
         orderData.customer_name,
         orderData.customer_phone,
         orderData.delivery_method || DELIVERY_METHOD.DELIVERY,
+        orderData.transport_type || STUART_TRANSPORT_TYPE.BIKE,
         orderData.delivery_address ?? '',
         orderData.delivery_lat ?? null,
         orderData.delivery_long ?? null,

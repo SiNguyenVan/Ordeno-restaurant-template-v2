@@ -5,30 +5,30 @@ const { z } = require('zod');
  */
 const createSingleSettingSchema = z.object({
   key: z
-    .string({ required_error: 'Setting key is required' })
+    .string({ required_error: 'Klucz ustawienia jest wymagany' })
     .trim()
-    .min(2, 'Setting key must be at least 2 characters')
-    .max(100, 'Setting key cannot exceed 100 characters')
+    .min(2, 'Klucz ustawienia musi mieć co najmniej 2 znaki')
+    .max(100, 'Klucz ustawienia nie może przekraczać 100 znaków')
     .regex(
       /^[a-z0-9_.-]+$/,
-      'Setting key can only contain lowercase letters, numbers, underscores (_), dashes (-), and dots (.)'
+      'Klucz ustawienia może zawierać wyłącznie małe litery, cyfry, podkreślenia (_), myślniki (-) i kropki (.)'
     ),
 
   value: z
-    .any({ required_error: 'Setting value is required' })
+    .any({ required_error: 'Wartość ustawienia jest wymagana' })
     .transform((val) => (val === null || val === undefined ? '' : String(val).trim()))
-    .refine((val) => val.length > 0, 'Setting value cannot be empty'),
+    .refine((val) => val.length > 0, 'Wartość ustawienia nie może być pusta'),
 
   group_name: z
     .string()
     .trim()
-    .max(50, 'Group name cannot exceed 50 characters')
+    .max(50, 'Nazwa grupy nie może przekraczać 50 znaków')
     .default('general'),
 
   description: z
     .string()
     .trim()
-    .max(500, 'Description cannot exceed 500 characters')
+    .max(500, 'Opis nie może przekraczać 500 znaków')
     .optional()
     .nullable(),
 });
@@ -38,20 +38,20 @@ const createSingleSettingSchema = z.object({
  */
 const updateSingleSettingSchema = z.object({
   value: z
-    .any({ required_error: 'Setting value is required' })
+    .any({ required_error: 'Wartość ustawienia jest wymagana' })
     .transform((val) => (val === null || val === undefined ? '' : String(val).trim()))
-    .refine((val) => val.length > 0, 'Setting value cannot be empty'),
+    .refine((val) => val.length > 0, 'Wartość ustawienia nie może być pusta'),
 
   group_name: z
     .string()
     .trim()
-    .max(50, 'Group name cannot exceed 50 characters')
+    .max(50, 'Nazwa grupy nie może przekraczać 50 znaków')
     .optional(),
 
   description: z
     .string()
     .trim()
-    .max(500, 'Description cannot exceed 500 characters')
+    .max(500, 'Opis nie może przekraczać 500 znaków')
     .optional()
     .nullable(),
 });
@@ -61,33 +61,33 @@ const updateSingleSettingSchema = z.object({
  */
 const updateSettingsSchema = z.object({
   restaurant_name: z
-    .string({ required_error: 'Restaurant name is required' })
+    .string({ required_error: 'Nazwa restauracji jest wymagana' })
     .trim()
-    .min(2, 'Restaurant name must be at least 2 characters')
-    .max(100, 'Restaurant name cannot exceed 100 characters')
+    .min(2, 'Nazwa restauracji musi mieć co najmniej 2 znaki')
+    .max(100, 'Nazwa restauracji nie może przekraczać 100 znaków')
     .optional(),
 
-  slogan: z.string().trim().max(255, 'Slogan cannot exceed 255 characters').optional().nullable(),
+  slogan: z.string().trim().max(255, 'Slogan nie może przekraczać 255 znaków').optional().nullable(),
 
   hotline: z
     .string()
     .trim()
-    .min(6, 'Hotline must have at least 6 digits')
-    .max(20, 'Hotline cannot exceed 20 characters')
+    .min(6, 'Numer infolinii musi mieć co najmniej 6 cyfr')
+    .max(20, 'Numer infolinii nie może przekraczać 20 znaków')
     .optional(),
 
   email: z
     .string()
     .trim()
-    .email('Email is invalid')
+    .email('Adres e-mail jest nieprawidłowy')
     .optional(),
 
-  address: z.string().trim().max(300, 'Address cannot exceed 300 characters').optional(),
+  address: z.string().trim().max(300, 'Adres nie może przekraczać 300 znaków').optional(),
 
   restaurant_address: z
     .string()
     .trim()
-    .max(500, 'Restaurant coordinates JSON cannot exceed 500 characters')
+    .max(500, 'JSON ze współrzędnymi restauracji nie może przekraczać 500 znaków')
     .refine((val) => {
       if (!val) return true;
       try {
@@ -101,42 +101,27 @@ const updateSettingsSchema = z.object({
       } catch {
         return false;
       }
-    }, 'restaurant_address must be a valid JSON string with numeric lat and long')
+    }, 'Pole restaurant_address musi być poprawnym ciągiem JSON z liczbowymi wartościami lat i long')
     .optional()
     .nullable(),
-
-  default_delivery_fee: z.coerce
-    .number({ invalid_type_error: 'Delivery fee must be a number' })
-    .int('Delivery fee must be an integer')
-    .min(0, 'Delivery fee cannot be negative')
-    .optional(),
-
-  free_ship_threshold: z.coerce
-    .number({ invalid_type_error: 'Free shipping threshold must be a number' })
-    .int('Free shipping threshold must be an integer')
-    .min(0, 'Free shipping threshold cannot be negative')
-    .optional(),
 
   estimated_time: z.string().trim().max(50).optional(),
 
   opening_time: z
     .string()
     .trim()
-    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Opening time must be in HH:mm format')
+    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Godzina otwarcia musi być w formacie HH:mm')
     .optional(),
 
   closing_time: z
     .string()
     .trim()
-    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Closing time must be in HH:mm format')
+    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Godzina zamknięcia musi być w formacie HH:mm')
     .optional(),
 
   operating_hours: z.string().trim().max(100).optional(),
 
   is_open: z.coerce.boolean().optional(),
-  auto_accept_orders: z.coerce.boolean().optional(),
-  kitchen_rush_mode: z.coerce.boolean().optional(),
-  sound_notifications: z.coerce.boolean().optional(),
 });
 
 module.exports = {

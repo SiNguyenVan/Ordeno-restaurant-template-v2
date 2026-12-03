@@ -35,9 +35,9 @@ function AppContent() {
   const isAdmin = location.pathname.startsWith('/admin');
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', width: '100%', overflowX: 'hidden' }}>
       {!isAdmin && <Navbar />}
-      <Box component="main" sx={{ flexGrow: 1 }}>
+      <Box component="main" sx={{ flexGrow: 1, minWidth: 0, width: '100%' }}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/thuc-don" element={<MenuPage />} />

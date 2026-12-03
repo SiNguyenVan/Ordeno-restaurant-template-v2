@@ -19,7 +19,7 @@ class SettingController {
     } catch (error) {
       res.status(500).json({
         success: false,
-        message: error.message || 'Error fetching general settings',
+        message: error.message || 'Błąd podczas pobierania ustawień ogólnych',
       });
     }
   }
@@ -40,7 +40,7 @@ class SettingController {
     } catch (error) {
       res.status(500).json({
         success: false,
-        message: error.message || 'Error fetching public settings',
+        message: error.message || 'Błąd podczas pobierania ustawień publicznych',
       });
     }
   }
@@ -58,7 +58,7 @@ class SettingController {
     } catch (error) {
       res.status(500).json({
         success: false,
-        message: error.message || 'Error fetching admin settings',
+        message: error.message || 'Błąd podczas pobierania ustawień administratora',
       });
     }
   }
@@ -76,7 +76,7 @@ class SettingController {
     } catch (error) {
       res.status(500).json({
         success: false,
-        message: error.message || 'Error fetching setting rows',
+        message: error.message || 'Błąd podczas pobierania listy ustawień',
       });
     }
   }
@@ -92,7 +92,7 @@ class SettingController {
         const errorMessages = issues.map((e) => `${e.path.join('.')}: ${e.message}`).join(', ');
         return res.status(400).json({
           success: false,
-          message: errorMessages || 'Invalid setting data',
+          message: errorMessages || 'Nieprawidłowe dane ustawienia',
           errors: issues,
         });
       }
@@ -100,13 +100,13 @@ class SettingController {
       const created = await settingService.createSetting(validation.data);
       res.status(201).json({
         success: true,
-        message: 'Setting created successfully',
+        message: 'Ustawienie zostało utworzone pomyślnie',
         data: created,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Error creating setting',
+        message: error.message || 'Błąd podczas tworzenia ustawienia',
       });
     }
   }
@@ -120,7 +120,7 @@ class SettingController {
       if (isNaN(id)) {
         return res.status(400).json({
           success: false,
-          message: 'Invalid setting ID',
+          message: 'Nieprawidłowe ID ustawienia',
         });
       }
 
@@ -130,7 +130,7 @@ class SettingController {
         const errorMessages = issues.map((e) => `${e.path.join('.')}: ${e.message}`).join(', ');
         return res.status(400).json({
           success: false,
-          message: errorMessages || 'Invalid setting data',
+          message: errorMessages || 'Nieprawidłowe dane ustawienia',
           errors: issues,
         });
       }
@@ -138,13 +138,13 @@ class SettingController {
       const updated = await settingService.updateSingleSetting(id, validation.data);
       res.json({
         success: true,
-        message: 'Setting updated successfully',
+        message: 'Ustawienie zostało zaktualizowane pomyślnie',
         data: updated,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Error updating setting',
+        message: error.message || 'Błąd podczas aktualizacji ustawienia',
       });
     }
   }
@@ -158,19 +158,19 @@ class SettingController {
       if (isNaN(id)) {
         return res.status(400).json({
           success: false,
-          message: 'Invalid setting ID',
+          message: 'Nieprawidłowe ID ustawienia',
         });
       }
 
       await settingService.deleteSetting(id);
       res.json({
         success: true,
-        message: 'Setting deleted successfully',
+        message: 'Ustawienie zostało usunięte pomyślnie',
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Error deleting setting',
+        message: error.message || 'Błąd podczas usuwania ustawienia',
       });
     }
   }
@@ -186,7 +186,7 @@ class SettingController {
         const errorMessages = issues.map((e) => `${e.path.join('.')}: ${e.message}`).join(', ');
         return res.status(400).json({
           success: false,
-          message: errorMessages || 'Invalid data',
+          message: errorMessages || 'Nieprawidłowe dane',
           errors: issues,
         });
       }
@@ -194,13 +194,13 @@ class SettingController {
       const updated = await settingService.updateSettings(validation.data);
       res.json({
         success: true,
-        message: 'Settings updated successfully',
+        message: 'Ustawienia zostały zaktualizowane pomyślnie',
         data: updated,
       });
     } catch (error) {
       res.status(500).json({
         success: false,
-        message: error.message || 'Error updating settings',
+        message: error.message || 'Błąd podczas aktualizacji ustawień',
       });
     }
   }

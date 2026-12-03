@@ -1,8 +1,20 @@
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET;
-const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN;
+const JWT_SECRET = process.env.JWT_SECRET || 'ordeno_luxury_secret_jwt_key_2026';
+
+// Chuỗi số thuần như "86400" trong env sẽ bị jsonwebtoken hiểu nhầm là 86400ms (~86 giây).
+// Chuyển sang Number(86400) để jsonwebtoken hiểu đúng là 86400 giây (24 giờ).
+function parseExpiresIn(rawValue) {
+  if (!rawValue) return '24h';
+  const trimmed = String(rawValue).trim();
+  if (/^\d+$/.test(trimmed)) {
+    return Number(trimmed);
+  }
+  return trimmed;
+}
+
+const JWT_EXPIRES_IN = parseExpiresIn(process.env.JWT_EXPIRES_IN);
 
 /**
  * Hash a plain password using PBKDF2 with a random salt

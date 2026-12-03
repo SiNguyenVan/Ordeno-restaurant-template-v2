@@ -37,7 +37,6 @@ export default function CartDrawer() {
     cartSubtotal,
     deliveryFee,
     cartTotal,
-    effectiveFreeShipThreshold,
     isCartOpen,
     setIsCartOpen,
     deliveryAddress,
@@ -56,10 +55,6 @@ export default function CartDrawer() {
     navigate('/checkout');
   };
 
-  const freeShipThreshold = effectiveFreeShipThreshold;
-  const progressPercent = Math.min(100, Math.round((cartSubtotal / freeShipThreshold) * 100));
-  const remainingForFreeShip = Math.max(0, freeShipThreshold - cartSubtotal);
-
   return (
     <Drawer
       anchor="right"
@@ -67,7 +62,8 @@ export default function CartDrawer() {
       onClose={() => setIsCartOpen(false)}
       PaperProps={{
         sx: {
-          width: { xs: '100%', sm: 440 },
+          width: { xs: '100vw', sm: 420 },
+          maxWidth: '100vw',
           display: 'flex',
           flexDirection: 'column',
           bgcolor: '#FFFFFF',
@@ -101,7 +97,7 @@ export default function CartDrawer() {
       {/* Delivery Mode & Address Info */}
       <Box sx={{ p: 2, bgcolor: '#FFF5F2', borderBottom: '1px solid #FFE0D6' }}>
         {/* Delivery / Pickup switch */}
-        <Box sx={{ display: 'flex', bgcolor: '#FFE5DC', p: 0.5, borderRadius: 2, mb: 1.5 }}>
+        <Box sx={{ display: 'flex', bgcolor: '#FFE5DC', p: 0.5, borderRadius: 2, mb: 1.5, gap: 0.5 }}>
           <Button
             size="small"
             fullWidth
@@ -110,12 +106,14 @@ export default function CartDrawer() {
               bgcolor: deliveryMode === 'delivery' ? '#EE4D2D' : 'transparent',
               color: deliveryMode === 'delivery' ? '#FFF' : '#6C757D',
               fontWeight: 700,
-              fontSize: '0.8rem',
+              fontSize: { xs: '0.72rem', sm: '0.8rem' },
+              lineHeight: 1.25,
+              px: { xs: 0.75, sm: 1 },
               py: 0.6,
               '&:hover': { bgcolor: deliveryMode === 'delivery' ? '#D73211' : 'transparent' },
             }}
           >
-            <Bike size={15} style={{ marginRight: 6 }} /> Dostawa pod drzwi{settings?.estimated_time ? ` (${settings.estimated_time})` : ''}
+            <Bike size={15} style={{ marginRight: 4, flexShrink: 0 }} /> Dostawa pod drzwi{settings?.estimated_time ? ` (${settings.estimated_time})` : ''}
           </Button>
           <Button
             size="small"
@@ -125,7 +123,9 @@ export default function CartDrawer() {
               bgcolor: deliveryMode === 'pickup' ? '#EE4D2D' : 'transparent',
               color: deliveryMode === 'pickup' ? '#FFF' : '#6C757D',
               fontWeight: 700,
-              fontSize: '0.8rem',
+              fontSize: { xs: '0.72rem', sm: '0.8rem' },
+              lineHeight: 1.25,
+              px: { xs: 0.75, sm: 1 },
               py: 0.6,
               '&:hover': { bgcolor: deliveryMode === 'pickup' ? '#D73211' : 'transparent' },
             }}
@@ -166,37 +166,6 @@ export default function CartDrawer() {
           </Box>
         )}
       </Box>
-
-      {/* Free ship progress bar */}
-      {deliveryMode === 'delivery' && freeShipThreshold > 0 && (
-        <Box sx={{ px: 2, py: 1.5, bgcolor: '#FAFBFC', borderBottom: '1px solid #ECEEF1' }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.8 }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-              <Sparkles size={14} color={progressPercent >= 100 ? '#00B14F' : '#EE4D2D'} />
-              <Typography variant="caption" sx={{ fontWeight: 700, color: progressPercent >= 100 ? '#00B14F' : '#EE4D2D' }}>
-                {progressPercent >= 100
-                  ? 'Odblokowano darmową dostawę (0 PLN)!'
-                  : `Dodaj jeszcze ${formatPrice(remainingForFreeShip)}, aby otrzymać darmową dostawę`}
-              </Typography>
-            </Box>
-            <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary' }}>
-              {progressPercent}%
-            </Typography>
-          </Box>
-          <LinearProgress
-            variant="determinate"
-            value={progressPercent}
-            sx={{
-              height: 6,
-              borderRadius: 3,
-              bgcolor: '#ECEEF1',
-              '& .MuiLinearProgress-bar': {
-                bgcolor: progressPercent >= 100 ? '#00B14F' : '#EE4D2D',
-              },
-            }}
-          />
-        </Box>
-      )}
 
       {/* Cart Items List */}
       <Box sx={{ flexGrow: 1, overflowY: 'auto', p: 2 }}>
@@ -243,7 +212,7 @@ export default function CartDrawer() {
                     component="img"
                     src={item.image || item.image_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&auto=format&fit=crop&q=80'}
                     alt={item.name || `Produkt #${item.id}`}
-                    sx={{ width: 68, height: 68, borderRadius: 2, objectFit: 'cover', flexShrink: 0 }}
+                    sx={{ width: { xs: 56, sm: 68 }, height: { xs: 56, sm: 68 }, borderRadius: 2, objectFit: 'cover', flexShrink: 0 }}
                   />
 
                   {/* Info */}
@@ -425,8 +394,8 @@ export default function CartDrawer() {
             onClick={handleProceedCheckout}
             endIcon={<ArrowRight size={20} />}
             sx={{
-              py: 1.4,
-              fontSize: '1.05rem',
+              py: { xs: 1.2, sm: 1.4 },
+              fontSize: { xs: '0.92rem', sm: '1.05rem' },
               fontWeight: 800,
               bgcolor: '#EE4D2D',
               boxShadow: '0 4px 16px rgba(238, 77, 45, 0.4)',

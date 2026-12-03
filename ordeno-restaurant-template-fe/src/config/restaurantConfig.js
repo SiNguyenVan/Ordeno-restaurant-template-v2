@@ -8,8 +8,6 @@ export const restaurantConfig = {
   slogan: 'Zamawiaj szybko — dostawa pod Twoje drzwi w 20 minut',
   hotline: '+48 22 686 80 00',
   email: 'kontakt@ordenofood.pl',
-  defaultDeliveryFee: 0,
-  freeShipThreshold: 54,
   defaultAddress: 'ul. Marszałkowska 142, 00-061 Warszawa, Polska',
   address: 'ul. Marszałkowska 142, 00-061 Warszawa, Polska',
   estimatedTime: '20 - 30 min',

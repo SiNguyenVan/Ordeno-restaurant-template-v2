@@ -8,7 +8,7 @@ class StoreService {
   async getStoreById(id) {
     const store = storeRepository.findById(id);
     if (!store) {
-      const error = new Error('Store not found.');
+      const error = new Error('Nie znaleziono lokalu.');
       error.statusCode = 404;
       throw error;
     }

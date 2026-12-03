@@ -137,7 +137,7 @@ export default function PaymentStatusPage() {
             label="Płatność zakończona sukcesem"
             sx={{ bgcolor: '#E6F9EE', color: '#00B14F', fontWeight: 800, mb: 1.5 }}
           />
-          <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1 }}>
+          <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1, fontSize: { xs: '1.45rem', sm: '2.125rem' } }}>
             Dziękujemy za zamówienie!
           </Typography>
           {paymentData?.message && (
@@ -150,7 +150,7 @@ export default function PaymentStatusPage() {
             <Box
               sx={{
                 textAlign: 'left',
-                p: 2.5,
+                p: { xs: 2, sm: 2.5 },
                 mb: 3,
                 borderRadius: 2.5,
                 bgcolor: '#F0FDF4',
@@ -180,7 +180,7 @@ export default function PaymentStatusPage() {
             <Box
               sx={{
                 textAlign: 'left',
-                p: 2.5,
+                p: { xs: 2, sm: 2.5 },
                 mb: 3,
                 borderRadius: 2.5,
                 bgcolor: '#FFF5F2',
@@ -241,7 +241,7 @@ export default function PaymentStatusPage() {
                   size="small"
                   variant="outlined"
                   endIcon={<ExternalLink size={14} />}
-                  sx={{ mt: 1.5, textTransform: 'none', fontWeight: 700 }}
+                  sx={{ mt: 1.5, textTransform: 'none', fontWeight: 700, width: { xs: '100%', sm: 'auto' } }}
                 >
                   Otwórz mapę śledzenia na żywo
                 </Button>
@@ -275,7 +275,7 @@ export default function PaymentStatusPage() {
             label="Płatność nie powiodła się"
             sx={{ bgcolor: '#FEE2E2', color: '#DC2626', fontWeight: 800, mb: 1.5 }}
           />
-          <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1 }}>
+          <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1, fontSize: { xs: '1.45rem', sm: '2.125rem' } }}>
             Płatność nie została sfinalizowana
           </Typography>
           {paymentData?.message && (
@@ -306,7 +306,7 @@ export default function PaymentStatusPage() {
           >
             <XCircle size={42} />
           </Box>
-          <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1 }}>
+          <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1, fontSize: { xs: '1.45rem', sm: '2.125rem' } }}>
             Nie znaleziono zamówienia
           </Typography>
           <Typography variant="body1" sx={{ color: 'text.secondary', mb: 3 }}>
@@ -321,7 +321,7 @@ export default function PaymentStatusPage() {
         <Box sx={{ mb: 2.5, display: 'flex', justifyContent: 'center' }}>
           <CircularProgress size={64} thickness={4} sx={{ color: '#EE4D2D' }} />
         </Box>
-        <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1 }}>
+        <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', mb: 1, fontSize: { xs: '1.45rem', sm: '2.125rem' } }}>
           Weryfikacja płatności...
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', mb: 3 }}>
@@ -332,12 +332,12 @@ export default function PaymentStatusPage() {
   };
 
   return (
-    <Box sx={{ bgcolor: '#F5F6F8', minHeight: '75vh', py: 8 }}>
+    <Box sx={{ bgcolor: '#F5F6F8', minHeight: '75vh', py: { xs: 4, sm: 8 } }}>
       <Container maxWidth="sm">
         <Paper
           elevation={0}
           sx={{
-            p: { xs: 3, sm: 5 },
+            p: { xs: 2.5, sm: 5 },
             borderRadius: 4,
             bgcolor: '#FFF',
             border: '1px solid #ECEEF1',
@@ -356,16 +356,16 @@ export default function PaymentStatusPage() {
             <>
               <Divider sx={{ my: 2.5 }} />
               <Stack spacing={1.25} sx={{ textAlign: 'left', mb: 3 }}>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
                   <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                     Numer zamówienia
                   </Typography>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#1F2226' }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#1F2226', wordBreak: 'break-all', textAlign: 'right' }}>
                     {paymentData?.order_code}
                   </Typography>
                 </Box>
 
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
                   <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                     Sposób dostawy
                   </Typography>
@@ -375,18 +375,18 @@ export default function PaymentStatusPage() {
                 </Box>
 
                 {paymentData?.payu_order_id && (
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                       ID transakcji PayU
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 700, color: '#1F2226' }}>
+                    <Typography variant="body2" sx={{ fontWeight: 700, color: '#1F2226', wordBreak: 'break-all', textAlign: 'right' }}>
                       {paymentData.payu_order_id}
                     </Typography>
                   </Box>
                 )}
 
                 {typeof paymentData?.total_amount === 'number' && (
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                       Kwota łączna
                     </Typography>
@@ -410,6 +410,7 @@ export default function PaymentStatusPage() {
                 fontWeight: 800,
                 px: 3,
                 py: 1.2,
+                width: { xs: '100%', sm: 'auto' },
                 '&:hover': { bgcolor: '#D73211' },
               }}
             >
@@ -420,7 +421,7 @@ export default function PaymentStatusPage() {
               to="/"
               variant="outlined"
               startIcon={<Home size={18} />}
-              sx={{ fontWeight: 700, px: 3, py: 1.2, borderColor: '#D1D5DB', color: '#1F2226' }}
+              sx={{ fontWeight: 700, px: 3, py: 1.2, borderColor: '#D1D5DB', color: '#1F2226', width: { xs: '100%', sm: 'auto' } }}
             >
               Powrót na stronę główną
             </Button>

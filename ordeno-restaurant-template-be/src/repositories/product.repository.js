@@ -320,7 +320,7 @@ class ProductRepository {
 
   toggleField(id, field) {
     if (!PRODUCT_TOGGLE_FIELDS.includes(field)) {
-      throw new Error('Invalid field to toggle.');
+      throw new Error('Nieprawidłowe pole do przełączenia.');
     }
     const stmt = db.prepare(`
       UPDATE products

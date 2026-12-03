@@ -7,7 +7,7 @@ const authMiddleware = (req, res, next) => {
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return res.status(401).json({
       success: false,
-      message: 'Please log in to access this resource.',
+      message: 'Zaloguj się, aby uzyskać dostęp do tego zasobu.',
     });
   }
 
@@ -16,7 +16,7 @@ const authMiddleware = (req, res, next) => {
   if (!decoded || !decoded.id) {
     return res.status(401).json({
       success: false,
-      message: 'Session has expired or token is invalid. Please log in again.',
+      message: 'Sesja wygasła lub token jest nieprawidłowy. Zaloguj się ponownie.',
     });
   }
 
@@ -29,7 +29,7 @@ const authMiddleware = (req, res, next) => {
   if (!user || !isActive) {
     return res.status(403).json({
       success: false,
-      message: 'Account does not exist or has been deactivated.',
+      message: 'Konto nie istnieje lub zostało dezaktywowane.',
     });
   }
 

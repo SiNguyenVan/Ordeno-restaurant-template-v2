@@ -340,7 +340,7 @@ export default function AdminSidebar({
         ModalProps={{ keepMounted: true }}
         sx={{
           display: { xs: 'block', lg: 'none' },
-          '& .MuiDrawer-paper': { boxSizing: 'border-box', width: SIDEBAR_WIDTH, border: 'none' },
+          '& .MuiDrawer-paper': { boxSizing: 'border-box', width: SIDEBAR_WIDTH, maxWidth: '85vw', border: 'none' },
         }}
       >
         <SidebarContent

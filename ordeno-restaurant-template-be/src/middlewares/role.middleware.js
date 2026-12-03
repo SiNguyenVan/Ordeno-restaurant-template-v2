@@ -11,7 +11,7 @@ const roleMiddleware = (...allowedRoles) => {
     if (!req.user) {
       return res.status(401).json({
         success: false,
-        message: 'Authentication required.',
+        message: 'Wymagane uwierzytelnienie.',
       });
     }
 
@@ -25,7 +25,7 @@ const roleMiddleware = (...allowedRoles) => {
     if (roles.length === 0 || !roles.includes(userRole)) {
       return res.status(403).json({
         success: false,
-        message: 'You do not have permission to perform this action.',
+        message: 'Nie masz uprawnień do wykonania tej operacji.',
       });
     }
 

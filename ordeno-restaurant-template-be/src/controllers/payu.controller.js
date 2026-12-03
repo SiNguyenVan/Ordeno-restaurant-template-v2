@@ -49,21 +49,21 @@ class PayUController {
               PAYU_STATUS.FAILED,
               {
                 payu_status: payuStatus,
-                message: `Payment failed (PayU status: ${payuStatus})`,
+                message: `Płatność nie powiodła się (status PayU: ${payuStatus})`,
               }
             )
           );
         }
 
         const error = new Error(
-          `PayU order status is not COMPLETED (received: ${payuStatus || 'UNKNOWN'})`
+          `Status zamówienia PayU nie jest COMPLETED (otrzymano: ${payuStatus || 'UNKNOWN'})`
         );
         error.statusCode = 400;
         throw error;
       }
 
       if (!order) {
-        const error = new Error('Order not found for PayU webhook');
+        const error = new Error('Nie znaleziono zamówienia dla webhooka PayU');
         error.statusCode = 404;
         throw error;
       }
@@ -80,7 +80,7 @@ class PayUController {
         try {
           await addStuartDeliveryJob(order.id, order.order_code);
         } catch (queueErr) {
-          console.error('[PayU Webhook] Failed to enqueue Stuart delivery job:', queueErr.message);
+          console.error('[PayU Webhook] Nie udało się dodać zadania dostawy Stuart do kolejki:', queueErr.message);
         }
       }
 
@@ -98,15 +98,15 @@ class PayUController {
             payu_status: PAYU_STATUS.COMPLETED,
             message:
               order.delivery_method === DELIVERY_METHOD.PICKUP
-                ? 'Payment completed successfully. Please visit the restaurant to collect your order.'
-                : 'Payment completed successfully. Requesting courier...',
+                ? 'Płatność zakończona pomyślnie. Zapraszamy do restauracji po odbiór zamówienia.'
+                : 'Płatność zakończona pomyślnie. Zamawianie kuriera...',
           }
         )
       );
 
       return res.status(200).json({
         success: true,
-        message: 'Webhook received',
+        message: 'Webhook odebrany',
       });
     } catch (error) {
       return res.status(error.statusCode || 500).json({
@@ -121,7 +121,7 @@ class PayUController {
     if (!orderCode) {
       return res.status(400).json({
         success: false,
-        message: 'Order code is required',
+        message: 'Kod zamówienia jest wymagany',
       });
     }
 
@@ -129,7 +129,7 @@ class PayUController {
     if (!order) {
       return res.status(404).json({
         success: false,
-        message: 'Order not found',
+        message: 'Nie znaleziono zamówienia',
       });
     }
 
@@ -148,11 +148,11 @@ class PayUController {
         message:
           mappedStatus === PAYU_STATUS.COMPLETED
             ? order.delivery_method === DELIVERY_METHOD.PICKUP
-              ? 'Payment completed successfully. Please visit the restaurant to collect your order.'
-              : 'Payment completed successfully'
+              ? 'Płatność zakończona pomyślnie. Zapraszamy do restauracji po odbiór zamówienia.'
+              : 'Płatność zakończona pomyślnie'
             : mappedStatus === PAYU_STATUS.FAILED
-              ? 'Payment failed or was cancelled'
-              : 'Waiting for payment confirmation from PayU',
+              ? 'Płatność nie powiodła się lub została anulowana'
+              : 'Oczekiwanie na potwierdzenie płatności z PayU',
       })
     );
   }

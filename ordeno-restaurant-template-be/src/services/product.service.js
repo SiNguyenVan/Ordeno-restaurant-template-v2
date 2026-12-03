@@ -17,7 +17,7 @@ class ProductService {
   async getProductById(id) {
     const product = productRepository.findById(id);
     if (!product) {
-      const error = new Error('Product not found.');
+      const error = new Error('Nie znaleziono produktu.');
       error.statusCode = 404;
       throw error;
     }
@@ -66,7 +66,7 @@ class ProductService {
   async updateProduct(id, data) {
     const existing = productRepository.findById(id);
     if (!existing) {
-      const error = new Error('Product to update not found.');
+      const error = new Error('Nie znaleziono produktu do zaktualizowania.');
       error.statusCode = 404;
       throw error;
     }
@@ -95,7 +95,7 @@ class ProductService {
   async toggleProductField(id, field) {
     const updated = productRepository.toggleField(id, field);
     if (!updated) {
-      const error = new Error('Product not found for status update.');
+      const error = new Error('Nie znaleziono produktu do aktualizacji statusu.');
       error.statusCode = 404;
       throw error;
     }
@@ -105,11 +105,11 @@ class ProductService {
   async softDeleteProduct(id) {
     const result = productRepository.softDelete(id);
     if (result.changes === 0) {
-      const error = new Error('Product not found or already deleted.');
+      const error = new Error('Nie znaleziono produktu lub został już usunięty.');
       error.statusCode = 404;
       throw error;
     }
-    return { success: true, message: 'Product deleted successfully.' };
+    return { success: true, message: 'Produkt został pomyślnie usunięty.' };
   }
 }
 

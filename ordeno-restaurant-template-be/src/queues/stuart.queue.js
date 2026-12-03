@@ -29,7 +29,7 @@ const stuartDeliveryQueue = new Queue(QUEUE_NAME, {
  */
 async function addStuartDeliveryJob(orderId, orderCode, customOpts = {}) {
   if (!orderCode) {
-    throw new Error('orderCode is required to queue a Stuart delivery job');
+    throw new Error('Kod zamówienia (orderCode) jest wymagany do zakolejkowania zadania dostawy Stuart');
   }
 
   // jobId duy nhất theo mã đơn hàng => đảm bảo tính Idempotency (không bị dispatch trùng lặp)

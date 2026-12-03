@@ -27,7 +27,7 @@ export default function Footer() {
     };
   }, [brandName]);
   return (
-    <Box sx={{ bgcolor: '#1F2226', color: '#E6E8EB', pt: 7, pb: 4, mt: 'auto', borderTop: '4px solid #EE4D2D' }}>
+    <Box sx={{ bgcolor: '#1F2226', color: '#E6E8EB', pt: { xs: 5, md: 7 }, pb: 4, mt: 'auto', borderTop: '4px solid #EE4D2D' }}>
       <Container maxWidth="lg">
         {/* Service Promises Bar */}
         <Grid container spacing={3} sx={{ pb: 5, borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
@@ -92,11 +92,12 @@ export default function Footer() {
                 sx={{
                   fontWeight: 900,
                   letterSpacing: '-0.02em',
-                  lineHeight: 1,
+                  lineHeight: 1.1,
+                  fontSize: { xs: '1.25rem', sm: '1.5rem' },
                   display: 'inline-flex',
                   alignItems: 'center',
+                  flexWrap: 'wrap',
                   gap: 0.75,
-                  whiteSpace: 'nowrap',
                 }}
               >
                 <span style={{ color: '#EE4D2D' }}>{brandMain}</span>
@@ -114,25 +115,25 @@ export default function Footer() {
                   <Typography variant="body2">{address}</Typography>
                 </Box>
               )}
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Phone size={16} color="#EE4D2D" />
+              <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
+                <Phone size={16} color="#EE4D2D" style={{ marginTop: 3, flexShrink: 0 }} />
                 <Typography variant="body2">
                   Infolinia dostaw: <strong style={{ color: '#FFF' }}>{hotline}</strong> (Bezpłatna)
                 </Typography>
               </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Clock size={16} color="#EE4D2D" />
+              <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
+                <Clock size={16} color="#EE4D2D" style={{ marginTop: 3, flexShrink: 0 }} />
                 <Typography variant="body2">Godziny otwarcia: {operatingHours}</Typography>
               </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Mail size={16} color="#EE4D2D" />
-                <Typography variant="body2">{email}</Typography>
+              <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
+                <Mail size={16} color="#EE4D2D" style={{ marginTop: 3, flexShrink: 0 }} />
+                <Typography variant="body2" sx={{ wordBreak: 'break-word' }}>{email}</Typography>
               </Box>
             </Box>
           </Grid>
 
           {/* Quick Categories */}
-          <Grid size={{ xs: 6, sm: 4, md: 2.5 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 2.5 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#FFF', mb: 2 }}>
               Popularne kategorie
             </Typography>
@@ -159,7 +160,7 @@ export default function Footer() {
           </Grid>
 
           {/* Policy & Help */}
-          <Grid size={{ xs: 6, sm: 4, md: 2.5 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 2.5 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#FFF', mb: 2 }}>
               Obsługa klienta
             </Typography>
@@ -184,7 +185,7 @@ export default function Footer() {
           </Grid>
 
           {/* Payment & Delivery Partner */}
-          <Grid size={{ xs: 12, sm: 4, md: 3 }}>
+          <Grid size={{ xs: 12, sm: 12, md: 3 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#FFF', mb: 2 }}>
               Metody płatności
             </Typography>
@@ -215,7 +216,7 @@ export default function Footer() {
 
         <Divider sx={{ my: 3, borderColor: 'rgba(255,255,255,0.08)' }} />
 
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
+        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' }, flexWrap: 'wrap', gap: { xs: 1, sm: 2 } }}>
           <Typography variant="caption" sx={{ color: '#7E8694' }}>
             © {new Date().getFullYear()} ORDENO FOOD & Delivery Sp. z o.o. Licencja na działalność kurierską nr 0108968686.
           </Typography>

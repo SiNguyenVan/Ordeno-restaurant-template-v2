@@ -41,7 +41,7 @@ async function processStuartDeliveryJob(job) {
     (orderId ? orderRepository.findById(orderId) : null);
 
   if (!order) {
-    console.warn(`[Stuart Worker] Order ${orderCode || orderId} not found in database. Skipping job.`);
+    console.warn(`[Stuart Worker] Nie znaleziono zamówienia ${orderCode || orderId} w bazie danych. Pomijanie zadania.`);
     return { skipped: true, reason: 'ORDER_NOT_FOUND' };
   }
 
@@ -59,7 +59,7 @@ async function processStuartDeliveryJob(job) {
   }
 
   if (!order.delivery_address) {
-    console.warn(`[Stuart Worker] Order ${order.order_code} has no delivery address. Skipping.`);
+    console.warn(`[Stuart Worker] Zamówienie ${order.order_code} nie ma adresu dostawy. Pomijanie.`);
     return { skipped: true, reason: 'MISSING_DELIVERY_ADDRESS' };
   }
 
@@ -107,18 +107,18 @@ function initStuartWorker() {
 
   worker.on('failed', (job, err) => {
     console.error(
-      `[Stuart Worker] Job #${job?.id} FAILED (attempt ${job?.attemptsMade}/${job?.opts?.attempts}):`,
+      `[Stuart Worker] Zadanie #${job?.id} NIE POWIODŁO SIĘ (próba ${job?.attemptsMade}/${job?.opts?.attempts}):`,
       err.message
     );
     if (job && job.attemptsMade >= job.opts.attempts) {
       console.error(
-        `[Stuart Worker] CRITICAL: Job #${job.id} permanently failed after ${job.attemptsMade} attempts for order ${job.data?.orderCode}!`
+        `[Stuart Worker] BŁĄD KRYTYCZNY: Zadanie #${job.id} trwale nie powiodło się po ${job.attemptsMade} próbach dla zamówienia ${job.data?.orderCode}!`
       );
     }
   });
 
   worker.on('error', (err) => {
-    console.error('[Stuart Worker] Redis/Worker error:', err.message);
+    console.error('[Stuart Worker] Błąd Redis/Workera:', err.message);
   });
 
   console.log('[Stuart Worker] Initialized and listening for delivery jobs.');

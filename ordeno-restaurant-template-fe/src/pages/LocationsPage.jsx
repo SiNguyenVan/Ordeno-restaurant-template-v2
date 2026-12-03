@@ -18,9 +18,7 @@ export default function LocationsPage() {
           setSelectedBranch(stores[0].name);
         }
       })
-      .catch((err) => {
-        console.error('Failed to load stores:', err);
-      })
+      .catch(() => {})
       .finally(() => {
         setLoading(false);
       });

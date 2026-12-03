@@ -98,6 +98,10 @@ export default function AdminPage() {
 
   const unreadNotifsCount = notifications.filter((n) => n.unread).length;
 
+  if (!isAuthenticated) {
+    return null;
+  }
+
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#F5F6F8' }}>
       {/* Sidebar Navigation */}
@@ -114,6 +118,8 @@ export default function AdminPage() {
         component="main"
         sx={{
           flexGrow: 1,
+          minWidth: 0,
+          overflowX: 'hidden',
           width: { lg: `calc(100% - ${SIDEBAR_WIDTH}px)` },
           minHeight: '100vh',
           display: 'flex',
@@ -138,16 +144,16 @@ export default function AdminPage() {
           }}
         >
           {/* Left: Mobile Toggle + Breadcrumb */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 1.5 }, minWidth: 0, flex: 1 }}>
             <IconButton
               onClick={() => setMobileOpen(true)}
-              sx={{ display: { lg: 'none' }, color: '#1F2226' }}
+              sx={{ display: { lg: 'none' }, color: '#1F2226', flexShrink: 0 }}
             >
               <MenuIcon size={22} />
             </IconButton>
 
-            <Box>
-              <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
+            <Box sx={{ minWidth: 0, flex: 1 }}>
+              <Typography variant="caption" noWrap sx={{ color: 'text.secondary', fontWeight: 600, display: 'block' }}>
                 Panel {settings?.restaurant_name} /{' '}
                 <span style={{ color: '#EE4D2D', fontWeight: 700 }}>
                   {({
@@ -162,10 +168,11 @@ export default function AdminPage() {
               </Typography>
               <Typography
                 variant="h6"
+                noWrap
                 sx={{
                   fontWeight: 900,
                   color: '#1F2226',
-                  fontSize: { xs: '1.05rem', sm: '1.25rem' },
+                  fontSize: { xs: '1rem', sm: '1.25rem' },
                   lineHeight: 1.2,
                 }}
               >
@@ -180,7 +187,7 @@ export default function AdminPage() {
           </Box>
 
           {/* Right: Actions, Kitchen Status Toggle, Notifications */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 1.5 } }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.75, sm: 1.5 }, flexShrink: 0 }}>
             {/* Kitchen Status Pill */}
             <Chip
               icon={
@@ -205,7 +212,7 @@ export default function AdminPage() {
                 fontSize: { xs: '0.7rem', sm: '0.75rem' },
                 bgcolor: kitchenMode === 'RUSH' ? '#EE4D2D' : '#E6F9EE',
                 color: kitchenMode === 'RUSH' ? '#FFF' : '#00B14F',
-                display: { xs: 'none', md: 'inline-flex' },
+                display: { xs: 'none', xl: 'inline-flex' },
                 '&:hover': { opacity: 0.9 },
               }}
             />
@@ -222,6 +229,8 @@ export default function AdminPage() {
                 fontSize: '0.78rem',
                 py: 0.7,
                 px: 1.6,
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
                 display: { xs: 'none', sm: 'inline-flex' },
                 '&:hover': { bgcolor: '#D73211' },
               }}
@@ -294,7 +303,7 @@ export default function AdminPage() {
           onClose={() => setUserAnchorEl(null)}
           anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
           transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-          PaperProps={{ sx: { width: 260, borderRadius: 2.5, p: 2, boxShadow: '0 8px 30px rgba(0,0,0,0.12)' } }}
+          PaperProps={{ sx: { width: { xs: 'calc(100vw - 32px)', sm: 260 }, maxWidth: 260, borderRadius: 2.5, p: 2, boxShadow: '0 8px 30px rgba(0,0,0,0.12)' } }}
         >
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
             <Avatar
@@ -368,7 +377,7 @@ export default function AdminPage() {
           onClose={() => setNotifAnchorEl(null)}
           anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
           transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-          PaperProps={{ sx: { width: 340, borderRadius: 2.5, p: 0, boxShadow: '0 8px 30px rgba(0,0,0,0.12)' } }}
+          PaperProps={{ sx: { width: { xs: 'calc(100vw - 32px)', sm: 340 }, maxWidth: 340, borderRadius: 2.5, p: 0, boxShadow: '0 8px 30px rgba(0,0,0,0.12)' } }}
         >
           <Box sx={{ p: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
@@ -424,7 +433,7 @@ export default function AdminPage() {
         </Popover>
 
         {/* Dynamic Page Section Body */}
-        <Box sx={{ p: { xs: 2, sm: 3, md: 4 }, flexGrow: 1 }}>
+        <Box sx={{ p: { xs: 2, sm: 3, md: 4 }, flexGrow: 1, minWidth: 0, maxWidth: '100%' }}>
           {activeTab === 'dashboard' && (
             <DashboardOverview
               onNavigateTab={handleSelectTab}

@@ -37,6 +37,14 @@ export const DELIVERY_METHOD = Object.freeze({
   PICKUP: 'pickup',
 });
 
+export const STUART_TRANSPORT_TYPE = Object.freeze({
+  WALK: 'walk',
+  BIKE: 'bike',
+  CARGOBIKE: 'cargobike',
+  MOTORBIKE: 'motorbike',
+  CAR: 'car',
+});
+
 // 3. Products (table: products)
 export const PRODUCT_STATUS = Object.freeze({
   AVAILABLE: 1,

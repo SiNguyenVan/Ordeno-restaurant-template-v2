@@ -37,7 +37,7 @@ async function startNgrok(port) {
 
     return publicUrl;
   } catch (error) {
-    console.error('[Ngrok] Failed to start tunnel:', error.message);
+    console.error('[Ngrok] Nie udało się uruchomić tunelu:', error.message);
     return null;
   }
 }

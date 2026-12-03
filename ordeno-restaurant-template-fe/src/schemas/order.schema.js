@@ -7,6 +7,7 @@ import {
   PAYMENT_METHODS,
   DELIVERY_METHOD,
   DELIVERY_METHODS,
+  STUART_TRANSPORT_TYPE,
 } from '../constants/enums';
 
 export { ORDER_STATUSES, PAYMENT_STATUSES };
@@ -58,6 +59,7 @@ export const createOrderSchema = z
         message: 'Nieprawidłowy numer telefonu (np. 501234567 lub +48501234567)',
       }),
     deliveryMode: z.enum(DELIVERY_METHODS).default(DELIVERY_METHOD.DELIVERY),
+    transportType: z.enum(Object.values(STUART_TRANSPORT_TYPE)).default(STUART_TRANSPORT_TYPE.BIKE),
     address: z
       .string()
       .trim()

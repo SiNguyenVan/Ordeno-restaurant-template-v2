@@ -701,16 +701,11 @@ function seedDatabase() {
       { key: 'email', value: 'kontakt@ordenofood.pl', group: 'general', desc: 'E-mail obsługi klienta' },
       { key: 'address', value: 'Marszalkowska 142, 00-061 Warszawa, Polska', group: 'general', desc: 'Adres głównego lokalu' },
       { key: 'restaurant_address', value: JSON.stringify({ lat: 52.237049, long: 21.017532 }), group: 'general', desc: 'Współrzędne restauracji (JSON lat, long)' },
-      { key: 'default_delivery_fee', value: '5', group: 'delivery', desc: 'Standardowy koszt dostawy (PLN)' },
-      { key: 'free_ship_threshold', value: '54', group: 'delivery', desc: 'Próg darmowej dostawy (PLN)' },
       { key: 'estimated_time', value: '20 - 30 min', group: 'delivery', desc: 'Szacowany czas dostawy' },
       { key: 'opening_time', value: '07:00', group: 'operational', desc: 'Godzina otwarcia' },
       { key: 'closing_time', value: '23:30', group: 'operational', desc: 'Godzina zamknięcia' },
       { key: 'operating_hours', value: '07:00 - 23:30 (Codziennie)', group: 'operational', desc: 'Godziny otwarcia' },
       { key: 'is_open', value: 'true', group: 'operational', desc: 'Status przyjmowania zamówień' },
-      { key: 'auto_accept_orders', value: 'true', group: 'operational', desc: 'Automatyczne przekazywanie zamówień do kuchni' },
-      { key: 'kitchen_rush_mode', value: 'false', group: 'operational', desc: 'Tryb godzin szczytu w kuchni' },
-      { key: 'sound_notifications', value: 'true', group: 'operational', desc: 'Powiadomienia dźwiękowe o nowych zamówieniach' },
     ];
 
     for (const s of defaultSettings) {

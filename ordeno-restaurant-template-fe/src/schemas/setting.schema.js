@@ -31,16 +31,6 @@ export const settingSchema = z.object({
 
   restaurant_address: z.string().trim().optional(),
 
-  default_delivery_fee: z.coerce
-    .number({ invalid_type_error: 'Koszt dostawy musi być liczbą' })
-    .int('Koszt dostawy musi być liczbą całkowitą')
-    .min(0, 'Koszt dostawy nie może być ujemny'),
-
-  free_ship_threshold: z.coerce
-    .number({ invalid_type_error: 'Próg darmowej dostawy musi być liczbą' })
-    .int('Próg darmowej dostawy musi być liczbą całkowitą')
-    .min(0, 'Próg darmowej dostawy nie może być ujemny'),
-
   estimated_time: z.string().trim().max(50, 'Szacowany czas nie może przekraczać 50 znaków').optional(),
 
   opening_time: z
@@ -56,9 +46,6 @@ export const settingSchema = z.object({
   operating_hours: z.string().trim().max(100).optional(),
 
   is_open: z.boolean().default(true),
-  auto_accept_orders: z.boolean().default(true),
-  kitchen_rush_mode: z.boolean().default(false),
-  sound_notifications: z.boolean().default(true),
 });
 
 export const defaultSettingValues = {
@@ -68,16 +55,11 @@ export const defaultSettingValues = {
   email: 'kontakt@ordenofood.pl',
   address: 'Marszalkowska 142, 00-061 Warszawa, Polska',
   restaurant_address: JSON.stringify({ lat: 52.237049, long: 21.017532 }),
-  default_delivery_fee: 5,
-  free_ship_threshold: 54,
   estimated_time: '20 - 30 min',
   opening_time: '07:00',
   closing_time: '23:30',
   operating_hours: '07:00 - 23:30 (Codziennie)',
   is_open: true,
-  auto_accept_orders: true,
-  kitchen_rush_mode: false,
-  sound_notifications: true,
 };
 
 export const createSettingItemSchema = z.object({

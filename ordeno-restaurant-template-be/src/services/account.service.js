@@ -8,21 +8,21 @@ class AccountService {
 
   async login(identifier, password) {
     if (!identifier || !password) {
-      const err = new Error('Username/email and password are required.');
+      const err = new Error('Nazwa użytkownika/e-mail i hasło są wymagane.');
       err.statusCode = 400;
       throw err;
     }
 
     const account = accountRepository.findByUsernameOrEmail(identifier.trim().toLowerCase());
     if (!account) {
-      const err = new Error('Invalid username/email or password.');
+      const err = new Error('Nieprawidłowa nazwa użytkownika/e-mail lub hasło.');
       err.statusCode = 401;
       throw err;
     }
 
     const isMatch = verifyPassword(password, account.password_hash);
     if (!isMatch) {
-      const err = new Error('Invalid username/email or password.');
+      const err = new Error('Nieprawidłowa nazwa użytkownika/e-mail lub hasło.');
       err.statusCode = 401;
       throw err;
     }
@@ -47,7 +47,7 @@ class AccountService {
   async getProfile(id) {
     const account = accountRepository.findById(id);
     if (!account) {
-      const err = new Error('Account not found.');
+      const err = new Error('Nie znaleziono konta.');
       err.statusCode = 404;
       throw err;
     }

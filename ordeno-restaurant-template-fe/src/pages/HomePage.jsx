@@ -56,8 +56,7 @@ export default function HomePage() {
       setLoadingFeatured(true);
       const data = await getFeaturedProducts(8);
       setFeaturedProducts(Array.isArray(data) ? data : []);
-    } catch (err) {
-      console.error('Lỗi khi tải 8 sản phẩm feature:', err);
+    } catch {
       setFeaturedProducts([]);
     } finally {
       setLoadingFeatured(false);
@@ -70,8 +69,7 @@ export default function HomePage() {
       setLoadingRandom(true);
       const data = await getRandomProducts(8);
       setRandomProducts(Array.isArray(data) ? data : []);
-    } catch (err) {
-      console.error('Lỗi khi tải 8 sản phẩm ngẫu nhiên:', err);
+    } catch {
       setRandomProducts([]);
     } finally {
       setLoadingRandom(false);
@@ -164,26 +162,28 @@ export default function HomePage() {
                 elevation={0}
                 sx={{
                   position: 'relative',
-                  height: { xs: 220, sm: 300, md: 340 },
+                  minHeight: { xs: 240, sm: 290, md: 340 },
+                  height: 'auto',
                   borderRadius: 3.5,
                   overflow: 'hidden',
                   background: banners[currentBanner].bgColor,
                   color: '#FFF',
                   display: 'flex',
                   alignItems: 'center',
-                  p: { xs: 3, sm: 5 },
+                  p: { xs: 2.5, sm: 4, md: 5 },
+                  pb: { xs: 5, sm: 5 },
                   boxShadow: '0 8px 24px rgba(238, 77, 45, 0.2)',
                   transition: 'background 0.5s ease',
                 }}
               >
-                <Box sx={{ zIndex: 2, maxWidth: { xs: '75%', sm: '65%' } }}>
+                <Box sx={{ zIndex: 2, maxWidth: { xs: '85%', sm: '65%' } }}>
                   <Chip
                     label={banners[currentBanner].badge}
                     sx={{
                       bgcolor: '#FFB800',
                       color: '#1F2226',
                       fontWeight: 800,
-                      fontSize: '0.75rem',
+                      fontSize: { xs: '0.7rem', sm: '0.75rem' },
                       mb: 1.5,
                     }}
                   />
@@ -192,8 +192,8 @@ export default function HomePage() {
                     sx={{
                       fontWeight: 900,
                       lineHeight: 1.15,
-                      fontSize: { xs: '1.4rem', sm: '2.1rem', md: '2.4rem' },
-                      mb: 1,
+                      fontSize: { xs: '1.35rem', sm: '2.1rem', md: '2.4rem' },
+                      mb: 1.5,
                       textShadow: '0 2px 8px rgba(0,0,0,0.2)',
                     }}
                   >
@@ -218,8 +218,9 @@ export default function HomePage() {
                       bgcolor: '#FFF',
                       color: '#EE4D2D',
                       fontWeight: 800,
-                      px: 3,
-                      py: 1,
+                      px: { xs: 2.2, sm: 3 },
+                      py: { xs: 0.8, sm: 1 },
+                      fontSize: { xs: '0.82rem', sm: '0.9rem' },
                       borderRadius: 2,
                       '&:hover': { bgcolor: '#F5F5F5' },
                     }}
@@ -235,12 +236,13 @@ export default function HomePage() {
                   alt={banners[currentBanner].title}
                   sx={{
                     position: 'absolute',
-                    right: { xs: -30, sm: 0 },
+                    right: { xs: -20, sm: 0 },
                     bottom: 0,
                     top: 0,
                     width: { xs: '55%', sm: '50%' },
                     height: '100%',
                     objectFit: 'cover',
+                    opacity: { xs: 0.55, sm: 1 },
                     maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%)',
                     WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%)',
                   }}
@@ -268,26 +270,27 @@ export default function HomePage() {
 
             {/* Right Mini Promos */}
             <Grid size={{ xs: 12, md: 4 }}>
-              <Box sx={{ display: 'flex', flexDirection: { xs: 'row', md: 'column' }, gap: 2, height: '100%' }}>
+              <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row', md: 'column' }, gap: 2, height: '100%' }}>
                 {/* Mini Box 1 */}
                 <Paper
                   elevation={0}
                   onClick={() => handleClaimVoucher('FREESHIP')}
                   sx={{
                     flex: 1,
-                    p: 2.5,
+                    p: { xs: 2, sm: 2.5 },
                     borderRadius: 3,
                     bgcolor: '#FFF5F2',
                     border: '1.5px dashed #EE4D2D',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    gap: 1.5,
                     cursor: 'pointer',
                     transition: 'all 0.2s',
                     '&:hover': { transform: 'scale(1.02)' },
                   }}
                 >
-                  <Box>
+                  <Box sx={{ minWidth: 0 }}>
                     <Chip label="DARMOWA DOSTAWA" size="small" color="primary" sx={{ fontWeight: 800, mb: 0.8 }} />
                     <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#1F2226' }}>
                       Dostawa za 0 PLN w całym mieście
@@ -296,7 +299,7 @@ export default function HomePage() {
                       Zamówienia powyżej 99 PLN
                     </Typography>
                   </Box>
-                  <Box sx={{ bgcolor: '#EE4D2D', color: '#FFF', p: 1, borderRadius: '50%' }}>
+                  <Box sx={{ bgcolor: '#EE4D2D', color: '#FFF', p: 1, borderRadius: '50%', flexShrink: 0 }}>
                     <Bike size={24} />
                   </Box>
                 </Paper>
@@ -307,19 +310,20 @@ export default function HomePage() {
                   onClick={() => handleClaimVoucher('GIAM30K')}
                   sx={{
                     flex: 1,
-                    p: 2.5,
+                    p: { xs: 2, sm: 2.5 },
                     borderRadius: 3,
                     bgcolor: '#FFFBF0',
                     border: '1.5px dashed #FFB800',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    gap: 1.5,
                     cursor: 'pointer',
                     transition: 'all 0.2s',
                     '&:hover': { transform: 'scale(1.02)' },
                   }}
                 >
-                  <Box>
+                  <Box sx={{ minWidth: 0 }}>
                     <Chip label="RABAT 30 PLN" size="small" sx={{ bgcolor: '#FFB800', color: '#1F2226', fontWeight: 800, mb: 0.8 }} />
                     <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#1F2226' }}>
                       Kupon powitalny
@@ -328,7 +332,7 @@ export default function HomePage() {
                       Użyj kodu: <strong>GIAM30K</strong>
                     </Typography>
                   </Box>
-                  <Box sx={{ bgcolor: '#FFB800', color: '#1F2226', p: 1, borderRadius: '50%' }}>
+                  <Box sx={{ bgcolor: '#FFB800', color: '#1F2226', p: 1, borderRadius: '50%', flexShrink: 0 }}>
                     <Tag size={24} />
                   </Box>
                 </Paper>
@@ -364,7 +368,8 @@ export default function HomePage() {
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
-                    minWidth: { xs: 85, sm: 100 },
+                    flexShrink: 0,
+                    width: { xs: 96, sm: 112 },
                     p: 1.2,
                     borderRadius: 2.5,
                     cursor: 'pointer',
@@ -399,8 +404,11 @@ export default function HomePage() {
                       fontWeight: isSelected ? 800 : 600,
                       color: isSelected ? '#EE4D2D' : '#1F2226',
                       textAlign: 'center',
-                      lineHeight: 1.2,
-                      whiteSpace: 'nowrap',
+                      lineHeight: 1.25,
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
                     }}
                   >
                     {cat.name}
@@ -417,7 +425,7 @@ export default function HomePage() {
         <Paper
           elevation={0}
           sx={{
-            p: 3,
+            p: { xs: 2, sm: 3 },
             borderRadius: 3,
             bgcolor: '#FFF',
             border: '2px solid #FFE0D6',
@@ -428,8 +436,8 @@ export default function HomePage() {
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 1.5 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6, color: '#EE4D2D' }}>
-                <Flame size={28} className="delivery-pulse" />
-                <Typography variant="h5" sx={{ fontWeight: 900, letterSpacing: '-0.02em', color: '#EE4D2D' }}>
+                <Flame size={26} className="delivery-pulse" />
+                <Typography variant="h5" sx={{ fontWeight: 900, letterSpacing: '-0.02em', color: '#EE4D2D', fontSize: { xs: '1.15rem', sm: '1.5rem' } }}>
                   GORĄCE OFERTY DNIA
                 </Typography>
               </Box>
@@ -448,11 +456,6 @@ export default function HomePage() {
                   {String(timeLeft.seconds).padStart(2, '0')}
                 </Box>
               </Box>
-
-              <Chip
-                size="small"
-                sx={{ bgcolor: '#FFF5F2', color: '#EE4D2D', fontWeight: 800, fontSize: '0.75rem' }}
-              />
             </Box>
 
             <Button
@@ -469,7 +472,7 @@ export default function HomePage() {
           <Grid container spacing={2.5}>
             {loadingFeatured ? (
               Array.from({ length: 8 }).map((_, index) => (
-                <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index}>
+                <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={index}>
                   <Box sx={{ p: 2, bgcolor: '#F8F9FA', borderRadius: 3, border: '1px solid #ECEEF1' }}>
                     <Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2, mb: 1.5 }} />
                     <Skeleton variant="text" height={26} width="85%" sx={{ mb: 0.5 }} />
@@ -480,7 +483,7 @@ export default function HomePage() {
               ))
             ) : (
               featuredProducts.map((food) => (
-                <Grid size={{ xs: 12, sm: 6, md: 3 }} key={food.id}>
+                <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={food.id}>
                   <FoodCard food={food} />
                 </Grid>
               ))
@@ -493,8 +496,8 @@ export default function HomePage() {
       <Container maxWidth="lg" sx={{ mt: 4 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Tag size={22} color="#EE4D2D" />
-            <Typography variant="h5" sx={{ fontWeight: 800, color: '#1F2226' }}>
+            <Tag size={22} color="#EE4D2D" style={{ flexShrink: 0 }} />
+            <Typography variant="h5" sx={{ fontWeight: 800, color: '#1F2226', fontSize: { xs: '1.2rem', sm: '1.5rem' } }}>
               Codzienne kupony i darmowa dostawa
             </Typography>
           </Box>
@@ -502,7 +505,7 @@ export default function HomePage() {
 
         <Grid container spacing={2}>
           {vouchersList.map((v) => (
-            <Grid size={{ xs: 12, sm: 6, md: 3 }} key={v.code}>
+            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={v.code}>
               <Paper
                 elevation={0}
                 sx={{
@@ -562,12 +565,12 @@ export default function HomePage() {
                 PROPOZYCJE NA DZIŚ
               </Typography>
             </Box>
-            <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226' }}>
+            <Typography variant="h4" sx={{ fontWeight: 900, color: '#1F2226', fontSize: { xs: '1.5rem', sm: '2.125rem' } }}>
               Co dziś zjeść?
             </Typography>
           </Box>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
             <Button
               variant="outlined"
               size="small"
@@ -583,6 +586,7 @@ export default function HomePage() {
                 '&:hover': { borderColor: '#D73211', bgcolor: '#FFF5F2' },
               }}
             >
+              Losuj inne
             </Button>
 
             <Button
@@ -601,7 +605,7 @@ export default function HomePage() {
         <Grid container spacing={2.5}>
           {loadingRandom ? (
             Array.from({ length: 8 }).map((_, index) => (
-              <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index}>
+              <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={index}>
                 <Box sx={{ p: 2, bgcolor: '#F8F9FA', borderRadius: 3, border: '1px solid #ECEEF1' }}>
                   <Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2, mb: 1.5 }} />
                   <Skeleton variant="text" height={26} width="85%" sx={{ mb: 0.5 }} />
@@ -612,7 +616,7 @@ export default function HomePage() {
             ))
           ) : (
             randomProducts.map((food) => (
-              <Grid size={{ xs: 12, sm: 6, md: 3 }} key={food.id}>
+              <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={food.id}>
                 <FoodCard food={food} />
               </Grid>
             ))
@@ -625,13 +629,13 @@ export default function HomePage() {
         <Paper
           elevation={0}
           sx={{
-            p: { xs: 3, md: 4 },
+            p: { xs: 2.5, sm: 3, md: 4 },
             borderRadius: 3.5,
             bgcolor: '#1F2226',
             color: '#FFF',
             display: 'flex',
             flexDirection: { xs: 'column', md: 'row' },
-            alignItems: 'center',
+            alignItems: { xs: 'flex-start', md: 'center' },
             justifyContent: 'space-between',
             gap: 3,
           }}
@@ -643,7 +647,7 @@ export default function HomePage() {
                 ZŁOTA GWARANCJA DOSTAWY
               </Typography>
             </Box>
-            <Typography variant="h4" sx={{ fontWeight: 800, mb: 1.5 }}>
+            <Typography variant="h4" sx={{ fontWeight: 800, mb: 1.5, fontSize: { xs: '1.35rem', sm: '1.85rem', md: '2.125rem' } }}>
               Dostawa na czas — zawsze chrupiące i gorące
             </Typography>
             <Typography variant="body2" sx={{ color: '#A0A6B1', lineHeight: 1.7 }}>
@@ -664,6 +668,7 @@ export default function HomePage() {
               fontWeight: 800,
               bgcolor: '#EE4D2D',
               flexShrink: 0,
+              width: { xs: '100%', md: 'auto' },
             }}
           >
             Zamów teraz

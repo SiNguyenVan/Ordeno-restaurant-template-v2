@@ -9,7 +9,7 @@ class CartController {
         const issues = validation.error.issues || [];
         return res.status(400).json({
           success: false,
-          message: issues[0]?.message || 'Invalid cart data',
+          message: issues[0]?.message || 'Nieprawidłowe dane koszyka',
           errors: issues,
         });
       }
@@ -18,13 +18,13 @@ class CartController {
 
       res.status(200).json({
         success: true,
-        message: 'Cart calculated successfully',
+        message: 'Koszyk został obliczony pomyślnie',
         data: result,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Error calculating cart',
+        message: error.message || 'Błąd podczas obliczania koszyka',
       });
     }
   }

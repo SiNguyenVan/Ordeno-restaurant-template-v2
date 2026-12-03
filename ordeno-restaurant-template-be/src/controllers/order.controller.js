@@ -31,7 +31,7 @@ class OrderController {
       });
       res.status(201).json({
         success: true,
-        message: 'Order placed successfully!',
+        message: 'Zamówienie zostało złożone pomyślnie!',
         data: result
       });
     } catch (error) {

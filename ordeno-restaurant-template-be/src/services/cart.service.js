@@ -1,6 +1,5 @@
 const db = require('../config/db');
 const productRepository = require('../repositories/product.repository');
-const settingRepository = require('../repositories/setting.repository');
 const voucherService = require('./voucher.service');
 const { DELIVERY_METHOD, PRODUCT_STATUS, DELETE_STATUS } = require('../constants/enums');
 
@@ -23,7 +22,7 @@ class CartService {
         product.is_deleted === DELETE_STATUS.DELETED ||
         product.is_available === PRODUCT_STATUS.UNAVAILABLE
       ) {
-        const displayName = product?.name || item.name || `Item #${item.id}`;
+        const displayName = product?.name || item.name || `Pozycja #${item.id}`;
 
         calculatedItems.push({
           id: item.id,
@@ -110,31 +109,51 @@ class CartService {
       });
     }
 
-    // Hiện tại chưa cần apply setting fee vào tính toán tiền của cart
-    const deliveryFee = 0;
-    const defaultDeliveryFee = 0;
-    const freeShipThreshold = 0;
-    const isFreeShip = true;
-
-    // Kiểm tra Voucher từ DB
+    // Kiểm tra Voucher từ DB (số lượt đã dùng, giá trị đơn tối thiểu, mức giảm tối đa)
     let discountAmount = 0;
     let appliedVoucher = null;
 
     if (voucher_code) {
       try {
         const voucherRes = await voucherService.validateVoucher(voucher_code, cartSubtotal);
-        if (voucherRes) {
-          if (voucherRes.code === 'FREESHIP') {
-            discountAmount = 0;
-          } else {
-            discountAmount = Number(voucherRes.discount_amount || 0);
+        if (voucherRes && voucherRes.voucher) {
+          const v = voucherRes.voucher;
+          const usageLimit = Number(v.usage_limit || 0);
+          const usedCount = Number(v.used_count || 0);
+          const minOrderAmount = Number(v.min_order_amount || 0);
+          const maxDiscountAmount =
+            v.max_discount_amount !== null && v.max_discount_amount !== undefined
+              ? Number(v.max_discount_amount)
+              : null;
+
+          if (usageLimit > 0 && usedCount >= usageLimit) {
+            throw new Error('Ten voucher osiągnął maksymalny limit użyć.');
           }
+
+          if (cartSubtotal < minOrderAmount) {
+            throw new Error(
+              `Ten voucher jest ważny tylko dla zamówień od ${minOrderAmount.toLocaleString('pl-PL')} PLN.`
+            );
+          }
+
+          let finalDiscount = Number(voucherRes.discount_amount || 0);
+          if (maxDiscountAmount !== null && maxDiscountAmount > 0 && finalDiscount > maxDiscountAmount) {
+            finalDiscount = maxDiscountAmount;
+          }
+          finalDiscount = Math.max(0, Math.min(finalDiscount, cartSubtotal));
+
+          discountAmount = finalDiscount;
           appliedVoucher = {
-            id: voucherRes.voucher?.id,
+            id: v.id,
             code: voucherRes.code,
             title: voucherRes.title,
-            discount_type: voucherRes.voucher?.discount_type,
+            discount_type: v.discount_type,
             discount_amount: discountAmount,
+            min_order_amount: minOrderAmount,
+            max_discount_amount: maxDiscountAmount,
+            usage_limit: usageLimit,
+            used_count: usedCount,
+            remaining_uses: usageLimit > 0 ? Math.max(0, usageLimit - usedCount) : null,
           };
         }
       } catch (voucherErr) {
@@ -147,10 +166,6 @@ class CartService {
     return {
       items: calculatedItems,
       cart_subtotal: cartSubtotal,
-      delivery_fee: 0,
-      standard_delivery_fee: 0,
-      free_ship_threshold: 0,
-      is_free_ship: true,
       discount_amount: discountAmount,
       applied_voucher: appliedVoucher,
       total_amount: totalAmount,

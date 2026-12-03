@@ -9,13 +9,13 @@ class AccountController {
       const result = await accountService.login(targetIdentifier, password);
       res.json({
         success: true,
-        message: 'Login successful.',
+        message: 'Logowanie zakończone pomyślnie.',
         data: result,
       });
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Server error while logging in.',
+        message: error.message || 'Błąd serwera podczas logowania.',
       });
     }
   }
@@ -26,7 +26,7 @@ class AccountController {
       if (!userId) {
         return res.status(401).json({
           success: false,
-          message: 'Not logged in or invalid session.',
+          message: 'Użytkownik niezalogowany lub nieprawidłowa sesja.',
         });
       }
       const profile = await accountService.getProfile(userId);
@@ -37,7 +37,7 @@ class AccountController {
     } catch (error) {
       res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to retrieve account profile.',
+        message: error.message || 'Nie udało się pobrać profilu konta.',
       });
     }
   }

@@ -2,9 +2,35 @@ import axios from 'axios';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
-/**
- * Instance Axios cấu hình sẵn baseURL, timeout và Interceptor
- */
+export function getStoredAdminToken() {
+  return localStorage.getItem('token');
+}
+
+export function isJwtExpired(token) {
+  if (!token || typeof token !== 'string') return true;
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return true;
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+    const payload = JSON.parse(atob(padded));
+    if (!payload.exp) return false;
+    return payload.exp * 1000 <= Date.now();
+  } catch {
+    return true;
+  }
+}
+
+export function clearAdminSessionAndRedirect() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('ordeno_admin_user');
+  window.dispatchEvent(new Event('ordeno:admin-unauthorized'));
+
+  if (window.location.pathname.startsWith('/admin') && window.location.pathname !== '/admin/login') {
+    window.location.replace('/admin/login');
+  }
+}
+
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 10000,
@@ -14,58 +40,41 @@ const apiClient = axios.create({
   },
 });
 
-/**
- * Request Interceptor:
- * - Tự động đính kèm Bearer token (nếu có)
- * - Log chi tiết request khi ở chế độ Development
- */
 apiClient.interceptors.request.use(
   (config) => {
-    const token =
-      localStorage.getItem('token') ||
-      sessionStorage.getItem('token') ||
-      localStorage.getItem('accessToken');
+    const token = getStoredAdminToken();
+    const isAdminEndpoint = typeof config.url === 'string' && config.url.startsWith('/admin');
+
+    if (isAdminEndpoint && (!token || isJwtExpired(token))) {
+      clearAdminSessionAndRedirect();
+      return Promise.reject(new axios.Cancel('Sesja wygasła. Zaloguj się ponownie.'));
+    }
+
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
 
-    if (import.meta.env.DEV) {
-      console.log(`🚀 [Axios Request] ${config.method?.toUpperCase()} => ${config.baseURL}${config.url}`, {
-        params: config.params,
-        data: config.data,
-      });
-    }
-
     return config;
   },
-  (error) => {
-    console.error('❌ [Axios Request Error]:', error);
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
-/**
- * Response Interceptor:
- * - Trả về trực tiếp response.data
- * - Bắt lỗi và throw trực tiếp message từ Backend trả về
- */
 apiClient.interceptors.response.use(
-  (response) => {
-    if (import.meta.env.DEV) {
-      console.log(`✅ [Axios Response] ${response.config.method?.toUpperCase()} => ${response.config.url}:`, response.data);
-    }
-    return response.data;
-  },
+  (response) => response.data,
   (error) => {
-    if (error.response?.status === 401) {
-      if (window.location.pathname.startsWith('/admin') && window.location.pathname !== '/admin/login') {
-        localStorage.removeItem('token');
-        localStorage.removeItem('ordeno_admin_user');
-        window.location.href = '/admin/login';
-      }
+    if (axios.isCancel(error)) {
+      throw error.message || 'Sesja wygasła. Zaloguj się ponownie.';
     }
-    const message = error.response?.data?.message || error.message || 'Đã có lỗi xảy ra!';
-    console.error('❌ [Axios Response Error]:', message);
+
+    const status = error.response?.status;
+    const isAdminRequest = typeof error.config?.url === 'string' && error.config.url.startsWith('/admin');
+    const onAdminPage = window.location.pathname.startsWith('/admin') && window.location.pathname !== '/admin/login';
+
+    if ((status === 401 || status === 403) && (isAdminRequest || onAdminPage)) {
+      clearAdminSessionAndRedirect();
+    }
+
+    const message = error.response?.data?.message || error.message || 'Wystąpił nieoczekiwany błąd!';
     throw message;
   }
 );

@@ -37,7 +37,7 @@ class StuartController {
     } catch (error) {
       return res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Address validation failed',
+        message: error.message || 'Weryfikacja adresu nie powiodła się',
         details: error.stuartData || null,
       });
     }
@@ -52,7 +52,7 @@ class StuartController {
         long,
         lng,
         phone,
-        transportType,
+        transport_type,
       } = req.body || {};
 
       const result = await stuartService.getPricing({
@@ -60,7 +60,7 @@ class StuartController {
         dropoffLat: lat,
         dropoffLong: long ?? lng,
         phone,
-        transportType,
+        transportType: transport_type,
       });
 
       return res.json({
@@ -70,7 +70,7 @@ class StuartController {
     } catch (error) {
       return res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Failed to calculate Stuart delivery pricing',
+        message: error.message || 'Nie udało się obliczyć kosztu dostawy Stuart',
         details: error.stuartData || null,
       });
     }
@@ -81,7 +81,6 @@ class StuartController {
       const payload = req.body || {};
       const data = payload.data || payload;
       const firstDelivery = Array.isArray(data.deliveries) ? data.deliveries[0] : null;
-
       const stuartJobId = data.job?.id || (payload.event === 'job' ? data.id : null) || data.job_id || null;
       const stuartDeliveryId = firstDelivery?.id || (payload.event === 'delivery' ? data.id : null) || null;
       const stuartStatus = firstDelivery?.status || data.status || payload.type || null;
@@ -108,7 +107,7 @@ class StuartController {
       if (!order) {
         return res.status(200).json({
           success: true,
-          message: 'Webhook ignored (matching order not found)',
+          message: 'Webhook zignorowany (nie znaleziono pasującego zamówienia)',
         });
       }
 
@@ -140,18 +139,18 @@ class StuartController {
         stuart_tracking_url: updatedOrder.stuart_tracking_url || null,
         courier_name: updatedOrder.courier_name || null,
         courier_phone: updatedOrder.courier_phone || null,
-        message: `Delivery status updated: ${updatedOrder.stuart_status || updatedOrder.order_status}`,
+        message: `Zaktualizowano status dostawy: ${updatedOrder.stuart_status || updatedOrder.order_status}`,
       });
 
       return res.status(200).json({
         success: true,
-        message: 'Stuart webhook processed',
+        message: 'Webhook Stuart został przetworzony',
       });
     } catch (error) {
-      console.error('Stuart webhook error:', error);
+      console.error('Błąd webhooka Stuart:', error);
       return res.status(500).json({
         success: false,
-        message: error.message || 'Error processing Stuart webhook',
+        message: error.message || 'Błąd podczas przetwarzania webhooka Stuart',
       });
     }
   }

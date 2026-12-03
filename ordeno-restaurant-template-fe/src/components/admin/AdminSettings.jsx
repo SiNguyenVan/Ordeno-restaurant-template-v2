@@ -27,6 +27,8 @@ import {
   DialogContent,
   DialogActions,
   Tooltip,
+  useTheme,
+  useMediaQuery,
 } from '@mui/material';
 import {
   Save,
@@ -67,6 +69,8 @@ import DeliveryMap from '../DeliveryMap';
  * Validated via React Hook Form + Zod Resolver
  */
 function SettingItemModal({ open, onClose, setting, onSuccess, onShowToast }) {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const isEdit = Boolean(setting);
 
   const {
@@ -115,14 +119,20 @@ function SettingItemModal({ open, onClose, setting, onSuccess, onShowToast }) {
       if (onSuccess) onSuccess();
       onClose();
     } catch (err) {
-      console.error('Failed to save setting item:', err);
       const msg = typeof err === 'string' ? err : err?.response?.data?.message || err?.message || 'Nie udało się zapisać ustawienia';
       if (onShowToast) onShowToast(msg, 'error');
     }
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth PaperProps={{ sx: { borderRadius: 3, p: 1 } }}>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="sm"
+      fullWidth
+      fullScreen={isMobile}
+      PaperProps={{ sx: { borderRadius: isMobile ? 0 : 3, p: { xs: 0.5, sm: 1 } } }}
+    >
       <DialogTitle sx={{ fontWeight: 800, color: '#1F2226', pb: 1 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <KeyRound size={22} color="#EE4D2D" />
@@ -253,22 +263,15 @@ export default function AdminSettings({ onShowToast }) {
       email: '',
       address: '',
       restaurant_address: '',
-      default_delivery_fee: 0,
-      free_ship_threshold: 0,
       estimated_time: '',
       opening_time: '',
       closing_time: '',
       operating_hours: '',
       is_open: true,
-      auto_accept_orders: false,
-      kitchen_rush_mode: false,
-      sound_notifications: false,
     },
   });
 
   const isOpen = watch('is_open');
-  const defaultDeliveryFee = watch('default_delivery_fee');
-  const freeShipThreshold = watch('free_ship_threshold');
   const watchedAddress = watch('address');
   const watchedRestaurantCoords = watch('restaurant_address');
 
@@ -306,20 +309,14 @@ export default function AdminSettings({ onShowToast }) {
               : data.restaurant_address
                 ? JSON.stringify(data.restaurant_address)
                 : '',
-          default_delivery_fee: data.default_delivery_fee !== undefined ? data.default_delivery_fee : 0,
-          free_ship_threshold: data.free_ship_threshold !== undefined ? data.free_ship_threshold : 0,
           estimated_time: data.estimated_time ?? '',
           opening_time: data.opening_time ?? '',
           closing_time: data.closing_time ?? '',
           operating_hours: data.operating_hours ?? '',
           is_open: Boolean(data.is_open),
-          auto_accept_orders: Boolean(data.auto_accept_orders),
-          kitchen_rush_mode: Boolean(data.kitchen_rush_mode),
-          sound_notifications: Boolean(data.sound_notifications),
         });
       }
-    } catch (err) {
-      console.error('Failed to load settings:', err);
+    } catch {
       if (onShowToast) {
         onShowToast('Nie udało się załadować ustawień z serwera', 'error');
       }
@@ -336,8 +333,7 @@ export default function AdminSettings({ onShowToast }) {
       if (Array.isArray(rows)) {
         setSettingRows(rows);
       }
-    } catch (err) {
-      console.error('Failed to load setting rows:', err);
+    } catch {
       if (onShowToast) {
         onShowToast('Nie udało się załadować listy ustawień z serwera', 'error');
       }
@@ -364,7 +360,6 @@ export default function AdminSettings({ onShowToast }) {
         }
       }
     } catch (err) {
-      console.error('Failed to update settings:', err);
       const msg = typeof err === 'string' ? err : err?.response?.data?.message || err?.message || 'Nie udało się zapisać ustawień';
       if (onShowToast) {
         onShowToast(msg, 'error');
@@ -404,7 +399,6 @@ export default function AdminSettings({ onShowToast }) {
       fetchRows();
       fetchSettings();
     } catch (err) {
-      console.error('Failed to delete setting:', err);
       const msg = typeof err === 'string' ? err : err?.response?.data?.message || err?.message || 'Nie udało się usunąć ustawienia';
       if (onShowToast) onShowToast(msg, 'error');
     } finally {
@@ -457,7 +451,7 @@ export default function AdminSettings({ onShowToast }) {
       {/* Top Header */}
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
         <Box>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 0.5 }}>
             <Typography variant="h5" sx={{ fontWeight: 800, color: '#1F2226' }}>
               Ustawienia i konfiguracja restauracji
             </Typography>
@@ -483,8 +477,11 @@ export default function AdminSettings({ onShowToast }) {
         <Tabs
           value={currentTab}
           onChange={(_, val) => setCurrentTab(val)}
+          variant="scrollable"
+          scrollButtons="auto"
+          allowScrollButtonsMobile
           sx={{
-            px: 2,
+            px: { xs: 1, sm: 2 },
             borderBottom: '1px solid #ECEEF1',
             '& .MuiTab-root': {
               textTransform: 'none',
@@ -512,8 +509,8 @@ export default function AdminSettings({ onShowToast }) {
 
         {/* Tab 0: Storefront Profile & Operations */}
         {currentTab === 0 && (
-          <Box component="form" onSubmit={handleSubmit(onSubmitProfile)} sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 3 }}>
-            <Box sx={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 2 }}>
+          <Box component="form" onSubmit={handleSubmit(onSubmitProfile)} sx={{ p: { xs: 2, sm: 3 }, display: 'flex', flexDirection: 'column', gap: 3 }}>
+            <Box sx={{ display: 'flex', justifyContent: { xs: 'space-between', sm: 'flex-end' }, alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
               <Controller
                 name="is_open"
                 control={control}
@@ -555,7 +552,7 @@ export default function AdminSettings({ onShowToast }) {
             <Grid container spacing={3}>
               {/* 1. Restaurant Profile & Identity */}
               <Grid size={{ xs: 12, md: 6 }}>
-                <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: '1px solid #ECEEF1', bgcolor: '#FAFAFA', height: '100%' }}>
+                <Paper elevation={0} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, border: '1px solid #ECEEF1', bgcolor: '#FAFAFA', height: '100%' }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 2.5 }}>
                     <Store size={20} color="#EE4D2D" />
                     <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
@@ -585,7 +582,7 @@ export default function AdminSettings({ onShowToast }) {
                       sx={{ bgcolor: '#FFF' }}
                     />
 
-                    <Box sx={{ display: 'flex', gap: 2 }}>
+                    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 2 }}>
                       <TextField
                         required
                         fullWidth
@@ -613,7 +610,7 @@ export default function AdminSettings({ onShowToast }) {
 
               {/* 2. Restaurant Location & Delivery Coverage */}
               <Grid size={{ xs: 12, md: 6 }}>
-                <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: '1px solid #ECEEF1', bgcolor: '#FAFAFA', height: '100%' }}>
+                <Paper elevation={0} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, border: '1px solid #ECEEF1', bgcolor: '#FAFAFA', height: '100%' }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 2.5 }}>
                     <MapPin size={20} color="#EE4D2D" />
                     <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
@@ -685,7 +682,7 @@ export default function AdminSettings({ onShowToast }) {
                       sx={{ bgcolor: '#FFF' }}
                     />
 
-                    <Box sx={{ display: 'flex', gap: 2 }}>
+                    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 2 }}>
                       <TextField
                         fullWidth
                         size="small"
@@ -722,150 +719,16 @@ export default function AdminSettings({ onShowToast }) {
                   </Box>
                 </Paper>
               </Grid>
-
-              {/* 3. Delivery Fees & Pricing Formula */}
-              <Grid size={{ xs: 12, md: 6 }}>
-                <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: '1px solid #ECEEF1', bgcolor: '#FAFAFA', height: '100%' }}>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 2.5 }}>
-                    <Bike size={20} color="#EE4D2D" />
-                    <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                      Cennik dostawy
-                    </Typography>
-                  </Box>
-
-                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                    <TextField
-                      fullWidth
-                      size="small"
-                      label="Podstawowa opłata za dostawę (PLN)"
-                      type="number"
-                      {...register('default_delivery_fee')}
-                      error={Boolean(errors.default_delivery_fee)}
-                      helperText={
-                        errors.default_delivery_fee?.message ||
-                        `Standardowy koszt dostawy naliczany w koszyku (${formatVND(defaultDeliveryFee)})`
-                      }
-                      sx={{ bgcolor: '#FFF' }}
-                    />
-
-                    <TextField
-                      fullWidth
-                      size="small"
-                      label="Próg darmowej dostawy (PLN)"
-                      type="number"
-                      {...register('free_ship_threshold')}
-                      error={Boolean(errors.free_ship_threshold)}
-                      helperText={
-                        errors.free_ship_threshold?.message ||
-                        `Zamówienia powyżej ${formatVND(freeShipThreshold)} otrzymują darmową dostawę (0 PLN)`
-                      }
-                      sx={{ bgcolor: '#FFF' }}
-                    />
-                  </Box>
-                </Paper>
-              </Grid>
-
-              {/* 4. Kitchen Operations & Automation */}
-              <Grid size={{ xs: 12, md: 6 }}>
-                <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: '1px solid #ECEEF1', bgcolor: '#FAFAFA', height: '100%' }}>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 2.5 }}>
-                    <Clock size={20} color="#EE4D2D" />
-                    <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#1F2226' }}>
-                      Obsługa kuchni i automatyzacja
-                    </Typography>
-                  </Box>
-
-                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                    <Controller
-                      name="auto_accept_orders"
-                      control={control}
-                      render={({ field }) => (
-                        <FormControlLabel
-                          control={
-                            <Switch
-                              checked={field.value}
-                              onChange={(e) => field.onChange(e.target.checked)}
-                              color="primary"
-                            />
-                          }
-                          label={
-                            <Box>
-                              <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                Automatyczne potwierdzanie zamówień
-                              </Typography>
-                              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                                Automatycznie zmienia status zamówień Oczekujących na Potwierdzone
-                              </Typography>
-                            </Box>
-                          }
-                        />
-                      )}
-                    />
-
-                    <Controller
-                      name="kitchen_rush_mode"
-                      control={control}
-                      render={({ field }) => (
-                        <FormControlLabel
-                          control={
-                            <Switch
-                              checked={field.value}
-                              onChange={(e) => field.onChange(e.target.checked)}
-                              color="warning"
-                            />
-                          }
-                          label={
-                            <Box>
-                              <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                Tryb godzin szczytu (+15 min zapasu)
-                              </Typography>
-                              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                                Dodaje 15 minut do szacowanego czasu dostawy wyświetlanego na stronie sklepu
-                              </Typography>
-                            </Box>
-                          }
-                        />
-                      )}
-                    />
-
-                    <Controller
-                      name="sound_notifications"
-                      control={control}
-                      render={({ field }) => (
-                        <FormControlLabel
-                          control={
-                            <Switch
-                              checked={field.value}
-                              onChange={(e) => field.onChange(e.target.checked)}
-                              color="primary"
-                            />
-                          }
-                          label={
-                            <Box>
-                              <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                Dźwięk powiadomienia POS o nowym zamówieniu
-                              </Typography>
-                              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                                Odtwarza sygnał dźwiękowy na tablecie kuchennym po złożeniu zamówienia
-                              </Typography>
-                            </Box>
-                          }
-                        />
-                      )}
-                    />
-                  </Box>
-                </Paper>
-              </Grid>
             </Grid>
           </Box>
         )}
 
         {/* Tab 1: Key-Value Settings Management */}
         {currentTab === 1 && (
-          <Box sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+          <Box sx={{ p: { xs: 2, sm: 3 }, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
             {/* Action Bar: Search, Group Filters, Add Button */}
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flex: 1, minWidth: 260, maxWidth: 400 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flex: 1, minWidth: { xs: '100%', sm: 260 }, maxWidth: { xs: '100%', sm: 400 } }}>
                 <TextField
                   fullWidth
                   size="small"
@@ -882,7 +745,7 @@ export default function AdminSettings({ onShowToast }) {
                 />
               </Box>
 
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap', width: { xs: '100%', sm: 'auto' }, justifyContent: { xs: 'flex-end', sm: 'flex-start' } }}>
                 <IconButton onClick={fetchRows} disabled={rowsLoading} sx={{ border: '1px solid #ECEEF1' }}>
                   <RefreshCw size={18} className={rowsLoading ? 'animate-spin' : ''} />
                 </IconButton>
@@ -938,8 +801,8 @@ export default function AdminSettings({ onShowToast }) {
             </Box>
 
             {/* Settings Table */}
-            <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid #ECEEF1', borderRadius: 2 }}>
-              <Table size="small">
+            <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid #ECEEF1', borderRadius: 2, overflowX: 'auto' }}>
+              <Table size="small" sx={{ minWidth: 840 }}>
                 <TableHead sx={{ bgcolor: '#F8F9FA' }}>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 800, color: '#495057', width: 60 }}>ID</TableCell>

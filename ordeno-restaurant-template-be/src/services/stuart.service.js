@@ -1,6 +1,8 @@
 const axios = require('axios');
 const settingRepository = require('../repositories/setting.repository');
-const { STUART_STATUS } = require('../constants/enums');
+const { STUART_STATUS, STUART_TRANSPORT_TYPE } = require('../constants/enums');
+
+const VALID_TRANSPORT_TYPES = Object.values(STUART_TRANSPORT_TYPE);
 
 // Cache OAuth token của Stuart trong biến module
 const stuartTokenCache = {
@@ -60,7 +62,7 @@ class StuartService {
         const clientSecret = this.clientSecret || process.env.STUART_CLIENT_SECRET;
 
         if (!clientId || !clientSecret) {
-          throw new Error('Missing STUART_CLIENT_ID or STUART_CLIENT_SECRET in environment');
+          throw new Error('Brak zmiennych środowiskowych STUART_CLIENT_ID lub STUART_CLIENT_SECRET.');
         }
 
         const params = new URLSearchParams({
@@ -83,7 +85,7 @@ class StuartService {
 
         const { access_token, expires_in } = response.data || {};
         if (!access_token) {
-          throw new Error('Stuart OAuth response missing access_token');
+          throw new Error('Odpowiedź Stuart OAuth nie zawiera pola access_token.');
         }
 
         const ttlMs = (Number(expires_in) || 3600) * 1000;
@@ -93,7 +95,7 @@ class StuartService {
       } catch (error) {
         clearTokenCache();
         const detail = error.response?.data?.message || error.response?.data?.error_description || error.message;
-        const err = new Error(`Stuart auth failed: ${detail}`);
+        const err = new Error(`Błąd uwierzytelniania Stuart: ${detail}`);
         err.statusCode = error.response?.status || 502;
         throw err;
       } finally {
@@ -126,12 +128,21 @@ class StuartService {
         clearTokenCache();
         return this.request(config, false);
       }
+      const stuartFieldErrors = error.response?.data?.data;
+      let fieldDetail = null;
+      if (stuartFieldErrors && typeof stuartFieldErrors === 'object') {
+        const parts = Object.entries(stuartFieldErrors).map(([key, val]) => {
+          const text = Array.isArray(val) ? val.join(', ') : String(val);
+          return `${key}: ${text}`;
+        });
+        if (parts.length > 0) fieldDetail = parts.join('; ');
+      }
       const stuartMsg =
+        fieldDetail ||
         error.response?.data?.message ||
         error.response?.data?.error ||
-        (error.response?.data?.data ? JSON.stringify(error.response.data.data) : null) ||
         error.message;
-      const err = new Error(`Stuart API error: ${stuartMsg}`);
+      const err = new Error(`Błąd API Stuart: ${stuartMsg}`);
       err.statusCode = error.response?.status || 502;
       err.stuartData = error.response?.data || null;
       throw err;
@@ -144,7 +155,7 @@ class StuartService {
   getPickupConfig() {
     const settings = settingRepository.getAllAsObject();
     if (!settings.address) {
-      const err = new Error('Restaurant address is not configured in settings');
+      const err = new Error('Adres restauracji nie został skonfigurowany w ustawieniach.');
       err.statusCode = 400;
       throw err;
     }
@@ -165,7 +176,7 @@ class StuartService {
    */
   async validateAddress({ address, type = 'delivering', phone }) {
     if (!address || !String(address).trim()) {
-      const err = new Error('Delivery address is required');
+      const err = new Error('Adres dostawy jest wymagany.');
       err.statusCode = 400;
       throw err;
     }
@@ -199,10 +210,22 @@ class StuartService {
     dropoffLat,
     dropoffLong,
     phone,
-    transportType = 'bike',
+    transportType = STUART_TRANSPORT_TYPE.BIKE,
   }) {
     if (!dropoffAddress || !String(dropoffAddress).trim()) {
-      const err = new Error('Dropoff address is required for pricing');
+      const err = new Error('Adres docelowy jest wymagany do wyceny dostawy.');
+      err.statusCode = 400;
+      throw err;
+    }
+
+    const normalizedTransport = String(transportType || STUART_TRANSPORT_TYPE.BIKE)
+      .trim()
+      .toLowerCase();
+
+    if (!VALID_TRANSPORT_TYPES.includes(normalizedTransport)) {
+      const err = new Error(
+        `Nieprawidłowy typ transportu "${normalizedTransport}". Dozwolone: ${VALID_TRANSPORT_TYPES.join(', ')}.`
+      );
       err.statusCode = 400;
       throw err;
     }
@@ -210,7 +233,7 @@ class StuartService {
     const pickup = this.getPickupConfig();
     const payload = {
       job: {
-        transport_type: transportType,
+        transport_type: normalizedTransport,
         pickups: [{ address: pickup.address }],
         dropoffs: [
           {
@@ -229,7 +252,7 @@ class StuartService {
 
     const amount = Number(data?.amount_with_tax ?? data?.amount);
     if (!Number.isFinite(amount)) {
-      const err = new Error('Invalid pricing amount returned from Stuart');
+      const err = new Error('Nieprawidłowa kwota wyceny zwrócona przez Stuart.');
       err.statusCode = 502;
       throw err;
     }
@@ -237,6 +260,7 @@ class StuartService {
       amount,
       amount_excl_tax: Number(data?.amount),
       currency: data?.currency,
+      transport_type: normalizedTransport,
       shipping_fee: Number(amount.toFixed(2)),
       raw: data,
     };
@@ -245,11 +269,15 @@ class StuartService {
   
   async createJob(order, items = []) {
     const pickup = this.getPickupConfig();
+    const rawTransport = String(order.transport_type || STUART_TRANSPORT_TYPE.BIKE).trim().toLowerCase();
+    const transportType = VALID_TRANSPORT_TYPES.includes(rawTransport)
+      ? rawTransport
+      : STUART_TRANSPORT_TYPE.BIKE;
 
     const packageDescription =
       Array.isArray(items) && items.length > 0
         ? items.map((it) => `${it.quantity}x ${it.product_name}`).join(', ').slice(0, 250)
-        : `Order ${order.order_code}`;
+        : `Zamówienie ${order.order_code}`;
 
     const dropoff = {
       address: order.delivery_address,
@@ -269,7 +297,7 @@ class StuartService {
     const payload = {
       job: {
         assignment_code: order.order_code,
-        transport_type: 'bike',
+        transport_type: transportType,
         pickups: [
           {
             address: pickup.address,
