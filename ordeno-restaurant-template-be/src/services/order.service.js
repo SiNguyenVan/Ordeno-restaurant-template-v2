@@ -245,7 +245,7 @@ class OrderService {
     
     const payUOrderData = {
       notifyUrl: notifyUrl,
-      continueUrl : `{continueUrl}orderCode=${encodeURIComponent(order_code)}`,
+      continueUrl : `{continueUrl}?orderCode=${encodeURIComponent(order_code)}`,
       customerIp: customer_ip,
       merchantPosId: process.env.PAYU_MERCHANT_POS_ID || process.env.POS_ID,
       totalAmount: String(Math.round(Number(total_amount) * 100)),
